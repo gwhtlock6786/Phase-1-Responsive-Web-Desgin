@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!--
+  This file demonstrates HTML list tags
+  Lists organize related items in a structured way
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lists Example</title>
+</head>
+<body>
+    <h1>Coffee Shop Training Guide</h1>
+
+    <!--
+      UNORDERED LIST (<ul>)
+      Use when order doesn't matter
+      Like items on a shopping list or menu options
+      Displays with bullet points by default
+    -->
+    <h2>Barista Responsibilities</h2>
+    <ul>
+        <!-- <li> = List Item - each item in the list -->
+        <li>Greet customers with a smile</li>
+        <li>Take orders accurately</li>
+        <li>Prepare beverages to recipe standards</li>
+        <li>Maintain clean work area</li>
+        <li>Stock supplies before running out</li>
+    </ul>
+
+    <!--
+      ORDERED LIST (<ol>)
+      Use when order DOES matter
+      Like step-by-step instructions or rankings
+      Displays with numbers by default (1, 2, 3...)
+    -->
+    <h2>How to Make a Latte</h2>
+    <ol>
+        <li>Grind fresh espresso beans</li>
+        <li>Pull a double shot of espresso (30 seconds)</li>
+        <li>Steam milk to 150-155°F</li>
+        <li>Pour steamed milk over espresso</li>
+        <li>Top with thin layer of foam</li>
+        <li>Optional: create latte art design</li>
+    </ol>
+
+    <!--
+      NESTED LISTS
+      You can put lists inside other lists
+      Like subcategories or sub-steps
+    -->
+    <h2>Menu Categories</h2>
+    <ul>
+        <li>Hot Drinks
+            <ul>
+                <!-- Notice this list is INSIDE another list item -->
+                <li>Espresso</li>
+                <li>Latte</li>
+                <li>Cappuccino</li>
+                <li>Americano</li>
+            </ul>
+        </li>
+        <li>Cold Drinks
+            <ul>
+                <li>Iced Coffee</li>
+                <li>Cold Brew</li>
+                <li>Iced Latte</li>
+                <li>Frappe</li>
+            </ul>
+        </li>
+        <li>Food
+            <ul>
+                <li>Pastries</li>
+                <li>Sandwiches</li>
+                <li>Salads</li>
+            </ul>
+        </li>
+    </ul>
+
+    <!--
+      MIXING LIST TYPES
+      You can also nest ordered lists inside unordered, or vice versa
+    -->
+    <h2>Opening Procedures</h2>
+    <ol>
+        <li>Arrive 30 minutes before opening</li>
+        <li>Complete opening checklist:
+            <ul>
+                <!-- Unordered list inside ordered list -->
+                <li>Turn on espresso machine</li>
+                <li>Brew filter coffee</li>
+                <li>Stock cups and lids</li>
+                <li>Fill ice bins</li>
+                <li>Count register drawer</li>
+            </ul>
+        </li>
+        <li>Unlock front door at opening time</li>
+        <li>Welcome first customers</li>
+    </ol>
+
+    <!--
+      WHEN TO USE WHICH LIST:
+      - Unordered (ul): ingredients, features, benefits, options
+      - Ordered (ol): instructions, steps, rankings, sequences
+      - Nested: subcategories, sub-steps, grouped information
+    -->
+
+    <h2>Closing Checklist (Must Do In Order)</h2>
+    <ol>
+        <li>Lock front door at closing time</li>
+        <li>Clean equipment:
+            <ul>
+                <li>Espresso machine backflush</li>
+                <li>Steam wand deep clean</li>
+                <li>Grinder wipe down</li>
+            </ul>
+        </li>
+        <li>Count register and complete cash report</li>
+        <li>Take out trash and recycling</li>
+        <li>Set alarm and exit</li>
+    </ol>
+
+</body>
+</html>

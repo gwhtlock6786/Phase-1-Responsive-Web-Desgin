@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid Template Areas - CSS Grid Example 2</title>
+  <style>
+    /*
+    EXAMPLE 2: GRID TEMPLATE AREAS
+
+    WHY: Named grid regions make complex layouts easier to visualize
+    WHEN TO USE: Page layouts (header/sidebar/main/footer), dashboard widgets
+    ANALOGY: Like labeling sections of a restaurant menu board
+    */
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 2rem;
+      background: #f4f4f4;
+    }
+
+    h1 {
+      color: #2c3e50;
+      margin-bottom: 1rem;
+    }
+
+    .explanation {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      border-left: 4px solid #e74c3c;
+    }
+
+    .code-snippet {
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 1rem;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.875rem;
+      margin: 1rem 0;
+      overflow-x: auto;
+    }
+
+    /*
+    THE PAGE LAYOUT CONTAINER
+    Using grid-template-areas to create named regions
+    */
+    .page-layout {
+      display: grid; /* Step 1: Activate Grid */
+
+      /* Step 2: Define template with named areas */
+      /* Each string represents one row */
+      /* Each word represents one column in that row */
+      grid-template-areas:
+        "header header header"   /* Row 1: header spans all 3 columns */
+        "sidebar main main"       /* Row 2: sidebar 1 col, main 2 cols */
+        "footer footer footer";   /* Row 3: footer spans all 3 columns */
+
+      /* Step 3: Define column widths */
+      grid-template-columns: 200px 1fr 1fr; /* sidebar fixed, main flexible */
+
+      /* Step 4: Define row heights */
+      grid-template-rows: 100px auto 80px; /* header/footer fixed, main flexible */
+
+      gap: 1rem; /* Space between areas */
+      min-height: 100vh; /* Full viewport height */
+    }
+
+    /*
+    GRID ITEMS - Assign to Named Areas
+    Use grid-area property to place items in named regions
+    */
+    .header {
+      grid-area: header; /* Places this item in "header" region */
+      background: #3498db;
+      color: white;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      border-radius: 8px;
+    }
+
+    .sidebar {
+      grid-area: sidebar; /* Places this item in "sidebar" region */
+      background: #2ecc71;
+      color: white;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    .main {
+      grid-area: main; /* Places this item in "main" region */
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .footer {
+      grid-area: footer; /* Places this item in "footer" region */
+      background: #34495e;
+      color: white;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+    }
+
+    .sidebar h3 {
+      margin-top: 0;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Grid Template Areas - Named Layout Regions</h1>
+
+  <div class="explanation">
+    <h2>Why Use Grid Template Areas?</h2>
+    <p>Instead of numbering grid lines, you NAME regions of your layout. This makes complex layouts easier to understand and modify.</p>
+
+    <h3>The Magic Syntax:</h3>
+    <div class="code-snippet">
+grid-template-areas:
+  "header header header"   /* Row 1 */
+  "sidebar main main"       /* Row 2 */
+  "footer footer footer";   /* Row 3 */
+    </div>
+
+    <p><strong>Reading this:</strong></p>
+    <ul>
+      <li>Each quoted string = one row of the grid</li>
+      <li>Each word = one column in that row</li>
+      <li>Repeating a word = that area spans multiple columns</li>
+      <li>"header header header" = header spans all 3 columns</li>
+      <li>"sidebar main main" = sidebar gets 1 col, main gets 2 cols</li>
+    </ul>
+
+    <h3>Then Assign Items to Areas:</h3>
+    <div class="code-snippet">
+.header { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main { grid-area: main; }
+.footer { grid-area: footer; }
+    </div>
+
+    <p><strong>Real-World Analogy:</strong> Think of a restaurant menu board behind the counter. You have sections labeled "Burgers", "Sides", "Drinks". Template areas work the same way - label regions, then place content in those regions.</p>
+  </div>
+
+  <!-- The Page Layout Grid -->
+  <div class="page-layout">
+
+    <header class="header">
+      Website Header
+    </header>
+
+    <aside class="sidebar">
+      <h3>Navigation</h3>
+      <ul>
+        <li>Home</li>
+        <li>About</li>
+        <li>Services</li>
+        <li>Portfolio</li>
+        <li>Contact</li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <h2>Main Content Area</h2>
+      <p>This main content area spans 2 columns (main main in the template areas).</p>
+      <p>The sidebar on the left spans only 1 column.</p>
+
+      <h3>Benefits of Template Areas:</h3>
+      <ul>
+        <li><strong>Visual</strong> - The CSS visually represents the layout structure</li>
+        <li><strong>Maintainable</strong> - Easy to change layout by editing template</li>
+        <li><strong>Semantic</strong> - Names like "header" and "main" are self-documenting</li>
+        <li><strong>Flexible</strong> - Rearrange layout by changing template order</li>
+      </ul>
+
+      <h3>Common Patterns:</h3>
+      <p><strong>Full-width header/footer pattern (this page):</strong></p>
+      <div class="code-snippet">
+"header header header"
+"sidebar main main"
+"footer footer footer"
+      </div>
+
+      <p><strong>Dashboard with multiple widgets:</strong></p>
+      <div class="code-snippet">
+"header header header header"
+"sidebar widget1 widget2 widget3"
+"sidebar widget4 widget5 widget6"
+"footer footer footer footer"
+      </div>
+
+      <p><strong>Magazine-style layout:</strong></p>
+      <div class="code-snippet">
+"hero hero hero"
+"article1 article2 sidebar"
+"footer footer footer"
+      </div>
+    </main>
+
+    <footer class="footer">
+      Website Footer - Copyright 2025
+    </footer>
+
+  </div>
+
+  <div class="explanation" style="margin-top: 2rem;">
+    <h3>When to Use Template Areas vs Regular Grid:</h3>
+    <ul>
+      <li><strong>Use Template Areas:</strong> Complex page layouts, dashboard widgets, magazine-style layouts</li>
+      <li><strong>Use Regular Grid (Example 01):</strong> Simple repeating items like photo galleries, product cards</li>
+    </ul>
+
+    <h3>Try This:</h3>
+    <p>Open DevTools and enable the Grid overlay. You'll see the named areas highlighted!</p>
+
+    <p><strong>Challenge:</strong> Change the template to put sidebar on the right instead of left:</p>
+    <div class="code-snippet">
+/* Change this: */
+"sidebar main main"
+
+/* To this: */
+"main main sidebar"
+    </div>
+  </div>
+
+</body>
+</html>

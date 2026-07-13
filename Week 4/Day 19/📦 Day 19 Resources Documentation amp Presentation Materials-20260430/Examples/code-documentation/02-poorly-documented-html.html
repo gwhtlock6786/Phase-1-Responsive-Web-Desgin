@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sarah Martinez - Full Stack Developer Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+
+  <header class="sticky top-0 bg-white shadow-md z-50">
+    <nav class="container mx-auto px-4 py-4">
+      <ul class="flex justify-center space-x-8">
+        <li><a href="#about" class="text-gray-700 hover:text-blue-600 transition">About</a></li>
+        <li><a href="#projects" class="text-gray-700 hover:text-blue-600 transition">Projects</a></li>
+        <li><a href="#skills" class="text-gray-700 hover:text-blue-600 transition">Skills</a></li>
+        <li><a href="#contact" class="text-gray-700 hover:text-blue-600 transition">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- hero -->
+  <section class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-20">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-5xl font-bold mb-4">Sarah Martinez</h1>
+      <p class="text-2xl mb-6">Full Stack Developer | Problem Solver | Coffee Enthusiast</p>
+      <a href="#contact" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+        Get In Touch
+      </a>
+    </div>
+  </section>
+
+  <section id="about" class="py-16">
+    <div class="container mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center mb-12">About Me</h2>
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="text-lg text-gray-700 mb-4">
+            Hi! I'm Sarah, a full stack developer with a passion for creating
+            user-friendly applications. My journey into tech started when I
+            wanted to solve scheduling problems at my restaurant job.
+          </p>
+          <p class="text-lg text-gray-700">
+            Now I build web applications that help businesses run more efficiently.
+            I specialize in React, Node.js, and creating responsive designs that
+            work on any device.
+          </p>
+        </div>
+        <div>
+          <img
+            src="https://via.placeholder.com/400x400"
+            alt="Sarah Martinez profile photo"
+            class="rounded-lg shadow-lg w-full"
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- projects section -->
+  <section id="projects" class="py-16 bg-gray-100">
+    <div class="container mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center mb-12">My Projects</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- card -->
+        <article class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition">
+          <img
+            src="https://via.placeholder.com/400x300"
+            alt="Screenshot of Shift Scheduler application"
+            class="w-full h-48 object-cover"
+          >
+          <div class="p-6">
+            <h3 class="text-2xl font-bold mb-2">Shift Scheduler</h3>
+            <p class="text-gray-600 mb-4">
+              Employee scheduling app for restaurants. Reduces scheduling
+              time by 75% and prevents conflicts automatically.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm">HTML</span>
+              <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm">CSS</span>
+              <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm">JavaScript</span>
+            </div>
+            <a href="#" class="text-blue-600 hover:text-blue-800 font-semibold">View Project →</a>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition">
+          <img
+            src="https://via.placeholder.com/400x300"
+            alt="Screenshot of Order Management System"
+            class="w-full h-48 object-cover"
+          >
+          <div class="p-6">
+            <h3 class="text-2xl font-bold mb-2">Order Manager</h3>
+            <p class="text-gray-600 mb-4">
+              Real-time order tracking system for restaurants. Reduces
+              order errors by 60% and improves kitchen efficiency.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm">React</span>
+              <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm">Node.js</span>
+              <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm">SQLite</span>
+            </div>
+            <a href="#" class="text-blue-600 hover:text-blue-800 font-semibold">View Project →</a>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition">
+          <img
+            src="https://via.placeholder.com/400x300"
+            alt="Screenshot of Inventory Tracker application"
+            class="w-full h-48 object-cover"
+          >
+          <div class="p-6">
+            <h3 class="text-2xl font-bold mb-2">Inventory Tracker</h3>
+            <p class="text-gray-600 mb-4">
+              Smart inventory management for retail stores. Alerts when
+              stock is low and tracks usage patterns automatically.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm">JavaScript</span>
+              <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm">Tailwind</span>
+              <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm">Local Storage</span>
+            </div>
+            <a href="#" class="text-blue-600 hover:text-blue-800 font-semibold">View Project →</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="py-16">
+    <div class="container mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center mb-12">Technical Skills</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-lg shadow-lg">
+          <h3 class="text-2xl font-bold mb-4 text-blue-600">Frontend</h3>
+          <ul class="space-y-2">
+            <li class="flex items-center">
+              <span class="text-green-500 mr-2">✓</span>
+              HTML5 & Semantic Markup
+            </li>
+            <li class="flex items-center">
+              <span class="text-green-500 mr-2">✓</span>
+              CSS3 & Tailwind CSS
+            </li>
+            <li class="flex items-center">
+              <span class="text-green-500 mr-2">✓</span>
+              JavaScript ES6+
+            </li>
+            <li class="flex items-center">
+              <span class="text-green-500 mr-2">✓</span>
+              React & Component Design
+            </li>
+          </ul>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-lg">
+          <h3 class="text-2xl font-bold mb-4 text-purple-600">Backend</h3>
+          <ul class="space-y-2">
+            <li class="flex items-center">
+              <span class="text-green-500 mr-2">✓</span>
+              Node.js & Express
+            </li>
+            <li class="flex items-center">
+              <span class="text-green-500 mr-2">✓</span>
+              REST API Development
+            </li>
+            <li class="flex items-center">
+              <span class="text-green-500 mr-2">✓</span>
+              SQLite & PostgreSQL
+            </li>
+            <li class="flex items-center">
+              <span class="text-green-500 mr-2">✓</span>
+              Authentication & Security
+            </li>
+          </ul>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-lg">
+          <h3 class="text-2xl font-bold mb-4 text-green-600">Tools & Practices</h3>
+          <ul class="space-y-2">
+            <li class="flex items-center">
+              <span class="text-green-500 mr-2">✓</span>
+              Git & GitHub
+            </li>
+            <li class="flex items-center">
+              <span class="text-green-500 mr-2">✓</span>
+              VS Code & DevTools
+            </li>
+            <li class="flex items-center">
+              <span class="text-green-500 mr-2">✓</span>
+              Agile & Scrum Methods
+            </li>
+            <li class="flex items-center">
+              <span class="text-green-500 mr-2">✓</span>
+              Responsive Design
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- contact form -->
+  <section id="contact" class="py-16 bg-gray-100">
+    <div class="container mx-auto px-4 max-w-2xl">
+      <h2 class="text-4xl font-bold text-center mb-12">Get In Touch</h2>
+      <form class="bg-white p-8 rounded-lg shadow-lg" action="#" method="POST">
+        <div class="mb-6">
+          <label for="name" class="block text-gray-700 font-semibold mb-2">
+            Name
+          </label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            required
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+            placeholder="Your name"
+          >
+        </div>
+        <div class="mb-6">
+          <label for="email" class="block text-gray-700 font-semibold mb-2">
+            Email
+          </label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+            placeholder="your.email@example.com"
+          >
+        </div>
+        <div class="mb-6">
+          <label for="message" class="block text-gray-700 font-semibold mb-2">
+            Message
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            required
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+            placeholder="Tell me about your project..."
+          ></textarea>
+        </div>
+        <button
+          type="submit"
+          class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
+        >
+          Send Message
+        </button>
+      </form>
+      <div class="mt-8 text-center">
+        <p class="text-gray-600 mb-4">Or reach me directly:</p>
+        <div class="flex justify-center space-x-6">
+          <a href="mailto:sarah@example.com" class="text-blue-600 hover:text-blue-800">
+            Email: sarah@example.com
+          </a>
+          <a href="https://github.com/sarahmartinez" class="text-blue-600 hover:text-blue-800">
+            GitHub
+          </a>
+          <a href="https://linkedin.com/in/sarahmartinez" class="text-blue-600 hover:text-blue-800">
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="container mx-auto px-4 text-center">
+      <p>&copy; 2025 Sarah Martinez. Built with HTML, Tailwind CSS, and determination.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

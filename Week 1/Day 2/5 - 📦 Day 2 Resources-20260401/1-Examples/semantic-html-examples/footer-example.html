@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<!--
+  This file demonstrates the FOOTER semantic element
+  <footer> contains closing information, links, copyright, contact info
+  Think of it like the bottom of a restaurant menu or business card
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Footer Element Example</title>
+</head>
+<body>
+
+    <!-- Header and main content (simplified for this example) -->
+    <header>
+        <h1>Valley View Hotel & Spa</h1>
+    </header>
+
+    <main>
+        <h2>Welcome to Valley View</h2>
+        <p>Your premier destination for relaxation and comfort...</p>
+    </main>
+
+    <!--
+      <footer> tag: Defines the footer/bottom section of a page or section
+
+      WHY USE <footer>?
+      - Tells screen readers "this is footer content"
+      - Makes code readable and organized
+      - Helps search engines understand page structure
+      - Groups related end-of-page information
+
+      SEMANTIC HTML: The tag name describes its purpose
+    -->
+
+    <footer>
+        <!--
+          TYPICAL FOOTER CONTENTS:
+          - Copyright information
+          - Contact details
+          - Social media links
+          - Site map or additional navigation
+          - Legal links (privacy policy, terms)
+          - Company information
+        -->
+
+        <!-- Footer is often divided into sections -->
+        <section>
+            <h3>Contact Us</h3>
+            <p>
+                Valley View Hotel & Spa<br>
+                789 Mountain Road<br>
+                Asheville, NC 28801
+            </p>
+            <p>Phone: <a href="tel:+18285551234">(828) 555-1234</a></p>
+            <p>Email: <a href="mailto:info@valleyviewhotel.com">info@valleyviewhotel.com</a></p>
+        </section>
+
+        <section>
+            <h3>Quick Links</h3>
+            <nav>
+                <ul>
+                    <li><a href="rooms.html">Rooms & Suites</a></li>
+                    <li><a href="spa.html">Spa Services</a></li>
+                    <li><a href="dining.html">Dining</a></li>
+                    <li><a href="events.html">Events & Weddings</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                </ul>
+            </nav>
+        </section>
+
+        <section>
+            <h3>Follow Us</h3>
+            <ul>
+                <li><a href="https://facebook.com/valleyviewhotel" target="_blank" rel="noopener">Facebook</a></li>
+                <li><a href="https://instagram.com/valleyviewhotel" target="_blank" rel="noopener">Instagram</a></li>
+                <li><a href="https://twitter.com/valleyviewhotel" target="_blank" rel="noopener">Twitter</a></li>
+            </ul>
+        </section>
+
+        <!-- Copyright notice (almost always in footer) -->
+        <p>&copy; 2024 Valley View Hotel & Spa. All rights reserved.</p>
+
+        <!-- Legal links -->
+        <nav>
+            <ul>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="terms.html">Terms of Service</a></li>
+                <li><a href="accessibility.html">Accessibility</a></li>
+            </ul>
+        </nav>
+
+    </footer>
+
+    <!--
+      MULTIPLE FOOTERS (Yes, you can have more than one!)
+      Like <header>, you can have footers for:
+      - The whole page (at the bottom)
+      - Individual articles or sections
+    -->
+
+    <!-- Here's an example with an article that has its own footer -->
+    <article>
+        <header>
+            <h2>Spring Spa Package Special</h2>
+        </header>
+
+        <p>Enjoy our spring renewal package including massage, facial, and pool access...</p>
+
+        <footer>
+            <!-- Footer for THIS article only -->
+            <p>Posted by Marketing Team | March 1, 2024</p>
+            <p>Tags: Spa, Specials, Spring</p>
+            <p><a href="spa-packages.html">View all spa packages</a></p>
+        </footer>
+    </article>
+
+    <!--
+      WHAT GOES IN A FOOTER:
+      ✅ Copyright and legal information
+      ✅ Contact details
+      ✅ Social media links
+      ✅ Site map or secondary navigation
+      ✅ Newsletter signup
+      ✅ Author/publication information (for articles)
+
+      ❌ Main content of the page
+      ❌ Primary navigation (that goes in header)
+      ❌ Content that belongs in the main section
+    -->
+
+    <!--
+      SPECIAL CHARACTER: &copy;
+      The © symbol is created with &copy;
+      This is called an HTML entity
+
+      Other common entities:
+      &copy; = ©  (copyright)
+      &reg; = ®   (registered trademark)
+      &trade; = ™ (trademark)
+      &lt; = <    (less than)
+      &gt; = >    (greater than)
+      &amp; = &   (ampersand)
+    -->
+
+    <!--
+      FOOTER vs DIV:
+      <div id="footer"> ← Just a container, no meaning
+      <footer> ← Browser knows this is footer content!
+
+      Benefits of <footer>:
+      - Screen readers announce "footer" landmark
+      - Search engines understand page structure
+      - Code is more readable
+      - Easier to style with CSS
+    -->
+
+    <!--
+      TYPICAL HOTEL WEBSITE STRUCTURE:
+
+      <body>
+          <header>
+              Logo, navigation, contact button
+          </header>
+
+          <main>
+              <section> Welcome message </section>
+              <section> Featured rooms </section>
+              <section> Amenities </section>
+              <section> Testimonials </section>
+          </main>
+
+          <footer>
+              Contact info, links, social media, copyright
+          </footer>
+      </body>
+    -->
+
+</body>
+</html>

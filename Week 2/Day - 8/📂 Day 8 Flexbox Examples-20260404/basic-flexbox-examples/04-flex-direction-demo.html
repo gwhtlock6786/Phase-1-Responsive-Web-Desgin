@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flex-Direction: Changing the Main Axis</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #ff5722;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #e64a19;
+            margin-top: 40px;
+        }
+
+        .explanation {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        /*
+        FLEX-DIRECTION: Changes which way items flow (the MAIN AXIS)
+
+        Think of it like organizing a restaurant menu:
+        - row = Items go LEFT to RIGHT (like reading English) →
+        - row-reverse = Items go RIGHT to LEFT (like reading Arabic) ←
+        - column = Items go TOP to BOTTOM (like a vertical menu board) ↓
+        - column-reverse = Items go BOTTOM to TOP (like stacking plates) ↑
+
+        IMPORTANT: Changing flex-direction FLIPS what justify-content and align-items do!
+        */
+
+        /* Base flex container */
+        .flex-container {
+            display: flex;
+            background-color: #ecf0f1;
+            border: 3px dashed #7f8c8d;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Menu items */
+        .menu-item {
+            background-color: white;
+            border: 2px solid #ff5722;
+            padding: 20px;
+            margin: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            font-weight: bold;
+            color: #2c3e50;
+            min-width: 150px;
+        }
+
+        /* FLEX-DIRECTION: row (default) */
+        .direction-row {
+            flex-direction: row; /* Items flow LEFT → RIGHT */
+        }
+
+        /* FLEX-DIRECTION: row-reverse */
+        .direction-row-reverse {
+            flex-direction: row-reverse; /* Items flow RIGHT ← LEFT */
+        }
+
+        /* FLEX-DIRECTION: column */
+        .direction-column {
+            flex-direction: column; /* Items flow TOP ↓ BOTTOM */
+        }
+
+        /* FLEX-DIRECTION: column-reverse */
+        .direction-column-reverse {
+            flex-direction: column-reverse; /* Items flow BOTTOM ↑ TOP */
+        }
+
+        .analogy-box {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .code-box {
+            background-color: #263238;
+            color: #aed581;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .visual-aid {
+            background-color: #fff;
+            border: 2px solid #4caf50;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .axis-diagram {
+            background-color: white;
+            border: 2px solid #9c27b0;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .arrow {
+            font-size: 2em;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <h1>Flex-Direction: Changing the Flow Direction</h1>
+
+    <div class="explanation">
+        <strong>What is flex-direction?</strong><br>
+        It controls which direction flex items flow: horizontal (row) or vertical (column).<br>
+        This is called changing the MAIN AXIS.
+    </div>
+
+    <div class="analogy-box">
+        <strong>Restaurant Menu Analogy:</strong><br>
+        Imagine organizing menu items on a board:
+        <ul>
+            <li><strong>row</strong> = Menu items arranged horizontally across the board → (like appetizers in a row)</li>
+            <li><strong>row-reverse</strong> = Same horizontal arrangement but reversed order ←</li>
+            <li><strong>column</strong> = Menu items stacked vertically ↓ (like a traditional menu list)</li>
+            <li><strong>column-reverse</strong> = Vertical stack but bottom-to-top ↑ (like stacking plates in a dishwasher)</li>
+        </ul>
+    </div>
+
+    <div class="axis-diagram">
+        <strong>Understanding the MAIN AXIS vs CROSS AXIS:</strong><br><br>
+        <strong>flex-direction: row</strong> (default)<br>
+        Main Axis: Horizontal → (justify-content works here)<br>
+        Cross Axis: Vertical ↓ (align-items works here)<br><br>
+        <strong>flex-direction: column</strong><br>
+        Main Axis: Vertical ↓ (justify-content works here)<br>
+        Cross Axis: Horizontal → (align-items works here)<br><br>
+        <strong>🤯 Mind-Blowing Fact:</strong> When you change flex-direction, justify-content and align-items switch their axes!
+    </div>
+
+    <h2>Value 1: row (Default - Left to Right)</h2>
+    <p>Items flow HORIZONTALLY from left to right <span class="arrow">→</span></p>
+    <div class="flex-container direction-row">
+        <div class="menu-item">1️⃣ First</div>
+        <div class="menu-item">2️⃣ Second</div>
+        <div class="menu-item">3️⃣ Third</div>
+    </div>
+    <div class="code-box">
+        .container {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;flex-direction: row; /* Default, items go left → right */
+        }
+    </div>
+    <div class="analogy-box">
+        <strong>Social Media Example:</strong> Instagram Stories row at the top of the app - goes left to right!
+    </div>
+
+    <h2>Value 2: row-reverse (Right to Left)</h2>
+    <p>Items flow HORIZONTALLY from right to left <span class="arrow">←</span></p>
+    <div class="flex-container direction-row-reverse">
+        <div class="menu-item">1️⃣ First</div>
+        <div class="menu-item">2️⃣ Second</div>
+        <div class="menu-item">3️⃣ Third</div>
+    </div>
+    <div class="code-box">
+        .container {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;flex-direction: row-reverse; /* Items go right ← left */
+        }
+    </div>
+    <div class="visual-aid">
+        <strong>Notice:</strong> The FIRST item in HTML now appears on the RIGHT!<br>
+        The visual order is REVERSED, but the HTML order stays the same.
+    </div>
+
+    <h2>Value 3: column (Top to Bottom)</h2>
+    <p>Items flow VERTICALLY from top to bottom <span class="arrow">↓</span></p>
+    <div class="flex-container direction-column">
+        <div class="menu-item">1️⃣ First</div>
+        <div class="menu-item">2️⃣ Second</div>
+        <div class="menu-item">3️⃣ Third</div>
+    </div>
+    <div class="code-box">
+        .container {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;flex-direction: column; /* Items stack top ↓ bottom */
+        }
+    </div>
+    <div class="analogy-box">
+        <strong>Social Media Example:</strong> Instagram Feed - posts stack vertically as you scroll down!
+    </div>
+
+    <h2>Value 4: column-reverse (Bottom to Top)</h2>
+    <p>Items flow VERTICALLY from bottom to top <span class="arrow">↑</span></p>
+    <div class="flex-container direction-column-reverse">
+        <div class="menu-item">1️⃣ First</div>
+        <div class="menu-item">2️⃣ Second</div>
+        <div class="menu-item">3️⃣ Third</div>
+    </div>
+    <div class="code-box">
+        .container {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;flex-direction: column-reverse; /* Items stack bottom ↑ top */
+        }
+    </div>
+    <div class="visual-aid">
+        <strong>Notice:</strong> The FIRST item in HTML now appears at the BOTTOM!<br>
+        This is useful for chat interfaces where newest messages appear at the bottom.
+    </div>
+
+    <h2>THE BIG REVEAL: How Flex-Direction Changes Everything</h2>
+    <div class="axis-diagram">
+        <strong>With flex-direction: row (horizontal)</strong><br>
+        <code>justify-content</code> controls HORIZONTAL spacing ←→<br>
+        <code>align-items</code> controls VERTICAL alignment ↑↓<br><br>
+
+        <strong>With flex-direction: column (vertical)</strong><br>
+        <code>justify-content</code> controls VERTICAL spacing ↑↓<br>
+        <code>align-items</code> controls HORIZONTAL alignment ←→<br><br>
+
+        <strong>Why?</strong> Because justify-content ALWAYS works on the MAIN axis,<br>
+        and align-items ALWAYS works on the CROSS axis.<br>
+        Changing flex-direction SWITCHES which axis is which!
+    </div>
+
+    <h2>Real-World Example: Vertical Navigation Sidebar</h2>
+    <p>Restaurant dashboard with vertical menu (like a mobile app navigation):</p>
+    <div style="display: flex;">
+        <div style="display: flex; flex-direction: column; background-color: #2c3e50; color: white; padding: 20px; width: 200px; border-radius: 8px; gap: 10px;">
+            <div style="background-color: #34495e; padding: 15px; border-radius: 5px; text-align: center; font-weight: bold;">
+                🍝 Bella's Kitchen
+            </div>
+            <div style="background-color: #34495e; padding: 10px; border-radius: 5px; cursor: pointer;">📊 Dashboard</div>
+            <div style="background-color: #e74c3c; padding: 10px; border-radius: 5px; cursor: pointer;">📋 Orders</div>
+            <div style="background-color: #34495e; padding: 10px; border-radius: 5px; cursor: pointer;">🍕 Menu</div>
+            <div style="background-color: #34495e; padding: 10px; border-radius: 5px; cursor: pointer;">👥 Staff</div>
+            <div style="background-color: #34495e; padding: 10px; border-radius: 5px; cursor: pointer;">⚙️ Settings</div>
+        </div>
+        <div style="flex: 1; padding: 20px;">
+            <h3>Main Content Area</h3>
+            <p>The sidebar uses <code>flex-direction: column</code> to stack navigation items vertically!</p>
+        </div>
+    </div>
+    <div class="code-box" style="margin-top: 10px;">
+        .sidebar {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;flex-direction: column; /* Stack items vertically */<br>
+        &nbsp;&nbsp;gap: 10px; /* Space between items */
+        }<br><br>
+        .nav-item {<br>
+        &nbsp;&nbsp;padding: 10px;<br>
+        &nbsp;&nbsp;background-color: #34495e;<br>
+        &nbsp;&nbsp;border-radius: 5px;<br>
+        }
+    </div>
+
+    <h2>Another Example: Horizontal Card Row</h2>
+    <p>Restaurant featured dishes displayed horizontally (like Netflix movie row):</p>
+    <div style="display: flex; flex-direction: row; gap: 20px; overflow-x: auto; padding: 20px; background-color: #fff; border-radius: 8px;">
+        <div style="min-width: 200px; background-color: #f5f5f5; border-radius: 8px; padding: 15px; text-align: center;">
+            <div style="font-size: 3em;">🍕</div>
+            <strong>Margherita Pizza</strong>
+            <p>$12.99</p>
+        </div>
+        <div style="min-width: 200px; background-color: #f5f5f5; border-radius: 8px; padding: 15px; text-align: center;">
+            <div style="font-size: 3em;">🍝</div>
+            <strong>Carbonara</strong>
+            <p>$14.99</p>
+        </div>
+        <div style="min-width: 200px; background-color: #f5f5f5; border-radius: 8px; padding: 15px; text-align: center;">
+            <div style="font-size: 3em;">🥗</div>
+            <strong>Caesar Salad</strong>
+            <p>$9.99</p>
+        </div>
+        <div style="min-width: 200px; background-color: #f5f5f5; border-radius: 8px; padding: 15px; text-align: center;">
+            <div style="font-size: 3em;">🍰</div>
+            <strong>Tiramisu</strong>
+            <p>$7.99</p>
+        </div>
+    </div>
+    <div class="code-box" style="margin-top: 10px;">
+        .featured-row {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;flex-direction: row; /* Items go left to right */<br>
+        &nbsp;&nbsp;gap: 20px;<br>
+        &nbsp;&nbsp;overflow-x: auto; /* Allow horizontal scrolling */
+        }
+    </div>
+
+    <h2>Quick Decision Guide: When to Use Each Direction</h2>
+    <div class="visual-aid">
+        <strong>row (default):</strong> Navigation bars, button groups, horizontal image galleries, breadcrumbs<br><br>
+        <strong>row-reverse:</strong> Rare. When you need visual order opposite to HTML order (RTL languages)<br><br>
+        <strong>column:</strong> Vertical navigation menus, form layouts, mobile layouts, card stacks<br><br>
+        <strong>column-reverse:</strong> Rare. Chat messages (newest at bottom), priority lists (highest at bottom)
+    </div>
+
+    <h2>Common Use Cases</h2>
+    <div class="visual-aid">
+        <strong>Desktop Navigation Bar:</strong> <code>flex-direction: row</code> (horizontal)<br>
+        <strong>Mobile Navigation Menu:</strong> <code>flex-direction: column</code> (vertical)<br>
+        <strong>Card Grid:</strong> <code>flex-direction: row</code> + <code>flex-wrap: wrap</code> (wraps to rows)<br>
+        <strong>Sidebar Menu:</strong> <code>flex-direction: column</code> (stacked vertically)<br>
+        <strong>Footer Links:</strong> <code>flex-direction: row</code> on desktop, <code>column</code> on mobile
+    </div>
+
+    <div class="explanation">
+        <strong>Key Takeaways:</strong>
+        <ul>
+            <li>flex-direction changes which way items flow (the MAIN AXIS)</li>
+            <li><code>row</code> = horizontal (left to right) - DEFAULT</li>
+            <li><code>column</code> = vertical (top to bottom) - COMMON for sidebars</li>
+            <li>Changing direction FLIPS what justify-content and align-items control</li>
+            <li>Use <code>row</code> for navigation bars, <code>column</code> for vertical menus</li>
+        </ul>
+    </div>
+
+    <div class="analogy-box">
+        <strong>Next Up:</strong> File 05 will show you <code>flex-wrap</code> which lets items wrap to multiple rows (like a photo grid that wraps when the screen gets narrow).
+    </div>
+</body>
+</html>

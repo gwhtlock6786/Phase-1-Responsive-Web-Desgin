@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid Alignment - CSS Grid Example 6</title>
+  <style>
+    /* EXAMPLE 6: GRID ALIGNMENT - justify and align properties */
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 2rem;
+      background: #f4f4f4;
+    }
+
+    h1, h2 {
+      color: #2c3e50;
+    }
+
+    .explanation {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      border-left: 4px solid #f39c12;
+    }
+
+    .grid-demo {
+      background: #ecf0f1;
+      border: 3px dashed #95a5a6;
+      padding: 1rem;
+      margin-bottom: 2rem;
+      min-height: 300px;
+    }
+
+    .grid-item {
+      background: #f39c12;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      border-radius: 4px;
+    }
+
+    /* ALIGNMENT EXAMPLES */
+
+    /* Default alignment (stretch) */
+    .default-align {
+      display: grid;
+      grid-template-columns: repeat(3, 150px);
+      grid-template-rows: repeat(2, 100px);
+      gap: 1rem;
+    }
+
+    /* justify-items: start - Items align to left of cell */
+    .justify-start {
+      display: grid;
+      grid-template-columns: repeat(3, 200px);
+      gap: 1rem;
+      justify-items: start; /* Horizontal alignment of items in cells */
+    }
+
+    /* justify-items: center - Items align to center of cell */
+    .justify-center {
+      display: grid;
+      grid-template-columns: repeat(3, 200px);
+      gap: 1rem;
+      justify-items: center;
+    }
+
+    /* justify-items: end - Items align to right of cell */
+    .justify-end {
+      display: grid;
+      grid-template-columns: repeat(3, 200px);
+      gap: 1rem;
+      justify-items: end;
+    }
+
+    /* align-items: start - Items align to top of cell */
+    .align-start {
+      display: grid;
+      grid-template-columns: repeat(3, 150px);
+      grid-template-rows: 150px;
+      gap: 1rem;
+      align-items: start; /* Vertical alignment of items in cells */
+    }
+
+    /* align-items: center - Items align to vertical center of cell */
+    .align-center {
+      display: grid;
+      grid-template-columns: repeat(3, 150px);
+      grid-template-rows: 150px;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    /* align-items: end - Items align to bottom of cell */
+    .align-end {
+      display: grid;
+      grid-template-columns: repeat(3, 150px);
+      grid-template-rows: 150px;
+      gap: 1rem;
+      align-items: end;
+    }
+
+    /* place-items: center - Centers items both horizontally and vertically */
+    .place-center {
+      display: grid;
+      grid-template-columns: repeat(3, 150px);
+      grid-template-rows: 150px;
+      gap: 1rem;
+      place-items: center; /* Shorthand for justify-items + align-items */
+    }
+
+    /* Centering the entire grid in container */
+    .center-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      gap: 1rem;
+      justify-content: center; /* Centers the entire grid horizontally */
+      align-content: center; /* Centers the entire grid vertically */
+      min-height: 300px;
+    }
+
+    .code-snippet {
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 1rem;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.875rem;
+      margin: 1rem 0;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Grid Alignment - Controlling Item Positioning</h1>
+
+  <div class="explanation">
+    <h2>Two Types of Alignment:</h2>
+    <ol>
+      <li><strong>Align ITEMS within their cells</strong> (justify-items, align-items, place-items)</li>
+      <li><strong>Align the GRID within its container</strong> (justify-content, align-content, place-content)</li>
+    </ol>
+
+    <h3>Quick Reference:</h3>
+    <ul>
+      <li><strong>justify-items:</strong> Horizontal alignment of items IN cells (left, center, right)</li>
+      <li><strong>align-items:</strong> Vertical alignment of items IN cells (top, center, bottom)</li>
+      <li><strong>place-items:</strong> Shorthand for both (e.g., place-items: center)</li>
+      <li><strong>justify-content:</strong> Horizontal alignment of entire grid in container</li>
+      <li><strong>align-content:</strong> Vertical alignment of entire grid in container</li>
+    </ul>
+
+    <p><strong>Analogy:</strong> justify-items is like deciding where plates sit ON each placemat. justify-content is like deciding where the whole table sits IN the room.</p>
+  </div>
+
+  <!-- DEFAULT ALIGNMENT (STRETCH) -->
+  <h2>Default: Items Stretch to Fill Cells</h2>
+  <div class="grid-demo default-align">
+    <div class="grid-item">1</div>
+    <div class="grid-item">2</div>
+    <div class="grid-item">3</div>
+  </div>
+  <div class="code-snippet">
+/* Default behavior - items stretch to fill grid cells */
+.default-align {
+  display: grid;
+  grid-template-columns: repeat(3, 150px);
+  /* justify-items and align-items default to "stretch" */
+}
+  </div>
+
+  <!-- JUSTIFY-ITEMS: START -->
+  <h2>justify-items: start (Align Items Left)</h2>
+  <div class="grid-demo justify-start">
+    <div class="grid-item">Left</div>
+    <div class="grid-item">Aligned</div>
+    <div class="grid-item">Items</div>
+  </div>
+  <div class="code-snippet">
+.justify-start {
+  display: grid;
+  grid-template-columns: repeat(3, 200px);
+  justify-items: start; /* Items align to LEFT of their cells */
+}
+  </div>
+
+  <!-- JUSTIFY-ITEMS: CENTER -->
+  <h2>justify-items: center (Align Items Center)</h2>
+  <div class="grid-demo justify-center">
+    <div class="grid-item">Center</div>
+    <div class="grid-item">Aligned</div>
+    <div class="grid-item">Items</div>
+  </div>
+  <div class="code-snippet">
+.justify-center {
+  display: grid;
+  grid-template-columns: repeat(3, 200px);
+  justify-items: center; /* Items align to CENTER of their cells */
+}
+  </div>
+
+  <!-- JUSTIFY-ITEMS: END -->
+  <h2>justify-items: end (Align Items Right)</h2>
+  <div class="grid-demo justify-end">
+    <div class="grid-item">Right</div>
+    <div class="grid-item">Aligned</div>
+    <div class="grid-item">Items</div>
+  </div>
+  <div class="code-snippet">
+.justify-end {
+  display: grid;
+  grid-template-columns: repeat(3, 200px);
+  justify-items: end; /* Items align to RIGHT of their cells */
+}
+  </div>
+
+  <!-- ALIGN-ITEMS: START -->
+  <h2>align-items: start (Align Items Top)</h2>
+  <div class="grid-demo align-start">
+    <div class="grid-item">Top</div>
+    <div class="grid-item">Aligned</div>
+    <div class="grid-item">Items</div>
+  </div>
+  <div class="code-snippet">
+.align-start {
+  display: grid;
+  grid-template-columns: repeat(3, 150px);
+  grid-template-rows: 150px; /* Tall rows to show alignment */
+  align-items: start; /* Items align to TOP of their cells */
+}
+  </div>
+
+  <!-- ALIGN-ITEMS: CENTER -->
+  <h2>align-items: center (Align Items Middle)</h2>
+  <div class="grid-demo align-center">
+    <div class="grid-item">Middle</div>
+    <div class="grid-item">Aligned</div>
+    <div class="grid-item">Items</div>
+  </div>
+  <div class="code-snippet">
+.align-center {
+  display: grid;
+  grid-template-columns: repeat(3, 150px);
+  grid-template-rows: 150px;
+  align-items: center; /* Items align to MIDDLE of their cells */
+}
+  </div>
+
+  <!-- ALIGN-ITEMS: END -->
+  <h2>align-items: end (Align Items Bottom)</h2>
+  <div class="grid-demo align-end">
+    <div class="grid-item">Bottom</div>
+    <div class="grid-item">Aligned</div>
+    <div class="grid-item">Items</div>
+  </div>
+  <div class="code-snippet">
+.align-end {
+  display: grid;
+  grid-template-columns: repeat(3, 150px);
+  grid-template-rows: 150px;
+  align-items: end; /* Items align to BOTTOM of their cells */
+}
+  </div>
+
+  <!-- PLACE-ITEMS: CENTER (BOTH) -->
+  <h2>place-items: center (Center Both Ways)</h2>
+  <div class="grid-demo place-center">
+    <div class="grid-item">Perfectly</div>
+    <div class="grid-item">Centered</div>
+    <div class="grid-item">Items</div>
+  </div>
+  <div class="code-snippet">
+.place-center {
+  display: grid;
+  grid-template-columns: repeat(3, 150px);
+  grid-template-rows: 150px;
+  place-items: center; /* Shorthand: justify-items + align-items = center */
+}
+  </div>
+
+  <!-- CENTERING THE ENTIRE GRID -->
+  <h2>Centering the Entire Grid in Container</h2>
+  <div class="grid-demo center-grid">
+    <div class="grid-item">1</div>
+    <div class="grid-item">2</div>
+    <div class="grid-item">3</div>
+    <div class="grid-item">4</div>
+    <div class="grid-item">5</div>
+    <div class="grid-item">6</div>
+  </div>
+  <div class="code-snippet">
+.center-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  justify-content: center; /* Centers the ENTIRE GRID horizontally */
+  align-content: center; /* Centers the ENTIRE GRID vertically */
+  min-height: 300px;
+}
+  </div>
+
+  <div class="explanation">
+    <h3>Common Use Cases:</h3>
+    <ul>
+      <li><strong>place-items: center</strong> - Perfect for centering badges, icons, or small content</li>
+      <li><strong>align-items: start</strong> - When items have different heights, align to top</li>
+      <li><strong>justify-content: center</strong> - Center a grid of buttons or cards</li>
+      <li><strong>Default (stretch)</strong> - Most common for cards, keeps consistent sizes</li>
+    </ul>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nested Grids - CSS Grid Example 5</title>
+  <style>
+    /*
+    EXAMPLE 5: NESTED GRIDS (Grid Within Grid)
+
+    WHY: Complex layouts often need grids inside grids
+    WHEN: Dashboard with grid of cards, each card has grid layout inside
+    CONCEPT: Any grid item can itself be a grid container
+    */
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 2rem;
+      background: #f4f4f4;
+    }
+
+    h1 {
+      color: #2c3e50;
+      margin-bottom: 1rem;
+    }
+
+    .explanation {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      border-left: 4px solid #1abc9c;
+    }
+
+    .code-snippet {
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 1rem;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.875rem;
+      margin: 1rem 0;
+      overflow-x: auto;
+    }
+
+    /*
+    OUTER GRID: The main page layout
+    */
+    .outer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    /*
+    GRID CARDS: These are items in the outer grid
+    BUT ALSO containers for inner grids!
+    */
+    .card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      color: #1abc9c;
+      border-bottom: 2px solid #1abc9c;
+      padding-bottom: 0.5rem;
+    }
+
+    /*
+    INNER GRID: Layout INSIDE each card
+    Notice: Same grid properties, just applied to a nested element
+    */
+    .card-content {
+      display: grid; /* This card's content is ALSO a grid! */
+      grid-template-columns: repeat(2, 1fr); /* 2 columns inside card */
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .stat-box {
+      background: #e8f8f5;
+      padding: 1rem;
+      border-radius: 4px;
+      text-align: center;
+      border: 2px solid #1abc9c;
+    }
+
+    .stat-box .number {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #1abc9c;
+    }
+
+    .stat-box .label {
+      font-size: 0.875rem;
+      color: #7f8c8d;
+      margin-top: 0.5rem;
+    }
+
+    /* Complex nested example */
+    .complex-card .card-content {
+      display: grid;
+      grid-template-columns: 1fr 2fr; /* Asymmetric columns */
+      gap: 1.5rem;
+    }
+
+    .card-sidebar {
+      background: #3498db;
+      color: white;
+      padding: 1rem;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card-main {
+      display: grid; /* ANOTHER nested grid! (3 levels deep!) */
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .mini-box {
+      background: #ecf0f1;
+      padding: 0.75rem;
+      border-radius: 4px;
+      text-align: center;
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Nested Grids - Grids Within Grids</h1>
+
+  <div class="explanation">
+    <h2>Key Concept: Any Grid Item Can Be a Grid Container</h2>
+    <p>Just like you can put a flexbox inside a flexbox, you can put a grid inside a grid!</p>
+
+    <h3>Why Nest Grids?</h3>
+    <ul>
+      <li><strong>Complex layouts:</strong> Overall page grid + card content grid</li>
+      <li><strong>Component encapsulation:</strong> Each card controls its own internal layout</li>
+      <li><strong>Flexibility:</strong> Outer grid adapts to screen size, inner grids stay consistent</li>
+      <li><strong>Real-world:</strong> Dashboard cards, product listings, photo galleries with info</li>
+    </ul>
+
+    <h3>The Pattern:</h3>
+    <div class="code-snippet">
+/* OUTER GRID: Main layout */
+.outer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+/* INNER GRID: Inside each card */
+.card-content {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+    </div>
+
+    <p><strong>Think of it like:</strong> A restaurant with multiple table sections (outer grid). Each section has tables arranged in a grid (inner grid). Two levels of organization!</p>
+  </div>
+
+  <!-- OUTER GRID CONTAINER -->
+  <div class="outer-grid">
+
+    <!-- CARD 1: Simple nested grid -->
+    <div class="card">
+      <h2>Dashboard Card 1</h2>
+      <p>This card has a 2x2 grid of stats inside it:</p>
+
+      <!-- INNER GRID -->
+      <div class="card-content">
+        <div class="stat-box">
+          <div class="number">150</div>
+          <div class="label">Orders</div>
+        </div>
+        <div class="stat-box">
+          <div class="number">$4,200</div>
+          <div class="label">Revenue</div>
+        </div>
+        <div class="stat-box">
+          <div class="number">98%</div>
+          <div class="label">Satisfaction</div>
+        </div>
+        <div class="stat-box">
+          <div class="number">12</div>
+          <div class="label">New Users</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2: Another nested grid -->
+    <div class="card">
+      <h2>Dashboard Card 2</h2>
+      <p>Same outer grid, different content:</p>
+
+      <!-- INNER GRID (same structure, different data) -->
+      <div class="card-content">
+        <div class="stat-box">
+          <div class="number">89</div>
+          <div class="label">Projects</div>
+        </div>
+        <div class="stat-box">
+          <div class="number">15</div>
+          <div class="label">Active</div>
+        </div>
+        <div class="stat-box">
+          <div class="number">24</div>
+          <div class="label">Team Members</div>
+        </div>
+        <div class="stat-box">
+          <div class="number">100%</div>
+          <div class="label">Uptime</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3: Complex nested grid (3 levels!) -->
+    <div class="card complex-card">
+      <h2>Complex Nested Grid</h2>
+      <p>This has 3 levels: Outer grid → Card grid → Mini grid</p>
+
+      <!-- INNER GRID (Level 2) -->
+      <div class="card-content">
+        <div class="card-sidebar">
+          <strong>Featured</strong>
+          <p style="font-size: 0.875rem; margin: 0.5rem 0 0 0;">Category A</p>
+        </div>
+
+        <!-- ANOTHER NESTED GRID (Level 3!) -->
+        <div class="card-main">
+          <div class="mini-box">Item 1</div>
+          <div class="mini-box">Item 2</div>
+          <div class="mini-box">Item 3</div>
+          <div class="mini-box">Item 4</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4: Yet another card in outer grid -->
+    <div class="card">
+      <h2>Dashboard Card 4</h2>
+      <p>Resize window - outer grid adapts, inner grids stay consistent:</p>
+
+      <!-- INNER GRID -->
+      <div class="card-content">
+        <div class="stat-box">
+          <div class="number">42</div>
+          <div class="label">Tasks</div>
+        </div>
+        <div class="stat-box">
+          <div class="number">8</div>
+          <div class="label">Completed</div>
+        </div>
+        <div class="stat-box">
+          <div class="number">5</div>
+          <div class="label">In Progress</div>
+        </div>
+        <div class="stat-box">
+          <div class="number">29</div>
+          <div class="label">Pending</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <!-- End outer grid -->
+
+  <div class="explanation" style="margin-top: 2rem;">
+    <h3>Complete Code Structure:</h3>
+    <div class="code-snippet">
+&lt;!-- OUTER GRID: Main container --&gt;
+&lt;div class="outer-grid"&gt;
+
+  &lt;!-- This div is a GRID ITEM (in outer-grid) --&gt;
+  &lt;!-- AND a CONTAINER (for inner grid) --&gt;
+  &lt;div class="card"&gt;
+    &lt;h2&gt;Card Title&lt;/h2&gt;
+
+    &lt;!-- INNER GRID: Content inside card --&gt;
+    &lt;div class="card-content"&gt;
+      &lt;div class="stat-box"&gt;Stat 1&lt;/div&gt;
+      &lt;div class="stat-box"&gt;Stat 2&lt;/div&gt;
+      &lt;div class="stat-box"&gt;Stat 3&lt;/div&gt;
+      &lt;div class="stat-box"&gt;Stat 4&lt;/div&gt;
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+&lt;/div&gt;
+    </div>
+
+    <h3>Key Insights:</h3>
+    <ul>
+      <li><strong>Independence:</strong> Outer and inner grids are independent - changing one doesn't affect the other</li>
+      <li><strong>Responsive:</strong> Outer grid adapts to screen size (cards stack on mobile), inner grids stay consistent</li>
+      <li><strong>Reusable:</strong> Same inner grid structure can be used in multiple cards</li>
+      <li><strong>No limit:</strong> You can nest as deep as needed (but 2-3 levels is usually plenty!)</li>
+    </ul>
+
+    <h3>Common Nested Grid Patterns:</h3>
+    <p><strong>Dashboard Cards:</strong> Outer grid for card layout, inner grid for stats</p>
+    <p><strong>Product Listings:</strong> Outer grid for products, inner grid for product details (image + info)</p>
+    <p><strong>Image Gallery:</strong> Outer grid for images, inner grid for caption/metadata below each</p>
+    <p><strong>Blog Layout:</strong> Outer grid for posts, inner grid for post content (image + text + meta)</p>
+
+    <h3>Try This:</h3>
+    <ol>
+      <li>Resize your browser window - watch outer grid adapt while inner grids stay 2 columns</li>
+      <li>Open DevTools and enable grid overlay on BOTH .outer-grid AND .card-content</li>
+      <li>See how two separate grid systems work independently</li>
+    </ol>
+
+    <h3>Grid vs Flexbox for Nesting:</h3>
+    <p>You can also mix Grid and Flexbox:</p>
+    <div class="code-snippet">
+/* OUTER: Grid for main layout */
+.outer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+/* INNER: Flexbox for card content (sometimes easier!) */
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+    </div>
+    <p><strong>Use what makes sense:</strong> Grid for 2D layouts, Flexbox for 1D layouts, even when nested!</p>
+  </div>
+
+</body>
+</html>

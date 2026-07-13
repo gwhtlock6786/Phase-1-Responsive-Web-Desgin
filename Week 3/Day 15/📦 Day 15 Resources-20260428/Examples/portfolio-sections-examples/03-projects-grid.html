@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects Grid Examples</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+
+  <!-- ========================================
+       PROJECTS GRID EXAMPLES
+       Showcase portfolio projects professionally
+       ======================================== -->
+
+  <!-- PROJECTS PATTERN 1: Card Grid with Images -->
+  <section class="py-16 px-6">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Section heading -->
+      <h2 class="text-4xl font-bold text-center mb-4 text-gray-800">
+        My Projects
+      </h2>
+      <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+        Here are some of the projects I've built while learning web development.
+        Each project showcases different skills and technologies.
+      </p>
+
+      <!-- Projects grid - 1 column mobile, 2 tablet, 3 desktop -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Project Card 1 -->
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+          <!-- Project image/screenshot placeholder -->
+          <div class="h-48 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-6xl">
+            🍕
+          </div>
+
+          <!-- Card content -->
+          <div class="p-6">
+            <!-- Project title -->
+            <h3 class="text-2xl font-bold mb-2 text-gray-800">
+              Joe's Pizza Website
+            </h3>
+
+            <!-- Project description -->
+            <p class="text-gray-600 mb-4">
+              Responsive restaurant website featuring menu, hours, location map,
+              and contact form. Built using HTML5 semantic elements and CSS Grid.
+            </p>
+
+            <!-- Technology badges -->
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">HTML5</span>
+              <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">CSS3</span>
+              <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">Grid</span>
+            </div>
+
+            <!-- Project links -->
+            <div class="flex gap-4">
+              <a href="#" class="text-blue-600 hover:text-blue-800 font-semibold flex items-center gap-1">
+                View Live →
+              </a>
+              <a href="#" class="text-gray-600 hover:text-gray-800 font-semibold flex items-center gap-1">
+                Code →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Card 2 -->
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+          <div class="h-48 bg-gradient-to-br from-purple-400 to-pink-600 flex items-center justify-center text-white text-6xl">
+            📝
+          </div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold mb-2 text-gray-800">
+              Personal Bio Page
+            </h3>
+            <p class="text-gray-600 mb-4">
+              My first HTML/CSS project. A single-page site introducing myself,
+              my skills, and my journey into web development.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">HTML5</span>
+              <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">CSS3</span>
+              <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm">Flexbox</span>
+            </div>
+            <div class="flex gap-4">
+              <a href="#" class="text-blue-600 hover:text-blue-800 font-semibold">
+                View Live →
+              </a>
+              <a href="#" class="text-gray-600 hover:text-gray-800 font-semibold">
+                Code →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Card 3 -->
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+          <div class="h-48 bg-gradient-to-br from-green-400 to-cyan-600 flex items-center justify-center text-white text-6xl">
+            🏪
+          </div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold mb-2 text-gray-800">
+              Retail Store Landing
+            </h3>
+            <p class="text-gray-600 mb-4">
+              Landing page for local retail store with product showcase,
+              store hours, and newsletter signup form.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">HTML5</span>
+              <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">Tailwind</span>
+              <span class="bg-pink-100 text-pink-800 px-3 py-1 rounded-full text-sm">Forms</span>
+            </div>
+            <div class="flex gap-4">
+              <a href="#" class="text-blue-600 hover:text-blue-800 font-semibold">
+                View Live →
+              </a>
+              <a href="#" class="text-gray-600 hover:text-gray-800 font-semibold">
+                Code →
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS PATTERN 2: List View with Details -->
+  <section class="py-16 px-6 bg-white">
+    <div class="max-w-4xl mx-auto">
+
+      <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">
+        Featured Projects
+      </h2>
+
+      <!-- Project list - each project is a row -->
+      <div class="space-y-12">
+
+        <!-- Project 1 -->
+        <div class="flex flex-col md:flex-row gap-6 items-center">
+          <!-- Project image -->
+          <div class="w-full md:w-1/2">
+            <div class="h-64 bg-gradient-to-br from-blue-400 to-purple-600 rounded-lg flex items-center justify-center text-white text-7xl">
+              🍽️
+            </div>
+          </div>
+
+          <!-- Project details -->
+          <div class="w-full md:w-1/2">
+            <h3 class="text-3xl font-bold mb-3 text-gray-800">
+              Restaurant Menu Website
+            </h3>
+            <p class="text-gray-600 mb-4 leading-relaxed">
+              Multi-page restaurant website featuring dynamic menu sections,
+              online ordering form, and interactive location map. Demonstrates
+              responsive design principles and semantic HTML structure.
+            </p>
+
+            <!-- Tech stack -->
+            <div class="mb-4">
+              <h4 class="font-semibold text-gray-700 mb-2">Technologies Used:</h4>
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-sm">HTML5</span>
+                <span class="bg-green-100 text-green-800 px-3 py-1 rounded text-sm">CSS3</span>
+                <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded text-sm">CSS Grid</span>
+                <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded text-sm">Responsive</span>
+              </div>
+            </div>
+
+            <!-- Key features -->
+            <div class="mb-4">
+              <h4 class="font-semibold text-gray-700 mb-2">Key Features:</h4>
+              <ul class="list-disc list-inside text-gray-600 space-y-1">
+                <li>Mobile-first responsive design</li>
+                <li>Semantic HTML5 structure</li>
+                <li>Accessible forms and navigation</li>
+                <li>CSS Grid layout system</li>
+              </ul>
+            </div>
+
+            <!-- Links -->
+            <div class="flex gap-4">
+              <a href="#" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg transition-colors">
+                View Live Site
+              </a>
+              <a href="#" class="border-2 border-blue-500 text-blue-500 hover:bg-blue-50 px-6 py-2 rounded-lg transition-colors">
+                View Code
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 (image on right this time for visual variety) -->
+        <div class="flex flex-col md:flex-row-reverse gap-6 items-center">
+          <div class="w-full md:w-1/2">
+            <div class="h-64 bg-gradient-to-br from-green-400 to-cyan-600 rounded-lg flex items-center justify-center text-white text-7xl">
+              📅
+            </div>
+          </div>
+
+          <div class="w-full md:w-1/2">
+            <h3 class="text-3xl font-bold mb-3 text-gray-800">
+              Shift Scheduler
+            </h3>
+            <p class="text-gray-600 mb-4 leading-relaxed">
+              Employee shift scheduling interface for service industry. Displays
+              weekly schedules in an organized, readable format with color-coded
+              shifts and employee roles.
+            </p>
+
+            <div class="mb-4">
+              <h4 class="font-semibold text-gray-700 mb-2">Technologies Used:</h4>
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-sm">HTML5</span>
+                <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded text-sm">Tailwind CSS</span>
+                <span class="bg-pink-100 text-pink-800 px-3 py-1 rounded text-sm">Tables</span>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <h4 class="font-semibold text-gray-700 mb-2">Key Features:</h4>
+              <ul class="list-disc list-inside text-gray-600 space-y-1">
+                <li>Responsive table layout</li>
+                <li>Color-coded shift types</li>
+                <li>Print-friendly styling</li>
+                <li>Service industry focused</li>
+              </ul>
+            </div>
+
+            <div class="flex gap-4">
+              <a href="#" class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg transition-colors">
+                View Live Site
+              </a>
+              <a href="#" class="border-2 border-green-500 text-green-500 hover:bg-green-50 px-6 py-2 rounded-lg transition-colors">
+                View Code
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS PATTERN 3: Compact Grid -->
+  <section class="py-16 px-6 bg-gray-50">
+    <div class="max-w-5xl mx-auto">
+
+      <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">
+        All Projects
+      </h2>
+
+      <!-- Compact grid - smaller cards, 4 columns on large screens -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Compact Card 1 -->
+        <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow">
+          <div class="text-4xl mb-3">🍕</div>
+          <h3 class="font-bold mb-2 text-gray-800">Pizza Website</h3>
+          <p class="text-sm text-gray-600 mb-3">Restaurant site with menu</p>
+          <div class="flex gap-2">
+            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">HTML</span>
+            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">CSS</span>
+          </div>
+        </div>
+
+        <!-- Compact Card 2 -->
+        <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow">
+          <div class="text-4xl mb-3">📝</div>
+          <h3 class="font-bold mb-2 text-gray-800">Bio Page</h3>
+          <p class="text-sm text-gray-600 mb-3">Personal introduction</p>
+          <div class="flex gap-2">
+            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">HTML</span>
+            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">CSS</span>
+          </div>
+        </div>
+
+        <!-- Compact Card 3 -->
+        <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow">
+          <div class="text-4xl mb-3">🏪</div>
+          <h3 class="font-bold mb-2 text-gray-800">Store Landing</h3>
+          <p class="text-sm text-gray-600 mb-3">Retail store page</p>
+          <div class="flex gap-2">
+            <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Tailwind</span>
+          </div>
+        </div>
+
+        <!-- Compact Card 4 -->
+        <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow">
+          <div class="text-4xl mb-3">📅</div>
+          <h3 class="font-bold mb-2 text-gray-800">Shift Scheduler</h3>
+          <p class="text-sm text-gray-600 mb-3">Weekly schedule view</p>
+          <div class="flex gap-2">
+            <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Tailwind</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DESIGN NOTES:
+
+  Pattern 1 - Card Grid:
+  - Best for: Standard portfolio with 3-6 projects
+  - Layout: Responsive grid (1-2-3 columns)
+  - Content: Image, title, description, tech stack, links
+  - Hover: Shadow grows on hover (hover:shadow-xl)
+
+  Pattern 2 - List View:
+  - Best for: Detailed project showcases (2-4 major projects)
+  - Layout: Alternating image position for visual interest
+  - Content: More detailed descriptions and feature lists
+  - Space: More vertical space per project
+
+  Pattern 3 - Compact Grid:
+  - Best for: Many projects (6+) without overwhelming
+  - Layout: 4 columns on large screens
+  - Content: Minimal info (title, emoji, brief description)
+  - Use: "All Projects" section or secondary projects
+
+  CUSTOMIZATION TIPS:
+  - Replace emoji with actual project screenshots
+  - Change grid columns: grid-cols-1 md:grid-cols-2 lg:grid-cols-3
+  - Adjust gap between cards: gap-8 (larger) or gap-4 (smaller)
+  - Add hover effects: hover:scale-105 transform transition-transform
+  - Link styling: Always make clickable elements obvious
+
+  WRITING PROJECT DESCRIPTIONS:
+  - Start with what the project does
+  - Mention key technologies used
+  - Highlight 1-2 standout features
+  - Keep it 2-3 sentences maximum
+  - Use action words (built, created, developed)
+
+  -->
+
+</body>
+</html>

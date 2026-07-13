@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restaurant Menu</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/menu.css" />
+  </head>
+
+  <body class="bg-gradient-to-br from-blue-100 to-indigo-200 min-h-screen">
+    <!-- NAV -->
+    <nav
+      class="flex flex-col md:flex-row justify-center bg-black/80 text-white backdrop-blur-md"
+    >
+      <a class="p-4 hover:bg-blue-300/30 transition" href="index.html">Home</a>
+      <a class="p-4 hover:bg-blue-300/30 transition" href="about.html">About</a>
+      <a class="p-4 hover:bg-blue-300/30 transition" href="project.html"
+        >Projects</a
+      >
+      <a class="p-4 hover:bg-blue-300/30 transition" href="contact.html"
+        >Contact</a
+      >
+      <a class="p-4 hover:bg-blue-300/30 transition" href="menu.html">Menu</a>
+    </nav>
+
+    <!-- HEADER -->
+    <header
+      class="text-center py-12 text-white bg-blue-600/70 backdrop-blur-md shadow-lg"
+    >
+      <h1 class="text-3xl font-bold">Our Menu</h1>
+    </header>
+
+    <!-- GRID -->
+    <main class="p-6">
+      <div
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto"
+      >
+        <!-- CARD -->
+        <div
+          class="bg-white/30 backdrop-blur-lg border border-white/30 rounded-2xl p-5 shadow-xl hover:-translate-y-2 hover:scale-[1.02] transition"
+        >
+          <img
+            src="../images/margherita-pizza.png"
+            class="rounded-xl mb-3 h-48 w-full object-cover hover:scale-105 transition"
+          />
+          <h3 class="text-lg font-bold text-slate-800">Margherita Pizza</h3>
+          <p class="text-gray-700">Fresh mozzarella, tomatoes, basil</p>
+          <p class="text-blue-600 font-bold mt-2">$12.99</p>
+        </div>
+
+        <div
+          class="bg-white/30 backdrop-blur-lg border border-white/30 rounded-2xl p-5 shadow-xl hover:-translate-y-2 hover:scale-[1.02] transition"
+        >
+          <img
+            src="../images/Pepperoni-Pizza.png"
+            class="rounded-xl mb-3 h-48 w-full object-cover hover:scale-105 transition"
+          />
+          <h3 class="text-lg font-bold text-slate-800">Pepperoni Pizza</h3>
+          <p class="text-gray-700">Classic pepperoni with cheese</p>
+          <p class="text-blue-600 font-bold mt-2">$14.99</p>
+        </div>
+
+        <div
+          class="bg-white/30 backdrop-blur-lg border border-white/30 rounded-2xl p-5 shadow-xl hover:-translate-y-2 hover:scale-[1.02] transition"
+        >
+          <img
+            src="../images/BBQ-Chicken-Pizza.png"
+            class="rounded-xl mb-3 h-48 w-full object-cover hover:scale-105 transition"
+          />
+          <h3 class="text-lg font-bold text-slate-800">BBQ Chicken Pizza</h3>
+          <p class="text-gray-700">BBQ sauce, grilled chicken, onions</p>
+          <p class="text-blue-600 font-bold mt-2">$15.99</p>
+        </div>
+
+        <div
+          class="bg-white/30 backdrop-blur-lg border border-white/30 rounded-2xl p-5 shadow-xl hover:-translate-y-2 hover:scale-[1.02] transition"
+        >
+          <img
+            src="../images/Veggie-Supreme.png"
+            class="rounded-xl mb-3 h-48 w-full object-cover hover:scale-105 transition"
+          />
+          <h3 class="text-lg font-bold text-slate-800">Veggie Supreme</h3>
+          <p class="text-gray-700">Mushrooms, peppers, olives, onions</p>
+          <p class="text-blue-600 font-bold mt-2">$13.99</p>
+        </div>
+
+        <div
+          class="bg-white/30 backdrop-blur-lg border border-white/30 rounded-2xl p-5 shadow-xl hover:-translate-y-2 hover:scale-[1.02] transition"
+        >
+          <img
+            src="../images/Meat-Lovers.png"
+            class="rounded-xl mb-3 h-48 w-full object-cover hover:scale-105 transition"
+          />
+          <h3 class="text-lg font-bold text-slate-800">Meat Lovers</h3>
+          <p class="text-gray-700">Pepperoni, sausage, ham, bacon</p>
+          <p class="text-blue-600 font-bold mt-2">$16.99</p>
+        </div>
+
+        <div
+          class="bg-white/30 backdrop-blur-lg border border-white/30 rounded-2xl p-5 shadow-xl hover:-translate-y-2 hover:scale-[1.02] transition"
+        >
+          <img
+            src="../images/Hawaiian-pizza.png"
+            class="rounded-xl mb-3 h-48 w-full object-cover hover:scale-105 transition"
+          />
+          <h3 class="text-lg font-bold text-slate-800">Hawaiian</h3>
+          <p class="text-gray-700">Ham, pineapple, cheese</p>
+          <p class="text-blue-600 font-bold mt-2">$14.99</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer
+      class="text-center p-6 bg-black/80 text-white backdrop-blur-md mt-10"
+    >
+      © 2026 Gershon Whitlock. All rights reserved.
+    </footer>
+  </body>
+</html>

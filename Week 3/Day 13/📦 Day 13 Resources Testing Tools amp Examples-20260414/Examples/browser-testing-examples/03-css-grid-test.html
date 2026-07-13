@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Grid Browser Test</title>
+    <!--
+        PURPOSE: Test CSS Grid layout across browsers
+        WHAT TO CHECK:
+        - Does the grid layout work in all browsers?
+        - Are grid columns equal width?
+        - Does grid-gap work (or gap on grid containers)?
+        - Do items span multiple columns correctly?
+        - Does auto-placement work?
+
+        EXPECTED ISSUES:
+        - Internet Explorer doesn't support CSS Grid without -ms- prefix
+        - grid-gap vs gap property compatibility
+        - Older browsers may need vendor prefixes
+    -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 2rem;
+        }
+
+        /* GRID TEST #1: Basic 3-Column Grid */
+        .menu-grid {
+            /* Test: Does this create 3 equal columns? */
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 columns, equal width */
+            gap: 1.5rem; /* NOTE: Older browsers use grid-gap */
+            margin-bottom: 3rem;
+        }
+
+        .menu-item {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            background-color: #ddd; /* Placeholder for images */
+        }
+
+        .menu-item h3 {
+            color: #007bff;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item .price {
+            font-size: 1.25rem;
+            color: #28a745;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        /* GRID TEST #2: Grid with Spanning Items */
+        .featured-section {
+            /* Test: Does featured item span 2 columns? */
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .featured-item {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            /* Test: Does this span 2 columns? */
+            grid-column: span 2; /* Span across 2 columns */
+        }
+
+        .regular-item {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* GRID TEST #3: Responsive Grid (auto-fit) */
+        .responsive-grid {
+            /* Test: Do items automatically wrap to new rows? */
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .grid-card {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .grid-card h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        /* TESTING INSTRUCTIONS SECTION */
+        .test-instructions {
+            background-color: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .test-instructions h2 {
+            color: #856404;
+            margin-bottom: 1rem;
+        }
+
+        .test-instructions ul {
+            margin-left: 2rem;
+            color: #856404;
+        }
+
+        .test-instructions li {
+            margin: 0.5rem 0;
+        }
+
+        /* RESPONSIVE BEHAVIOR */
+        @media (max-width: 768px) {
+            .menu-grid,
+            .featured-section {
+                grid-template-columns: 1fr; /* Stack on mobile */
+            }
+
+            .featured-item {
+                grid-column: span 1; /* Don't span on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Restaurant Menu - Grid Layout Test</h1>
+
+        <!-- TESTING INSTRUCTIONS -->
+        <div class="test-instructions">
+            <h2>Browser Testing Checklist for CSS Grid:</h2>
+            <ul>
+                <li><strong>3-Column Layout:</strong> Are menu items in exactly 3 columns?</li>
+                <li><strong>Equal Width:</strong> Are all columns the same width?</li>
+                <li><strong>Grid Gap:</strong> Is there consistent spacing between items?</li>
+                <li><strong>Spanning Items:</strong> Does the "Daily Special" span 2 columns?</li>
+                <li><strong>Auto-Fit:</strong> Do items in the bottom section wrap automatically?</li>
+                <li><strong>Responsive:</strong> Does it collapse to 1 column on narrow screens?</li>
+            </ul>
+            <p><strong>Known Issues:</strong> Internet Explorer doesn't support CSS Grid well. Older Safari versions may have issues with gap property (use grid-gap instead).</p>
+        </div>
+
+        <!-- TEST #1: BASIC 3-COLUMN GRID -->
+        <h2>Lunch Menu (3-Column Grid)</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <div class="img-placeholder"></div>
+                <h3>Caesar Salad</h3>
+                <p class="price">$8.99</p>
+                <p>Crisp romaine lettuce, parmesan, croutons, and Caesar dressing.</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="img-placeholder"></div>
+                <h3>Grilled Chicken</h3>
+                <p class="price">$12.99</p>
+                <p>Tender grilled chicken breast with seasonal vegetables.</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="img-placeholder"></div>
+                <h3>Pasta Primavera</h3>
+                <p class="price">$10.99</p>
+                <p>Fresh pasta with garden vegetables in a light garlic sauce.</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="img-placeholder"></div>
+                <h3>Beef Burger</h3>
+                <p class="price">$11.99</p>
+                <p>100% Angus beef with lettuce, tomato, and our special sauce.</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="img-placeholder"></div>
+                <h3>Fish Tacos</h3>
+                <p class="price">$13.99</p>
+                <p>Fresh grilled fish with cabbage slaw and chipotle mayo.</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="img-placeholder"></div>
+                <h3>Vegetable Stir Fry</h3>
+                <p class="price">$9.99</p>
+                <p>Mixed vegetables in a savory soy-ginger sauce over rice.</p>
+            </div>
+        </div>
+
+        <!-- TEST #2: GRID WITH SPANNING -->
+        <h2>Featured Items (Spanning Test)</h2>
+        <div class="featured-section">
+            <div class="featured-item">
+                <h3>🌟 Today's Daily Special 🌟</h3>
+                <p class="price">$16.99</p>
+                <p style="font-size: 1.1rem; line-height: 1.6;">
+                    <strong>Surf & Turf Combo:</strong> 6oz sirloin steak with garlic butter shrimp,
+                    mashed potatoes, and grilled asparagus. Includes soup or salad.
+                </p>
+                <p style="margin-top: 1rem; color: #dc3545; font-weight: bold;">
+                    ⚠️ Check if this item spans EXACTLY 2 columns in the grid!
+                </p>
+            </div>
+
+            <div class="regular-item">
+                <h4>Side: Fries</h4>
+                <p>$3.99</p>
+                <p>Crispy golden fries</p>
+            </div>
+
+            <div class="regular-item">
+                <h4>Side: Coleslaw</h4>
+                <p>$2.99</p>
+                <p>Fresh creamy coleslaw</p>
+            </div>
+
+            <div class="regular-item">
+                <h4>Side: Rice Pilaf</h4>
+                <p>$3.49</p>
+                <p>Seasoned rice with herbs</p>
+            </div>
+        </div>
+
+        <!-- TEST #3: AUTO-FIT RESPONSIVE GRID -->
+        <h2>Beverages (Auto-Fit Grid)</h2>
+        <div class="responsive-grid">
+            <div class="grid-card">
+                <h4>Soft Drinks</h4>
+                <p>$2.99</p>
+                <p>Coke, Sprite, Root Beer</p>
+            </div>
+
+            <div class="grid-card">
+                <h4>Fresh Juice</h4>
+                <p>$3.99</p>
+                <p>Orange, Apple, Cranberry</p>
+            </div>
+
+            <div class="grid-card">
+                <h4>Coffee</h4>
+                <p>$2.49</p>
+                <p>Regular or Decaf</p>
+            </div>
+
+            <div class="grid-card">
+                <h4>Iced Tea</h4>
+                <p>$2.79</p>
+                <p>Sweet or Unsweet</p>
+            </div>
+
+            <div class="grid-card">
+                <h4>Milkshake</h4>
+                <p>$4.99</p>
+                <p>Chocolate, Vanilla, Strawberry</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- INSTRUCTOR NOTES:
+
+    COMMON CSS GRID BUGS TO EXPECT:
+
+    1. GRID-GAP vs GAP:
+       - Older browsers use grid-gap instead of gap
+       - Students may see items touching if gap doesn't work
+       - FIX: Use grid-gap: 1.5rem; instead of gap: 1.5rem;
+
+    2. GRID SPANNING:
+       - grid-column: span 2 may not work in older browsers
+       - Featured item might display at wrong width
+       - FIX: Use explicit grid-column: 1 / 3; (start / end)
+
+    3. AUTO-FIT NOT WORKING:
+       - repeat(auto-fit, minmax(250px, 1fr)) might fail
+       - Items might overflow or stack incorrectly
+       - FIX: Use media queries with explicit column counts instead
+
+    4. VENDOR PREFIXES:
+       - IE needs -ms-grid prefix (though IE doesn't support modern grid well)
+       - Older versions need display: -ms-grid; -ms-grid-columns: etc.
+
+    5. RESPONSIVE BREAKPOINTS:
+       - Grid might not collapse to 1 column on mobile in some browsers
+       - Check media query support in DevTools
+
+    TESTING WORKFLOW:
+    1. Open in Chrome - count columns (should be 3)
+    2. Check featured item - does it span 2 columns?
+    3. Open in Firefox - compare grid gap spacing
+    4. Open in Safari/Edge - look for layout differences
+    5. Use DevTools responsive mode - test mobile view
+    6. Inspect grid container - look for crossed-out properties
+    -->
+
+</body>
+</html>

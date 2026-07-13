@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Transitions & Animations Browser Test</title>
+    <!--
+        PURPOSE: Test CSS transitions and animations across browsers
+        WHAT TO CHECK:
+        - Do transitions work smoothly on hover?
+        - Do @keyframes animations run?
+        - Are animation timings consistent?
+        - Do transforms work (rotate, scale, translate)?
+
+        EXPECTED ISSUES:
+        - Safari needs -webkit- prefix for animations, transitions, transforms
+        - Firefox may need -moz- prefix
+        - Older browsers need ALL vendor prefixes
+    -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: rgba(255,255,255,0.95);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 2rem;
+        }
+
+        /* TESTING INSTRUCTIONS */
+        .test-box {
+            background-color: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .test-box h2 {
+            color: #856404;
+            margin-bottom: 1rem;
+        }
+
+        .test-box ul {
+            margin-left: 2rem;
+            color: #856404;
+        }
+
+        /* TEST #1: BASIC TRANSITIONS */
+        .section {
+            margin: 2rem 0;
+            padding: 2rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .section h3 {
+            color: #495057;
+            margin-bottom: 1.5rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* WITHOUT vendor prefixes - will FAIL in Safari */
+        .btn-no-prefix {
+            padding: 12px 24px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease; /* Missing -webkit-, -moz-, -o- */
+        }
+
+        .btn-no-prefix:hover {
+            background-color: #0056b3;
+            transform: scale(1.05); /* Missing vendor prefixes */
+        }
+
+        /* WITH vendor prefixes - will WORK in all browsers */
+        .btn-with-prefix {
+            padding: 12px 24px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            /* Safari/Chrome */
+            -webkit-transition: all 0.3s ease;
+            /* Firefox */
+            -moz-transition: all 0.3s ease;
+            /* Opera */
+            -o-transition: all 0.3s ease;
+            /* Standard */
+            transition: all 0.3s ease;
+        }
+
+        .btn-with-prefix:hover {
+            background-color: #218838;
+            /* Safari/Chrome */
+            -webkit-transform: scale(1.05);
+            /* Firefox */
+            -moz-transform: scale(1.05);
+            /* IE/Old Edge */
+            -ms-transform: scale(1.05);
+            /* Standard */
+            transform: scale(1.05);
+        }
+
+        /* TEST #2: KEYFRAME ANIMATIONS */
+        /* WITHOUT vendor prefixes - will FAIL in Safari */
+        @keyframes slideIn-no-prefix {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .slide-box-no-prefix {
+            background-color: #dc3545;
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            animation: slideIn-no-prefix 1s ease-out; /* Missing vendor prefixes */
+        }
+
+        /* WITH vendor prefixes - will WORK in all browsers */
+        @-webkit-keyframes slideIn-with-prefix {
+            from {
+                -webkit-transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                -webkit-transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn-with-prefix {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .slide-box-with-prefix {
+            background-color: #17a2b8;
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            /* Safari/Chrome */
+            -webkit-animation: slideIn-with-prefix 1s ease-out;
+            /* Standard */
+            animation: slideIn-with-prefix 1s ease-out;
+        }
+
+        /* TEST #3: ROTATING ANIMATION */
+        @-webkit-keyframes rotate {
+            from { -webkit-transform: rotate(0deg); }
+            to { -webkit-transform: rotate(360deg); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #007bff;
+            border-radius: 50%;
+            margin: 2rem auto;
+            -webkit-animation: rotate 1s linear infinite;
+            animation: rotate 1s linear infinite;
+        }
+
+        /* TEST #4: MULTIPLE TRANSFORMS */
+        .transform-card {
+            background-color: #fff;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 1rem 0;
+            text-align: center;
+            cursor: pointer;
+            -webkit-transition: all 0.3s ease;
+            -moz-transition: all 0.3s ease;
+            transition: all 0.3s ease;
+        }
+
+        .transform-card:hover {
+            /* Multiple transforms combined */
+            -webkit-transform: translateY(-10px) rotate(2deg) scale(1.02);
+            -moz-transform: translateY(-10px) rotate(2deg) scale(1.02);
+            -ms-transform: translateY(-10px) rotate(2deg) scale(1.02);
+            transform: translateY(-10px) rotate(2deg) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎭 CSS Transitions & Animations Test</h1>
+
+        <!-- TESTING INSTRUCTIONS -->
+        <div class="test-box">
+            <h2>What to Test in Each Browser:</h2>
+            <ul>
+                <li><strong>Blue Button (No Prefix):</strong> Hover - Does it smoothly change color and grow? (May FAIL in Safari)</li>
+                <li><strong>Green Button (With Prefix):</strong> Hover - Should work in ALL browsers</li>
+                <li><strong>Red Box:</strong> Refresh page - Does it slide in from left? (May FAIL in Safari)</li>
+                <li><strong>Teal Box:</strong> Refresh page - Should slide in smoothly in ALL browsers</li>
+                <li><strong>Spinner:</strong> Does it rotate continuously?</li>
+                <li><strong>Transform Card:</strong> Hover - Does it lift up with slight rotation?</li>
+            </ul>
+            <p><strong>Expected Result:</strong> Items WITHOUT vendor prefixes may not animate in Safari. Items WITH prefixes should work everywhere.</p>
+        </div>
+
+        <!-- TEST #1: BUTTON TRANSITIONS -->
+        <div class="section">
+            <h3>Test #1: Hover Transitions</h3>
+            <p style="text-align: center; margin-bottom: 1rem;">Hover over each button and compare behavior across browsers:</p>
+            <div class="button-group">
+                <button class="btn-no-prefix">Blue (No Prefix) ⚠️</button>
+                <button class="btn-with-prefix">Green (With Prefix) ✅</button>
+            </div>
+            <p style="text-align: center; margin-top: 1rem; color: #6c757d;">
+                <strong>What to check:</strong> Does the button smoothly change color when you hover? Does it grow slightly (scale)?
+            </p>
+        </div>
+
+        <!-- TEST #2: SLIDE-IN ANIMATIONS -->
+        <div class="section">
+            <h3>Test #2: Keyframe Animations (Refresh page to see)</h3>
+
+            <div class="slide-box-no-prefix">
+                <strong>⚠️ RED BOX (No Vendor Prefixes)</strong><br>
+                This should slide in from the left when you load/refresh the page.<br>
+                <em>If you don't see animation in Safari, it's because vendor prefixes are missing!</em>
+            </div>
+
+            <div class="slide-box-with-prefix">
+                <strong>✅ TEAL BOX (With Vendor Prefixes)</strong><br>
+                This should slide in from the left in ALL browsers.<br>
+                <em>Has -webkit- prefix for Safari compatibility!</em>
+            </div>
+
+            <p style="text-align: center; margin-top: 1rem; color: #6c757d;">
+                <strong>What to check:</strong> Refresh the page. Do both boxes slide in from the left? Or does only the teal box animate?
+            </p>
+        </div>
+
+        <!-- TEST #3: CONTINUOUS ANIMATION -->
+        <div class="section">
+            <h3>Test #3: Continuous Rotation</h3>
+            <p style="text-align: center; margin-bottom: 1rem;">This spinner should rotate continuously:</p>
+            <div class="spinner"></div>
+            <p style="text-align: center; color: #6c757d;">
+                <strong>What to check:</strong> Does the spinner rotate smoothly? Is the speed consistent across browsers?
+            </p>
+        </div>
+
+        <!-- TEST #4: COMBINED TRANSFORMS -->
+        <div class="section">
+            <h3>Test #4: Multiple Transform Properties</h3>
+            <p style="text-align: center; margin-bottom: 1rem;">Hover over this card:</p>
+
+            <div class="transform-card">
+                <h4>🍕 Daily Special Pizza</h4>
+                <p>Hover me! I should lift up, rotate slightly, and grow!</p>
+                <p style="margin-top: 1rem;"><strong>$14.99</strong></p>
+            </div>
+
+            <p style="text-align: center; margin-top: 1rem; color: #6c757d;">
+                <strong>What to check:</strong> Does the card lift up, rotate slightly, grow, and get a shadow? All at the same time?
+            </p>
+        </div>
+
+        <!-- TESTING SUMMARY -->
+        <div class="test-box">
+            <h2>🔍 How to Document Your Findings:</h2>
+            <ol style="margin-left: 2rem; color: #856404;">
+                <li>Test this page in Chrome, Firefox, and Safari/Edge</li>
+                <li>For EACH test section, write down what works and what doesn't</li>
+                <li>Take screenshots showing animations that don't work</li>
+                <li>Open DevTools and inspect elements with broken animations</li>
+                <li>Look for crossed-out CSS properties in the Styles panel</li>
+                <li>Note which vendor prefixes are missing</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- INSTRUCTOR NOTES:
+
+    COMMON ANIMATION BUGS STUDENTS WILL FIND:
+
+    1. SAFARI ANIMATION FAILURE:
+       - Blue button won't have smooth hover transition
+       - Red box won't slide in on page load
+       - Students should see animations working in Chrome but not Safari
+       - FIX: Add -webkit- prefix to transition, animation, and transform
+
+    2. TRANSFORM ISSUES:
+       - transform: scale() may not work without -webkit- prefix in Safari
+       - transform: rotate() may be choppy without vendor prefixes
+       - FIX: Add all vendor prefixes (-webkit-, -moz-, -ms-)
+
+    3. KEYFRAMES NOT RUNNING:
+       - @keyframes without @-webkit-keyframes won't work in Safari
+       - Students need to define BOTH versions
+       - FIX: Duplicate @keyframes with @-webkit-keyframes
+
+    4. TRANSITION TIMING:
+       - transition: all 0.3s ease may have different timing curves across browsers
+       - Some browsers interpret "ease" differently
+       - FIX: Use explicit cubic-bezier() values for consistency
+
+    5. COMBINED TRANSFORMS:
+       - Multiple transforms (translateY + rotate + scale) may fail if any prefix is missing
+       - Must prefix the ENTIRE transform property, not individual functions
+       - FIX: Prefix the complete transform property
+
+    EXPECTED BUG REPORTS FROM STUDENTS:
+    - "Blue button doesn't animate in Safari" (missing -webkit-transition)
+    - "Red box doesn't slide in Safari" (missing -webkit-animation)
+    - "Spinner doesn't rotate in Firefox" (missing -moz-animation) [less common now]
+    - "Transform card doesn't lift on hover in Safari" (missing -webkit-transform)
+
+    This page is INTENTIONALLY broken to give students real bugs to find and fix!
+    -->
+
+</body>
+</html>

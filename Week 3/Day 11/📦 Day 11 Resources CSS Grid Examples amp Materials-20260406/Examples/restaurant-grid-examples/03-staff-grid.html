@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Staff Grid</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 2rem;
+      background: #f5f5f5;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .page-header h1 {
+      font-size: 2.5rem;
+      color: #2c3e50;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+      font-size: 1.125rem;
+      color: #7f8c8d;
+    }
+
+    /* STAFF GRID - Team Member Cards */
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .staff-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .staff-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+    }
+
+    .staff-photo {
+      width: 100%;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: white;
+    }
+
+    /* Different colors for each staff member */
+    .staff-card:nth-child(1) .staff-photo { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .staff-card:nth-child(2) .staff-photo { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+    .staff-card:nth-child(3) .staff-photo { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+    .staff-card:nth-child(4) .staff-photo { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+    .staff-card:nth-child(5) .staff-photo { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+    .staff-card:nth-child(6) .staff-photo { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+
+    .staff-info {
+      padding: 1.5rem;
+    }
+
+    .staff-name {
+      font-size: 1.5rem;
+      color: #2c3e50;
+      margin-bottom: 0.25rem;
+      font-weight: bold;
+    }
+
+    .staff-role {
+      font-size: 1rem;
+      color: #e74c3c;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .staff-bio {
+      color: #7f8c8d;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .staff-specialty {
+      background: #ecf0f1;
+      padding: 0.75rem;
+      border-radius: 4px;
+      font-size: 0.875rem;
+      color: #34495e;
+      font-weight: 500;
+    }
+
+    .code-section {
+      max-width: 1200px;
+      margin: 3rem auto 0;
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .code-snippet {
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 1rem;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      margin: 1rem 0;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="page-header">
+    <h1>Meet Our Team</h1>
+    <p>Dedicated professionals bringing culinary excellence to your table</p>
+  </header>
+
+  <div class="staff-grid">
+    <div class="staff-card">
+      <div class="staff-photo">👨‍🍳</div>
+      <div class="staff-info">
+        <h3 class="staff-name">Carlos Rodriguez</h3>
+        <div class="staff-role">Head Chef</div>
+        <p class="staff-bio">
+          With 15 years of culinary experience, Chef Carlos brings authentic flavors and modern techniques to every dish.
+        </p>
+        <div class="staff-specialty">
+          <strong>Specialty:</strong> Farm-to-table cuisine
+        </div>
+      </div>
+    </div>
+
+    <div class="staff-card">
+      <div class="staff-photo">👩‍🍳</div>
+      <div class="staff-info">
+        <h3 class="staff-name">Maria Santos</h3>
+        <div class="staff-role">Sous Chef</div>
+        <p class="staff-bio">
+          Trained in Paris, Maria oversees daily kitchen operations and ensures every plate meets our high standards.
+        </p>
+        <div class="staff-specialty">
+          <strong>Specialty:</strong> French pastries
+        </div>
+      </div>
+    </div>
+
+    <div class="staff-card">
+      <div class="staff-photo">👨‍💼</div>
+      <div class="staff-info">
+        <h3 class="staff-name">James Wilson</h3>
+        <div class="staff-role">Restaurant Manager</div>
+        <p class="staff-bio">
+          James ensures every guest has an exceptional dining experience from arrival to departure.
+        </p>
+        <div class="staff-specialty">
+          <strong>Specialty:</strong> Guest relations
+        </div>
+      </div>
+    </div>
+
+    <div class="staff-card">
+      <div class="staff-photo">👩‍💼</div>
+      <div class="staff-info">
+        <h3 class="staff-name">Sophie Chen</h3>
+        <div class="staff-role">Head Sommelier</div>
+        <p class="staff-bio">
+          Sophie curates our wine list and helps guests find the perfect pairing for their meal.
+        </p>
+        <div class="staff-specialty">
+          <strong>Specialty:</strong> Wine pairing
+        </div>
+      </div>
+    </div>
+
+    <div class="staff-card">
+      <div class="staff-photo">👨‍🍳</div>
+      <div class="staff-info">
+        <h3 class="staff-name">David Kim</h3>
+        <div class="staff-role">Pastry Chef</div>
+        <p class="staff-bio">
+          David creates beautiful and delicious desserts that are the perfect ending to your meal.
+        </p>
+        <div class="staff-specialty">
+          <strong>Specialty:</strong> Artisan desserts
+        </div>
+      </div>
+    </div>
+
+    <div class="staff-card">
+      <div class="staff-photo">👩</div>
+      <div class="staff-info">
+        <h3 class="staff-name">Emily Johnson</h3>
+        <div class="staff-role">Lead Server</div>
+        <p class="staff-bio">
+          Emily trains our front-of-house team and ensures impeccable service for all guests.
+        </p>
+        <div class="staff-specialty">
+          <strong>Specialty:</strong> Team leadership
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="code-section">
+    <h2>Service Industry Team Pages - CSS Grid</h2>
+
+    <div class="code-snippet">
+.staff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.staff-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.staff-card:hover {
+  transform: translateY(-8px);
+}
+    </div>
+
+    <h3>Why This Pattern Works for Team Pages:</h3>
+    <ul>
+      <li><strong>Responsive:</strong> Adapts from 1 to 4 columns automatically</li>
+      <li><strong>Equal Height Cards:</strong> Grid keeps all cards same height</li>
+      <li><strong>Professional Look:</strong> Clean, modern design impresses visitors</li>
+      <li><strong>Easy Updates:</strong> Adding/removing team members is simple</li>
+      <li><strong>Hover Effects:</strong> Cards lift on hover for interactivity</li>
+    </ul>
+
+    <h3>Real-World Applications:</h3>
+    <p>Every service industry business needs team pages:</p>
+    <ul>
+      <li>Restaurants - chefs, servers, managers</li>
+      <li>Hotels - concierge, housekeeping, management</li>
+      <li>Salons - stylists, colorists, nail technicians</li>
+      <li>Retail - sales associates, department managers</li>
+    </ul>
+
+    <h3>Career Connection:</h3>
+    <p><strong>This exact pattern is in your portfolio project!</strong> Employers want to see you can build professional team pages using CSS Grid. This is a common interview task.</p>
+
+    <h3>Try This:</h3>
+    <ol>
+      <li>Hover over cards - watch them lift and shadow increases</li>
+      <li>Resize window - see grid adapt from 1 to 4 columns</li>
+      <li>Add a 7th staff member - Grid automatically adjusts</li>
+    </ol>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Member Cards - Staff Profiles</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f5f5f5; }
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 40px; }
+        .team-container { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; max-width: 1200px; margin: 0 auto; }
+        .team-card { background-color: white; border-radius: 15px; padding: 30px; width: 280px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: transform 0.3s ease; }
+        .team-card:hover { transform: translateY(-10px); box-shadow: 0 8px 16px rgba(0,0,0,0.15); }
+        .avatar { font-size: 5em; margin-bottom: 15px; }
+        .name { font-size: 1.5em; color: #2c3e50; margin: 10px 0 5px 0; font-weight: bold; }
+        .role { color: #e74c3c; font-weight: 600; margin: 5px 0; }
+        .bio { color: #7f8c8d; font-size: 0.9em; line-height: 1.5; margin: 15px 0; }
+        .contact { display: flex; justify-content: center; gap: 15px; margin-top: 20px; }
+        .contact-icon { font-size: 1.5em; cursor: pointer; transition: transform 0.2s ease; }
+        .contact-icon:hover { transform: scale(1.2); }
+    </style>
+</head>
+<body>
+    <h1>Meet Our Team</h1>
+    <div class="team-container">
+        <div class="team-card">
+            <div class="avatar">👨‍🍳</div>
+            <h2 class="name">Marco Rossi</h2>
+            <p class="role">Head Chef</p>
+            <p class="bio">20 years of experience in authentic Italian cuisine. Trained in Rome and Milan.</p>
+            <div class="contact"><span class="contact-icon">📧</span><span class="contact-icon">📞</span></div>
+        </div>
+        <div class="team-card">
+            <div class="avatar">👩‍💼</div>
+            <h2 class="name">Sofia Martinez</h2>
+            <p class="role">Restaurant Manager</p>
+            <p class="bio">Expert in hospitality management. Ensures every guest has an exceptional experience.</p>
+            <div class="contact"><span class="contact-icon">📧</span><span class="contact-icon">📞</span></div>
+        </div>
+        <div class="team-card">
+            <div class="avatar">👨‍🍳</div>
+            <h2 class="name">Giovanni Bianchi</h2>
+            <p class="role">Sous Chef</p>
+            <p class="bio">Specializes in pasta and traditional Italian sauces. Culinary school graduate.</p>
+            <div class="contact"><span class="contact-icon">📧</span><span class="contact-icon">📞</span></div>
+        </div>
+        <div class="team-card">
+            <div class="avatar">👩‍🍳</div>
+            <h2 class="name">Isabella Ferrari</h2>
+            <p class="role">Pastry Chef</p>
+            <p class="bio">Creates our amazing desserts. Trained in Florence's finest patisseries.</p>
+            <div class="contact"><span class="contact-icon">📧</span><span class="contact-icon">📞</span></div>
+        </div>
+    </div>
+</body>
+</html>

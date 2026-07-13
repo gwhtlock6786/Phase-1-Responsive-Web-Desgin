@@ -1,0 +1,68 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+/* FLEXBOX NAVIGATION */
+nav {
+  display: flex;
+  justify-content: flex-end; /* even spacing */
+  align-items: center; /* vertical centering */
+  background-color: #222;
+  padding: 15px;
+}
+
+.whateverIWant {
+  display: flex;
+  justify-content: center; /* even spacing */
+  align-items: center; /* vertical centering */
+  background-color: #222;
+  padding: 15px;
+}
+
+.bookcase {
+  display: flex;
+  justify-content: flex-start; /* even spacing */
+  align-items: center; /* vertical centering */
+  background-color: #222;
+  padding: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 10px 15px;
+  transition: 0.3s;
+}
+
+/* HOVER EFFECT */
+nav a:hover {
+  background-color: lightblue;
+  color: #222;
+  border-radius: 5px;
+}
+
+header {
+  background-color: #0077cc;
+  color: white;
+  text-align: center;
+  padding: 40px;
+}
+
+main {
+  padding: 30px;
+  max-width: 800px;
+  margin: auto;
+  background-color: white;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #222;
+  color: white;
+  margin-top: 20px;
+}

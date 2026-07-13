@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glamour Studio Salon - Hair & Beauty Experts</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans">
+
+  <!-- NAVIGATION BAR -->
+  <nav class="bg-rose-900 text-white py-4 px-6 fixed w-full top-0 z-50 shadow-lg">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <!-- Salon Logo/Name -->
+      <h1 class="text-2xl font-bold">✨ Glamour Studio</h1>
+
+      <!-- Navigation Links -->
+      <div class="hidden md:flex gap-6">
+        <a href="#services" class="hover:text-rose-300 transition-colors">Services</a>
+        <a href="#team" class="hover:text-rose-300 transition-colors">Our Team</a>
+        <a href="#contact" class="hover:text-rose-300 transition-colors">Contact</a>
+      </div>
+
+      <!-- CTA Button -->
+      <a href="#contact" class="bg-rose-500 text-white px-6 py-2 rounded-full font-semibold hover:bg-rose-600 transition-colors">
+        Book Appointment
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero h-screen flex items-center justify-center bg-gradient-to-br from-rose-900 via-pink-700 to-fuchsia-600 text-white text-center px-6 pt-20">
+    <div class="max-w-4xl mx-auto">
+      <!-- Main Headline -->
+      <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+        Glamour Studio Salon
+      </h1>
+
+      <!-- Tagline -->
+      <p class="text-xl md:text-3xl mb-8 font-light">
+        Where Beauty Meets Expertise
+      </p>
+
+      <!-- Subheadline -->
+      <p class="text-lg md:text-xl mb-10 text-rose-100">
+        Professional hair care, color, and styling by certified experts
+      </p>
+
+      <!-- Primary CTA -->
+      <a href="#contact" class="bg-white text-rose-900 px-10 py-4 rounded-full text-xl font-bold hover:bg-gray-100 inline-block transition-all transform hover:scale-105 shadow-xl">
+        Book Your Appointment
+      </a>
+
+      <!-- Trust Badges -->
+      <div class="mt-10 flex flex-col md:flex-row gap-6 justify-center text-sm">
+        <div class="flex items-center justify-center gap-2">
+          <span>✓</span>
+          <span>Licensed & Insured</span>
+        </div>
+        <div class="flex items-center justify-center gap-2">
+          <span>✓</span>
+          <span>Premium Products</span>
+        </div>
+        <div class="flex items-center justify-center gap-2">
+          <span>✓</span>
+          <span>15+ Years Experience</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section id="services" class="py-20 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Header -->
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 text-gray-800">
+        Our Services
+      </h2>
+      <p class="text-center text-gray-600 mb-12 text-lg">
+        Customized treatments for every hair type and style
+      </p>
+
+      <!-- Services Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <!-- Service 1 -->
+        <div class="bg-rose-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+          <div class="text-6xl mb-4 text-center">💇</div>
+          <h3 class="text-2xl font-bold mb-3 text-gray-800 text-center">
+            Haircut & Style
+          </h3>
+          <p class="text-gray-600 text-center mb-4 leading-relaxed">
+            Precision cuts tailored to your face shape and lifestyle. Includes wash, cut, style, and hot towel treatment.
+          </p>
+          <p class="text-center text-xl font-bold text-rose-700">Starting at $45</p>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="bg-rose-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+          <div class="text-6xl mb-4 text-center">🎨</div>
+          <h3 class="text-2xl font-bold mb-3 text-gray-800 text-center">
+            Color Services
+          </h3>
+          <p class="text-gray-600 text-center mb-4 leading-relaxed">
+            Full color, highlights, balayage, or ombre. We use premium ammonia-free color with bond protection.
+          </p>
+          <p class="text-center text-xl font-bold text-rose-700">Starting at $85</p>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="bg-rose-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+          <div class="text-6xl mb-4 text-center">✨</div>
+          <h3 class="text-2xl font-bold mb-3 text-gray-800 text-center">
+            Special Occasions
+          </h3>
+          <p class="text-gray-600 text-center mb-4 leading-relaxed">
+            Bridal styling, updos, formal event hair. Includes trial consultation and day-of styling.
+          </p>
+          <p class="text-center text-xl font-bold text-rose-700">Starting at $120</p>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="bg-rose-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+          <div class="text-6xl mb-4 text-center">💆</div>
+          <h3 class="text-2xl font-bold mb-3 text-gray-800 text-center">
+            Treatments
+          </h3>
+          <p class="text-gray-600 text-center mb-4 leading-relaxed">
+            Deep conditioning, keratin smoothing, and restorative hair treatments. Repair and revitalize damaged hair.
+          </p>
+          <p class="text-center text-xl font-bold text-rose-700">Starting at $55</p>
+        </div>
+
+      </div>
+
+      <!-- Additional Services List -->
+      <div class="mt-12 bg-gray-50 p-8 rounded-lg">
+        <h3 class="text-2xl font-bold mb-6 text-center text-gray-800">Also Available</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+          <div>
+            <p class="text-gray-700"><strong>Extensions:</strong> $150+</p>
+          </div>
+          <div>
+            <p class="text-gray-700"><strong>Perms & Relaxers:</strong> $90+</p>
+          </div>
+          <div>
+            <p class="text-gray-700"><strong>Makeup Services:</strong> $65+</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM SECTION -->
+  <section id="team" class="py-20 px-6 bg-rose-50">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Header -->
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 text-gray-800">
+        Meet Our Expert Team
+      </h2>
+      <p class="text-center text-gray-600 mb-12 text-lg">
+        Licensed professionals with years of training and passion for beauty
+      </p>
+
+      <!-- Team Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Team Member 1 -->
+        <div class="bg-white p-6 rounded-lg shadow-md text-center">
+          <!-- Photo Placeholder -->
+          <div class="bg-gradient-to-br from-rose-400 to-pink-500 w-32 h-32 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-5xl">
+            👩
+          </div>
+          <h3 class="text-2xl font-bold mb-2 text-gray-800">
+            Maria Rodriguez
+          </h3>
+          <p class="text-rose-600 font-semibold mb-3">Master Stylist & Owner</p>
+          <p class="text-gray-600 leading-relaxed">
+            15+ years experience. Specializes in color correction, balayage, and bridal styling. Certified in multiple advanced techniques.
+          </p>
+        </div>
+
+        <!-- Team Member 2 -->
+        <div class="bg-white p-6 rounded-lg shadow-md text-center">
+          <div class="bg-gradient-to-br from-fuchsia-400 to-purple-500 w-32 h-32 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-5xl">
+            👩
+          </div>
+          <h3 class="text-2xl font-bold mb-2 text-gray-800">
+            Jennifer Kim
+          </h3>
+          <p class="text-rose-600 font-semibold mb-3">Senior Stylist</p>
+          <p class="text-gray-600 leading-relaxed">
+            10 years experience. Expert in precision cuts, textured styles, and curly hair. Known for transformative makeovers.
+          </p>
+        </div>
+
+        <!-- Team Member 3 -->
+        <div class="bg-white p-6 rounded-lg shadow-md text-center">
+          <div class="bg-gradient-to-br from-pink-400 to-rose-500 w-32 h-32 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-5xl">
+            👨
+          </div>
+          <h3 class="text-2xl font-bold mb-2 text-gray-800">
+            Marcus Johnson
+          </h3>
+          <p class="text-rose-600 font-semibold mb-3">Color Specialist</p>
+          <p class="text-gray-600 leading-relaxed">
+            8 years experience. Specializes in fashion colors, ombre, and dimensional highlighting. Trend-forward techniques.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION -->
+  <section class="py-20 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Header -->
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 text-gray-800">
+        Client Testimonials
+      </h2>
+      <p class="text-center text-gray-600 mb-12 text-lg">
+        See what our clients are saying
+      </p>
+
+      <!-- Testimonials Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Testimonial 1 -->
+        <div class="bg-rose-50 p-8 rounded-lg shadow-md">
+          <div class="text-rose-500 text-2xl mb-4">★★★★★</div>
+          <p class="text-gray-700 mb-6 italic leading-relaxed">
+            "Maria completely transformed my hair! She listened to what I wanted and delivered beyond my expectations. I get compliments everywhere I go now!"
+          </p>
+          <p class="font-semibold text-gray-800">
+            - Amanda B.
+          </p>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="bg-rose-50 p-8 rounded-lg shadow-md">
+          <div class="text-rose-500 text-2xl mb-4">★★★★★</div>
+          <p class="text-gray-700 mb-6 italic leading-relaxed">
+            "Best salon in town! Jennifer gave me the perfect haircut that's easy to style at home. The atmosphere is relaxing and the staff is so friendly."
+          </p>
+          <p class="font-semibold text-gray-800">
+            - Sarah M.
+          </p>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="bg-rose-50 p-8 rounded-lg shadow-md">
+          <div class="text-rose-500 text-2xl mb-4">★★★★★</div>
+          <p class="text-gray-700 mb-6 italic leading-relaxed">
+            "Marcus is a color genius! I showed him a Pinterest inspiration and he nailed it. My balayage looks natural and sun-kissed. So happy with the results!"
+          </p>
+          <p class="font-semibold text-gray-800">
+            - Jessica L.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE & AFTER GALLERY (Simulated) -->
+  <section class="py-20 px-6 bg-gray-100">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Header -->
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 text-gray-800">
+        Transformation Gallery
+      </h2>
+      <p class="text-center text-gray-600 mb-12 text-lg">
+        Real results from our talented stylists
+      </p>
+
+      <!-- Gallery Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <!-- Each item is a simulated before/after -->
+        <div class="bg-gradient-to-br from-gray-400 to-rose-400 aspect-square rounded-lg flex items-center justify-center text-white text-3xl">
+          Before/After
+        </div>
+        <div class="bg-gradient-to-br from-gray-400 to-pink-400 aspect-square rounded-lg flex items-center justify-center text-white text-3xl">
+          Before/After
+        </div>
+        <div class="bg-gradient-to-br from-gray-400 to-fuchsia-400 aspect-square rounded-lg flex items-center justify-center text-white text-3xl">
+          Before/After
+        </div>
+        <div class="bg-gradient-to-br from-gray-400 to-purple-400 aspect-square rounded-lg flex items-center justify-center text-white text-3xl">
+          Before/After
+        </div>
+      </div>
+
+      <!-- Gallery CTA -->
+      <div class="text-center mt-8">
+        <p class="text-gray-600 mb-4">Follow us on Instagram for more transformations!</p>
+        <a href="#" class="inline-block bg-gradient-to-r from-pink-500 to-rose-500 text-white px-8 py-3 rounded-full font-semibold hover:from-pink-600 hover:to-rose-600 transition-all">
+          @GlamourStudioSalon
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA SECTION -->
+  <section class="py-20 px-6 bg-gradient-to-r from-rose-900 via-pink-700 to-fuchsia-700 text-white text-center">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">
+        Ready for Your Transformation?
+      </h2>
+      <p class="text-xl md:text-2xl mb-8">
+        Book your appointment today and experience the Glamour Studio difference. Walk in looking good, walk out looking amazing!
+      </p>
+      <a href="#contact" class="bg-white text-rose-900 px-12 py-4 rounded-full text-xl font-bold hover:bg-gray-100 inline-block transition-all transform hover:scale-105 shadow-xl">
+        Schedule Your Appointment
+      </a>
+      <p class="mt-6 text-sm text-rose-100">
+        New clients receive 20% off their first color service
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="bg-rose-950 text-white py-12 px-6">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 text-center md:text-left">
+
+      <!-- Contact Column -->
+      <div>
+        <h3 class="text-xl font-bold mb-4 text-rose-300">Contact Us</h3>
+        <p class="mb-2">567 Beauty Boulevard</p>
+        <p class="mb-2">Shopping District</p>
+        <p class="mb-2">City, State 24680</p>
+        <p class="mt-4">(555) 987-6543</p>
+        <p>book@glamourstudio.com</p>
+      </div>
+
+      <!-- Hours Column -->
+      <div>
+        <h3 class="text-xl font-bold mb-4 text-rose-300">Salon Hours</h3>
+        <p class="mb-2"><strong>Tuesday - Friday:</strong></p>
+        <p class="mb-4">9:00 AM - 7:00 PM</p>
+        <p class="mb-2"><strong>Saturday:</strong></p>
+        <p class="mb-4">8:00 AM - 5:00 PM</p>
+        <p class="mb-2"><strong>Sunday - Monday:</strong></p>
+        <p>Closed</p>
+      </div>
+
+      <!-- Social Column -->
+      <div>
+        <h3 class="text-xl font-bold mb-4 text-rose-300">Follow Us</h3>
+        <div class="flex justify-center md:justify-start gap-4 mb-6">
+          <a href="#" class="hover:text-rose-300 transition-colors">Instagram</a>
+          <a href="#" class="hover:text-rose-300 transition-colors">Facebook</a>
+          <a href="#" class="hover:text-rose-300 transition-colors">Pinterest</a>
+        </div>
+        <p class="text-gray-400 text-sm">
+          © 2024 Glamour Studio Salon. All rights reserved.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

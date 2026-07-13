@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aside Element Example - Restaurant Sidebar</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 20px; }
+    .container { display: flex; gap: 20px; }
+    main { flex: 2; }
+    aside { flex: 1; background-color: #fffacd; border: 2px solid #ffd700; padding: 15px; }
+  </style>
+</head>
+<body>
+  <!-- ASIDE ELEMENT: Related but separate sidebar content -->
+  <h1>Mama Rosa's Italian Kitchen</h1>
+
+  <div class="container">
+    <main>
+      <h2>Our Story</h2>
+      <p>Mama Rosa opened our doors in 1985 with nothing but her grandmother's recipes and a dream...</p>
+    </main>
+
+    <aside>
+      <!-- ASIDE = sidebar info related to main content but could be removed -->
+      <h3>Did You Know?</h3>
+      <p><strong>1 million+</strong> pizzas served since opening</p>
+      <p><strong>Original oven</strong> still in use from 1985</p>
+      <p><strong>Family recipe</strong> passed down 4 generations</p>
+
+      <h3>This Week's Special</h3>
+      <p><strong>Tuesday Night:</strong> Buy one pizza, get one 50% off!</p>
+    </aside>
+  </div>
+
+  <!-- WHY ASIDE? Content is related but not essential to main story. Removing aside wouldn't break the main content. -->
+</body>
+</html>

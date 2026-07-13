@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Display Patterns - Landing Page Components</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans bg-gray-100">
+
+  <!-- GUIDE HEADER -->
+  <header class="bg-gray-900 text-white py-8 px-6">
+    <div class="max-w-6xl mx-auto">
+      <h1 class="text-4xl font-bold mb-2">Service Display Patterns</h1>
+      <p class="text-xl text-gray-300">4 ways to showcase your services/products on landing pages</p>
+    </div>
+  </header>
+
+  <!-- PATTERN 1: 3-COLUMN ICON + TEXT GRID -->
+  <!-- Best for: Simple service lists (3-6 items) -->
+  <section class="py-20 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-4 bg-gray-200 py-2 rounded">Pattern 1: Icon + Text Grid</div>
+
+      <h2 class="text-4xl font-bold text-center mb-4 text-gray-800">Our Services</h2>
+      <p class="text-center text-gray-600 mb-12 text-lg">Everything you need in one place</p>
+
+      <!-- 3-column grid: 1 col mobile, 2 col tablet, 3 col desktop -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <div class="bg-gray-50 p-8 rounded-lg shadow-md text-center hover:shadow-xl transition-shadow">
+          <div class="text-6xl mb-4">🎯</div>
+          <h3 class="text-2xl font-bold mb-3 text-gray-800">Strategy</h3>
+          <p class="text-gray-600 leading-relaxed">
+            We develop comprehensive strategies tailored to your business goals and market position.
+          </p>
+        </div>
+
+        <div class="bg-gray-50 p-8 rounded-lg shadow-md text-center hover:shadow-xl transition-shadow">
+          <div class="text-6xl mb-4">🚀</div>
+          <h3 class="text-2xl font-bold mb-3 text-gray-800">Execution</h3>
+          <p class="text-gray-600 leading-relaxed">
+            Our experienced team implements your strategy with precision and attention to detail.
+          </p>
+        </div>
+
+        <div class="bg-gray-50 p-8 rounded-lg shadow-md text-center hover:shadow-xl transition-shadow">
+          <div class="text-6xl mb-4">📊</div>
+          <h3 class="text-2xl font-bold mb-3 text-gray-800">Analysis</h3>
+          <p class="text-gray-600 leading-relaxed">
+            We track results and optimize continuously to ensure you meet your objectives.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PATTERN 2: CARD-BASED SERVICES WITH PRICING -->
+  <!-- Best for: Service packages, pricing tiers, product options -->
+  <section class="py-20 px-6 bg-gray-50">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-4 bg-white py-2 rounded">Pattern 2: Card-Based with Pricing</div>
+
+      <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Choose Your Package</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Basic Package -->
+        <div class="bg-white p-8 rounded-xl shadow-lg">
+          <h3 class="text-2xl font-bold mb-2 text-gray-800">Basic</h3>
+          <p class="text-4xl font-bold mb-6 text-blue-600">$99<span class="text-lg text-gray-500">/mo</span></p>
+          <ul class="space-y-3 mb-8 text-gray-600">
+            <li>✓ 5 Projects</li>
+            <li>✓ Basic Support</li>
+            <li>✓ 1 User</li>
+            <li>✓ Monthly Reports</li>
+          </ul>
+          <a href="#contact" class="block w-full bg-blue-600 text-white py-3 rounded-lg text-center font-semibold hover:bg-blue-700 transition-colors">
+            Get Started
+          </a>
+        </div>
+
+        <!-- Pro Package (Featured) -->
+        <div class="bg-gradient-to-br from-blue-600 to-purple-600 p-8 rounded-xl shadow-2xl transform scale-105 text-white">
+          <div class="inline-block bg-yellow-400 text-yellow-900 px-3 py-1 rounded-full text-xs font-bold mb-2">MOST POPULAR</div>
+          <h3 class="text-2xl font-bold mb-2">Professional</h3>
+          <p class="text-4xl font-bold mb-6">$199<span class="text-lg">/mo</span></p>
+          <ul class="space-y-3 mb-8">
+            <li>✓ 25 Projects</li>
+            <li>✓ Priority Support</li>
+            <li>✓ 5 Users</li>
+            <li>✓ Advanced Analytics</li>
+          </ul>
+          <a href="#contact" class="block w-full bg-white text-blue-600 py-3 rounded-lg text-center font-bold hover:bg-gray-100 transition-colors">
+            Get Started
+          </a>
+        </div>
+
+        <!-- Enterprise Package -->
+        <div class="bg-white p-8 rounded-xl shadow-lg">
+          <h3 class="text-2xl font-bold mb-2 text-gray-800">Enterprise</h3>
+          <p class="text-4xl font-bold mb-6 text-blue-600">$499<span class="text-lg text-gray-500">/mo</span></p>
+          <ul class="space-y-3 mb-8 text-gray-600">
+            <li>✓ Unlimited Projects</li>
+            <li>✓ 24/7 Support</li>
+            <li>✓ Unlimited Users</li>
+            <li>✓ Custom Features</li>
+          </ul>
+          <a href="#contact" class="block w-full bg-blue-600 text-white py-3 rounded-lg text-center font-semibold hover:bg-blue-700 transition-colors">
+            Contact Sales
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PATTERN 3: ALTERNATING IMAGE/TEXT ROWS -->
+  <!-- Best for: Detailed service explanations with visuals -->
+  <section class="py-20 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12 bg-gray-200 py-2 rounded">Pattern 3: Alternating Rows</div>
+
+      <!-- Row 1: Image Left, Text Right -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
+        <div class="bg-gradient-to-br from-blue-400 to-purple-500 h-64 rounded-lg flex items-center justify-center text-white text-5xl">
+          📱
+        </div>
+        <div>
+          <h3 class="text-3xl font-bold mb-4 text-gray-800">Mobile Development</h3>
+          <p class="text-gray-600 leading-relaxed mb-4">
+            Create stunning mobile applications for iOS and Android. Our expert developers use the latest frameworks to build fast, responsive apps your users will love.
+          </p>
+          <a href="#contact" class="text-blue-600 font-semibold hover:text-blue-700">Learn More →</a>
+        </div>
+      </div>
+
+      <!-- Row 2: Text Left, Image Right -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
+        <div class="order-2 md:order-1">
+          <h3 class="text-3xl font-bold mb-4 text-gray-800">Web Design</h3>
+          <p class="text-gray-600 leading-relaxed mb-4">
+            Beautiful, functional websites that convert visitors into customers. We focus on user experience, accessibility, and performance.
+          </p>
+          <a href="#contact" class="text-blue-600 font-semibold hover:text-blue-700">Learn More →</a>
+        </div>
+        <div class="bg-gradient-to-br from-green-400 to-cyan-500 h-64 rounded-lg flex items-center justify-center text-white text-5xl order-1 md:order-2">
+          💻
+        </div>
+      </div>
+
+      <!-- Row 3: Image Left, Text Right -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div class="bg-gradient-to-br from-orange-400 to-red-500 h-64 rounded-lg flex items-center justify-center text-white text-5xl">
+          🎨
+        </div>
+        <div>
+          <h3 class="text-3xl font-bold mb-4 text-gray-800">Brand Identity</h3>
+          <p class="text-gray-600 leading-relaxed mb-4">
+            Stand out with a memorable brand. We create logos, color schemes, and visual systems that capture your business essence.
+          </p>
+          <a href="#contact" class="text-blue-600 font-semibold hover:text-blue-700">Learn More →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PATTERN 4: ICON LIST WITH DESCRIPTIONS -->
+  <!-- Best for: Feature lists, amenities, benefits -->
+  <section class="py-20 px-6 bg-gray-50">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-4 bg-white py-2 rounded">Pattern 4: Icon List</div>
+
+      <h2 class="text-4xl font-bold text-center mb-4 text-gray-800">Why Choose Us</h2>
+      <p class="text-center text-gray-600 mb-12 text-lg">The benefits of working with our team</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <div class="flex gap-4">
+          <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl">
+            ⚡
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-2 text-gray-800">Fast Delivery</h3>
+            <p class="text-gray-600">We deliver projects on time, every time. No missed deadlines, no excuses.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4">
+          <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl">
+            ✓
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-2 text-gray-800">Quality Guaranteed</h3>
+            <p class="text-gray-600">Every project goes through rigorous quality assurance before launch.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4">
+          <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl">
+            💬
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-2 text-gray-800">Clear Communication</h3>
+            <p class="text-gray-600">You'll always know what's happening with regular updates and transparent reporting.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4">
+          <div class="bg-orange-100 w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl">
+            🛡️
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-2 text-gray-800">Support Included</h3>
+            <p class="text-gray-600">30 days of post-launch support to ensure everything runs smoothly.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER NOTES -->
+  <footer class="bg-gray-900 text-white py-12 px-6">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-2xl font-bold mb-4">Pattern Selection Guide</h2>
+      <ul class="space-y-2 text-gray-300">
+        <li><strong>Pattern 1 (Icon Grid):</strong> Simple, scannable. Best for 3-6 services of equal importance.</li>
+        <li><strong>Pattern 2 (Cards with Pricing):</strong> Perfect for packages, tiers, or options where pricing matters.</li>
+        <li><strong>Pattern 3 (Alternating Rows):</strong> Use when services need detailed explanation with visuals.</li>
+        <li><strong>Pattern 4 (Icon List):</strong> Great for features, benefits, amenities. Works for 4-8 items.</li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

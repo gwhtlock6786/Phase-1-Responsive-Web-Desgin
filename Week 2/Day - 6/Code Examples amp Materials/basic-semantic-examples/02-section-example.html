@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Section Element Example - Menu Categories</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    section {
+      border: 2px dashed #007bff;
+      padding: 20px;
+      margin-bottom: 20px;
+      background-color: #f0f8ff;
+    }
+    h2 {
+      color: #007bff;
+      border-bottom: 2px solid #007bff;
+      padding-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!--
+    SECTION ELEMENT EXPLANATION:
+    <section> is a semantic HTML5 element for thematic grouping of content.
+
+    Think of it this way:
+    - Is this a distinct thematic area within a larger document? YES = section
+    - Restaurant menu has sections: Appetizers, Entrees, Desserts
+    - Each section groups related content (all appetizers together)
+
+    SECTION vs ARTICLE:
+    - SECTION = part of something bigger (chapter in a book)
+    - ARTICLE = stands alone (the whole book or a complete story)
+
+    WHY USE <section> instead of <div>?
+    - Screen readers announce "section" and can jump between sections
+    - Describes the THEME/PURPOSE of the content group
+    - Makes HTML structure logical and organized
+    - Professional standard for organizing page content
+  -->
+
+  <h1>Downtown Diner Menu</h1>
+
+  <!--
+    Each section represents a thematic grouping of menu items
+    Notice: All sections are PART of the menu, not standalone
+  -->
+
+  <section>
+    <!--
+      h2 for section heading (h1 is the page title "Downtown Diner Menu")
+      This creates proper heading hierarchy: h1 → h2
+    -->
+    <h2>Appetizers</h2>
+
+    <p><strong>Mozzarella Sticks</strong> - $8.99<br>
+    Six golden-fried sticks served with marinara sauce</p>
+
+    <p><strong>Buffalo Wings</strong> - $12.99<br>
+    Ten wings tossed in spicy buffalo sauce with ranch dressing</p>
+
+    <p><strong>Loaded Nachos</strong> - $10.99<br>
+    Tortilla chips topped with cheese, jalapeños, sour cream, and salsa</p>
+
+    <p><strong>Onion Rings</strong> - $6.99<br>
+    Crispy beer-battered onion rings with house sauce</p>
+  </section>
+
+  <section>
+    <h2>Entrees</h2>
+
+    <p><strong>Classic Burger</strong> - $14.99<br>
+    Half-pound Angus beef patty with lettuce, tomato, onion, pickles, and fries</p>
+
+    <p><strong>Grilled Chicken Sandwich</strong> - $13.99<br>
+    Marinated chicken breast on brioche bun with avocado and bacon</p>
+
+    <p><strong>Fish and Chips</strong> - $16.99<br>
+    Beer-battered cod with crispy fries and coleslaw</p>
+
+    <p><strong>Veggie Wrap</strong> - $11.99<br>
+    Grilled vegetables, hummus, and mixed greens in whole wheat wrap</p>
+  </section>
+
+  <section>
+    <h2>Desserts</h2>
+
+    <p><strong>New York Cheesecake</strong> - $7.99<br>
+    Creamy cheesecake with graham cracker crust and berry topping</p>
+
+    <p><strong>Chocolate Brownie Sundae</strong> - $8.99<br>
+    Warm brownie with vanilla ice cream, hot fudge, and whipped cream</p>
+
+    <p><strong>Apple Pie</strong> - $6.99<br>
+    Homemade apple pie served warm with cinnamon ice cream</p>
+
+    <p><strong>Milkshakes</strong> - $5.99<br>
+    Choice of chocolate, vanilla, or strawberry</p>
+  </section>
+
+  <!--
+    STUDENT LEARNING QUESTIONS:
+    1. Can each section stand alone? NO - they're parts of the menu
+    2. Does each section have a clear theme? YES - Appetizers, Entrees, Desserts
+    3. Could you organize the page without sections? YES, but it would be messy!
+
+    Sections make the menu easy to scan and navigate.
+
+    RESTAURANT ANALOGY:
+    Imagine a paper menu with NO section headers - just one long list of
+    60 items. Confusing! Sections organize information logically.
+
+    COMMON MISTAKE:
+    Students use <div class="appetizers"> instead of <section>.
+    Sections are SEMANTIC (describe meaning), divs are GENERIC (no meaning).
+
+    BEST PRACTICE:
+    Every <section> should have a heading (h2, h3, etc.) that describes its theme.
+  -->
+</body>
+</html>

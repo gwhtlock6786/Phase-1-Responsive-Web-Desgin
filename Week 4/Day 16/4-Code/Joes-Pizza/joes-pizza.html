@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- ========================================
+         PAGE INFORMATION
+         Metadata that is not displayed on the page
+    ========================================= -->
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- The title shown on the browser tab -->
+    <title>Joe's Pizza</title>
+
+    <!-- Connect this HTML file to our CSS stylesheet -->
+    <link rel="stylesheet" href="./joes-pizza.css" />
+  </head>
+
+  <body>
+    <!-- ========================================
+         WEBSITE HEADER
+         Contains the website title and navigation
+    ========================================= -->
+
+    <header>
+      <h1>🍕 Joe's Pizza</h1>
+
+      <p>Fresh Pizza Made Daily Since 1985</p>
+
+      <!-- Navigation menu -->
+      <nav>
+        <a href="#about">About</a>
+
+        <a href="#menu">Menu</a>
+
+        <a href="#hours">Hours</a>
+
+        <a href="#contact">Contact</a>
+        <a href="../portfolio-v2.html">Main Portfolio Page</a>
+      </nav>
+    </header>
+
+    <!-- ========================================
+         MAIN PAGE CONTENT
+         Contains all major sections of the website
+    ========================================= -->
+
+    <main>
+      <!-- ========================================
+             ABOUT SECTION
+        ========================================= -->
+
+      <section id="about">
+        <h2>About Joe's Pizza</h2>
+
+        <p>
+          Joe's Pizza has proudly served fresh, handmade pizza to the community
+          for over 40 years. Every pizza is prepared with fresh ingredients and
+          baked to perfection.
+        </p>
+      </section>
+
+      <!-- ========================================
+             MENU SECTION
+             Flexbox cards
+        ========================================= -->
+
+      <section id="menu">
+        <h2>Our Menu</h2>
+
+        <div class="menu-container">
+          <article class="menu-card">
+            <h3>🍕 Pepperoni Pizza</h3>
+
+            <p>Classic pepperoni with mozzarella cheese.</p>
+
+            <h4>$14.99</h4>
+          </article>
+
+          <article class="menu-card">
+            <h3>🍕 Supreme Pizza</h3>
+
+            <p>Pepperoni, sausage, onions, peppers, mushrooms.</p>
+
+            <h4>$17.99</h4>
+          </article>
+
+          <article class="menu-card">
+            <h3>🥗 Garden Salad</h3>
+
+            <p>Fresh lettuce, tomatoes, cucumbers, and dressing.</p>
+
+            <h4>$7.99</h4>
+          </article>
+        </div>
+      </section>
+
+      <!-- ========================================
+             BUSINESS HOURS
+        ========================================= -->
+
+      <section id="hours">
+        <h2>Business Hours</h2>
+
+        <ul>
+          <li>Monday - Thursday: 11:00 AM - 9:00 PM</li>
+
+          <li>Friday - Saturday: 11:00 AM - 10:00 PM</li>
+
+          <li>Sunday: 12:00 PM - 8:00 PM</li>
+        </ul>
+      </section>
+
+      <!-- ========================================
+             CONTACT SECTION
+        ========================================= -->
+
+      <section id="contact">
+        <h2>Contact Us</h2>
+
+        <p>📍 123 Main Street</p>
+
+        <p>📞 (555) 123-4567</p>
+
+        <p>✉️ joespizza@email.com</p>
+      </section>
+
+      <!-- ========================================
+             MAP SECTION
+             Using an iframe to embed Google Maps
+        ========================================= -->
+
+      <section>
+        <h2>Find Us</h2>
+
+        <iframe
+          src="https://www.google.com/maps?q=Memphis,TN&output=embed"
+          loading="lazy"
+        >
+        </iframe>
+      </section>
+    </main>
+
+    <!-- ========================================
+         WEBSITE FOOTER
+    ========================================= -->
+
+    <footer>
+      <p>&copy; 2026 Joe's Pizza. All Rights Reserved.</p>
+    </footer>
+  </body>
+</html>

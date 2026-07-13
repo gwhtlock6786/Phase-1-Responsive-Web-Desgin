@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alt Text Examples - Restaurant Images</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+        .bad { background: #ffebee; padding: 1.5rem; margin: 2rem 0; border-left: 4px solid #c62828; }
+        .good { background: #e8f5e9; padding: 1.5rem; margin: 2rem 0; border-left: 4px solid #2e7d32; }
+        img { max-width: 300px; height: auto; display: block; margin: 1rem 0; border: 2px solid #ddd; }
+        code { background: #f5f5f5; padding: 0.2rem 0.4rem; border-radius: 3px; }
+        h2 { color: #1976d2; margin-top: 2rem; }
+        h3 { color: #388e3c; }
+    </style>
+</head>
+<body>
+    <!--
+    WHY ALT TEXT MATTERS:
+    - Screen readers read alt text aloud to describe images
+    - If image doesn't load, alt text shows instead
+    - Search engines use alt text to understand images
+    - Required for WCAG Level AA compliance
+
+    RESTAURANT ANALOGY:
+    Alt text is like a waiter describing food to a blind customer:
+    ❌ "Here's food" (too vague)
+    ❌ "Red, round, with green stuff" (describes appearance, not content)
+    ✅ "Margherita pizza with fresh mozzarella, tomatoes, and basil" (perfect!)
+
+    Rule: Describe what's IN the image (content/function), not appearance
+    -->
+
+    <h1>Alt Text Examples for Restaurant Website</h1>
+
+    <h2>1. MENU ITEM PHOTOS</h2>
+
+    <div class="bad">
+        <h3>❌ BAD ALT TEXT</h3>
+        <!-- Simulating image with placeholder -->
+        <div style="width:300px; height:200px; background:#ddd; display:flex; align-items:center; justify-content:center; border:2px solid #999;">
+            [Pizza Photo]
+        </div>
+        <code>&lt;img src="pizza.jpg" alt="pizza"&gt;</code>
+        <p><strong>Problem:</strong> "pizza" is too generic. Screen reader says "Image: pizza" - which pizza?</p>
+    </div>
+
+    <div class="bad">
+        <h3>❌ BAD ALT TEXT</h3>
+        <code>&lt;img src="pizza.jpg" alt="image"&gt;</code>
+        <p><strong>Problem:</strong> Screen readers already say "image". "Image: image" is redundant and useless</p>
+    </div>
+
+    <div class="bad">
+        <h3>❌ BAD ALT TEXT</h3>
+        <code>&lt;img src="pizza.jpg" alt="Round pizza with red sauce and cheese on wooden table"&gt;</code>
+        <p><strong>Problem:</strong> Describes appearance (round, red, wooden table) not content. Blind customer doesn't care what it LOOKS like, they care what it IS</p>
+    </div>
+
+    <div class="good">
+        <h3>✅ GOOD ALT TEXT</h3>
+        <code>&lt;img src="pizza.jpg" alt="Margherita pizza with fresh mozzarella, tomatoes, and basil"&gt;</code>
+        <p><strong>Why This Works:</strong> Tells you exactly what pizza this is and what's on it - actionable information!</p>
+    </div>
+
+    <div class="good">
+        <h3>✅ GOOD ALT TEXT (With Context)</h3>
+        <code>&lt;img src="pizza.jpg" alt="The Works pizza: pepperoni, sausage, mushrooms, onions, and peppers - $18.99"&gt;</code>
+        <p><strong>Why This Works:</strong> Includes name, toppings, AND price - all relevant info from image</p>
+    </div>
+
+    <h2>2. DECORATIVE IMAGES</h2>
+
+    <div class="bad">
+        <h3>❌ BAD: Missing Alt for Decorative Image</h3>
+        <code>&lt;img src="pizza-background.jpg"&gt;</code>
+        <p><strong>Problem:</strong> Screen reader announces filename: "Image: pizza-background.jpg" - noise!</p>
+    </div>
+
+    <div class="good">
+        <h3>✅ GOOD: Empty Alt for Decorative Image</h3>
+        <code>&lt;img src="pizza-background.jpg" alt=""&gt;</code>
+        <p><strong>Why This Works:</strong> <code>alt=""</code> (empty string) tells screen reader "skip this, it's just decoration"</p>
+        <p><strong>When to use:</strong> Background images, design elements, spacers, purely aesthetic graphics</p>
+    </div>
+
+    <h2>3. LOGO IMAGES</h2>
+
+    <div class="bad">
+        <h3>❌ BAD ALT TEXT</h3>
+        <code>&lt;img src="logo.png" alt="logo"&gt;</code>
+        <p><strong>Problem:</strong> Screen reader says "logo" but doesn't tell you WHOSE logo or what it says</p>
+    </div>
+
+    <div class="bad">
+        <h3>❌ BAD ALT TEXT</h3>
+        <code>&lt;img src="logo.png" alt="Red and white circular logo with pizza slice"&gt;</code>
+        <p><strong>Problem:</strong> Describes appearance, not the business name/message</p>
+    </div>
+
+    <div class="good">
+        <h3>✅ GOOD ALT TEXT</h3>
+        <code>&lt;img src="logo.png" alt="Joe's Pizza - Authentic New York Style Since 1995"&gt;</code>
+        <p><strong>Why This Works:</strong> Says business name and tagline - exactly what the logo communicates visually</p>
+    </div>
+
+    <h2>4. STAFF PHOTOS</h2>
+
+    <div class="bad">
+        <h3>❌ BAD ALT TEXT</h3>
+        <code>&lt;img src="staff1.jpg" alt="Man smiling"&gt;</code>
+        <p><strong>Problem:</strong> Generic description, doesn't identify WHO</p>
+    </div>
+
+    <div class="good">
+        <h3>✅ GOOD ALT TEXT</h3>
+        <code>&lt;img src="staff1.jpg" alt="Joe Martinez, Owner and Head Chef"&gt;</code>
+        <p><strong>Why This Works:</strong> Identifies person and their role</p>
+    </div>
+
+    <h2>5. LOCATION/MAP IMAGES</h2>
+
+    <div class="bad">
+        <h3>❌ BAD ALT TEXT</h3>
+        <code>&lt;img src="map.jpg" alt="map"&gt;</code>
+        <p><strong>Problem:</strong> Doesn't tell you the location or how to get there</p>
+    </div>
+
+    <div class="good">
+        <h3>✅ GOOD ALT TEXT</h3>
+        <code>&lt;img src="map.jpg" alt="Map showing Joe's Pizza at 123 Main Street, Brooklyn, NY - between 5th and 6th Avenue"&gt;</code>
+        <p><strong>Why This Works:</strong> Provides the same navigation info visual users get from map</p>
+    </div>
+
+    <h2>6. ICONS WITH TEXT</h2>
+
+    <div class="bad">
+        <h3>❌ BAD: Icon Alt Text Duplicates Nearby Text</h3>
+        <pre>
+&lt;img src="phone-icon.png" alt="phone"&gt;
+&lt;span&gt;(555) 123-4567&lt;/span&gt;
+        </pre>
+        <p><strong>Problem:</strong> Screen reader says "Image: phone. (555) 123-4567" - redundant!</p>
+    </div>
+
+    <div class="good">
+        <h3>✅ GOOD: Empty Alt When Text Adjacent</h3>
+        <pre>
+&lt;img src="phone-icon.png" alt=""&gt;
+&lt;span&gt;(555) 123-4567&lt;/span&gt;
+        </pre>
+        <p><strong>Why This Works:</strong> Icon is decorative (text conveys info), so <code>alt=""</code> avoids duplication</p>
+    </div>
+
+    <h2>7. IMAGES WITH TEXT IN THEM</h2>
+
+    <div class="bad">
+        <h3>❌ BAD: Alt Doesn't Include Text from Image</h3>
+        <code>&lt;img src="special-offer.jpg" alt="Special offer banner"&gt;</code>
+        <p><strong>Problem:</strong> If image says "50% Off All Pizzas This Week", blind users miss that!</p>
+    </div>
+
+    <div class="good">
+        <h3>✅ GOOD: Alt Includes All Text from Image</h3>
+        <code>&lt;img src="special-offer.jpg" alt="Special offer: 50% off all pizzas this week only. Dine-in or takeout."&gt;</code>
+        <p><strong>Why This Works:</strong> Blind users get the same promotional information as sighted users</p>
+    </div>
+
+    <h2>8. BUTTONS WITH ICON IMAGES</h2>
+
+    <div class="bad">
+        <h3>❌ BAD: Generic Alt</h3>
+        <pre>
+&lt;button&gt;
+  &lt;img src="cart-icon.png" alt="icon"&gt;
+&lt;/button&gt;
+        </pre>
+        <p><strong>Problem:</strong> Screen reader says "Button, icon" - what does button DO?</p>
+    </div>
+
+    <div class="good">
+        <h3>✅ GOOD: Descriptive Alt Explains Action</h3>
+        <pre>
+&lt;button&gt;
+  &lt;img src="cart-icon.png" alt="Add to cart"&gt;
+&lt;/button&gt;
+        </pre>
+        <p><strong>Why This Works:</strong> "Button, Add to cart" - user knows exactly what will happen</p>
+    </div>
+
+    <h2>📋 ALT TEXT DECISION TREE</h2>
+
+    <ol>
+        <li><strong>Is image purely decorative?</strong> → <code>alt=""</code> (empty)</li>
+        <li><strong>Is there text adjacent that explains it?</strong> → <code>alt=""</code></li>
+        <li><strong>Does image contain text?</strong> → Include all text in alt</li>
+        <li><strong>Is it a functional image (button/link)?</strong> → Describe the action/destination</li>
+        <li><strong>Is it informative content?</strong> → Describe what's in it (content, not appearance)</li>
+        <li><strong>Is it complex (chart/diagram)?</strong> → Brief alt + longer description nearby</li>
+    </ol>
+
+    <h2>🎯 ALT TEXT RULES</h2>
+
+    <ul>
+        <li><strong>Describe CONTENT not APPEARANCE</strong> - "Margherita pizza" not "round food with red and white"</li>
+        <li><strong>Be concise</strong> - 125 characters or less ideal (screen readers truncate longer)</li>
+        <li><strong>Don't say "image of" or "picture of"</strong> - screen readers already say "image"</li>
+        <li><strong>Never leave alt attribute missing</strong> - use <code>alt=""</code> for decorative, never no alt</li>
+        <li><strong>Match the context</strong> - same image might need different alt in different contexts</li>
+        <li><strong>Include text from images</strong> - promotional banners, signs, menus with text</li>
+        <li><strong>Be specific</strong> - "Margherita pizza" not just "pizza"</li>
+    </ul>
+
+    <h2>🧪 TESTING YOUR ALT TEXT</h2>
+
+    <ol>
+        <li><strong>Read alt text aloud</strong> - Does it make sense without seeing image?</li>
+        <li><strong>Cover the image</strong> - Can you understand page with just alt text?</li>
+        <li><strong>Lighthouse audit</strong> - Run in Chrome DevTools, check "Images do not have alt attributes"</li>
+        <li><strong>Screen reader test</strong> - Use NVDA or VoiceOver to hear how alt text sounds</li>
+    </ol>
+
+    <!--
+    REAL-WORLD RESTAURANT STAFF TRAINING:
+
+    Train staff to describe dishes to blind customers:
+    ❌ "It's round and red" (appearance - useless)
+    ✅ "It's our Margherita pizza with fresh mozzarella, tomatoes, and basil" (content - helpful!)
+
+    Same principle applies to alt text!
+
+    COMMON STUDENT MISTAKES:
+
+    ❌ alt="img1" or alt="DSC_1234.jpg" - Don't use filenames!
+    ❌ alt="Click here" - That's for links, not images
+    ❌ Writing a paragraph - Keep it under 125 chars when possible
+    ❌ No alt at all - Always include alt="" even for decorative images
+    ✅ alt="Pepperoni pizza - $14.99" - Perfect!
+    -->
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+:root {
+  --card-bg: lightblue;
+  --shadow-light: rgba(0, 0, 0, 0.1);
+  --shadow-dark: rgba(0, 0, 0, 0.2);
+}
+
+body {
+  background: #f5f5f5;
+  padding: 50px;
+  font-family: Arial, sans-serif;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1000px;
+}
+
+.card {
+  background: var(--card-bg);
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px var(--shadow-light);
+
+  /* Add smooth transition */
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
+  /* Add cursor pointer so users know it's interactive */
+  cursor: pointer;
+}
+
+.card:hover {
+  /* YOUR CODE HERE */
+  /* Lift up 10px, grow to 1.03x, add deeper shadow */
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 10px 20px var(--shadow-dark);
+}
+
+.card h3 {
+  margin-top: 0;
+  color: #2c3e50;
+}

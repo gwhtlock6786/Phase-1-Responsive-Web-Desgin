@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella's Italian Kitchen - Complete Flexbox Example</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- NAVIGATION BAR (Flexbox: space-between for logo left, links right) -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🍝</span>
+            <span class="logo-text">Bella's Kitchen</span>
+        </div>
+        <div class="nav-links">
+            <a href="#home" class="active">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <button class="cta-button">Order Now</button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (Flexbox: center content both horizontally and vertically) -->
+    <section class="hero">
+        <h1>Authentic Italian Cuisine</h1>
+        <p>Experience the taste of Italy in every bite</p>
+        <button class="hero-button">View Menu</button>
+    </section>
+
+    <!-- FEATURED DISHES (Flexbox: wrapping card grid) -->
+    <section class="featured">
+        <h2 class="section-title">Featured Dishes</h2>
+        <div class="card-grid">
+            <div class="dish-card">
+                <div class="dish-icon">🍕</div>
+                <h3>Margherita Pizza</h3>
+                <p>Fresh mozzarella and basil</p>
+                <span class="price">$12.99</span>
+            </div>
+            <div class="dish-card">
+                <div class="dish-icon">🍝</div>
+                <h3>Carbonara</h3>
+                <p>Creamy bacon pasta</p>
+                <span class="price">$14.99</span>
+            </div>
+            <div class="dish-card">
+                <div class="dish-icon">🥗</div>
+                <h3>Caesar Salad</h3>
+                <p>Crisp and fresh</p>
+                <span class="price">$9.99</span>
+            </div>
+            <div class="dish-card">
+                <div class="dish-icon">🍰</div>
+                <h3>Tiramisu</h3>
+                <p>Classic Italian dessert</p>
+                <span class="price">$7.99</span>
+            </div>
+            <div class="dish-card">
+                <div class="dish-icon">☕</div>
+                <h3>Espresso</h3>
+                <p>Rich and bold</p>
+                <span class="price">$4.99</span>
+            </div>
+            <div class="dish-card">
+                <div class="dish-icon">🍷</div>
+                <h3>House Wine</h3>
+                <p>Red or white selection</p>
+                <span class="price">$8.99</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (Flexbox: justify-content space-between) -->
+    <footer class="footer">
+        <div class="footer-section">
+            <h4>Location</h4>
+            <p>123 Main Street<br>New York, NY 10001</p>
+        </div>
+        <div class="footer-section">
+            <h4>Hours</h4>
+            <p>Mon-Fri: 11am-10pm<br>Sat-Sun: 10am-11pm</p>
+        </div>
+        <div class="footer-section">
+            <h4>Contact</h4>
+            <p>📞 (555) 123-4567<br>📧 hello@bellaskitchen.com</p>
+        </div>
+    </footer>
+</body>
+</html>

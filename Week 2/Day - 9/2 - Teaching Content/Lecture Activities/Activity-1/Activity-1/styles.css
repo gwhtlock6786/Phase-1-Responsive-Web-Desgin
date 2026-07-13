@@ -1,0 +1,174 @@
+/* =========================
+   GLOBAL PAGE STYLES
+   Applies base styles to the whole website
+========================= */
+body {
+  font-family: Arial, sans-serif; /* clean readable font */
+  margin: 0; /* removes default browser spacing */
+  background-color: #f4f4f4; /* light gray page background */
+  color: #333; /* dark gray text color */
+}
+
+/* =========================
+   MOBILE-FIRST NAVIGATION
+   Default styles = mobile view
+   Links stack vertically
+========================= */
+nav {
+  display: flex; /* turns nav into flex container */
+  flex-direction: column; /* stack links top to bottom on mobile */
+  background-color: #222; /* dark nav background */
+  padding: 10px;
+}
+
+/* =========================
+   NAVIGATION LINKS
+   Styles each link inside nav
+========================= */
+nav a {
+  color: white; /* white text */
+  text-decoration: none; /* removes underline */
+  font-weight: bold;
+  padding: 15px; /* larger tap area for mobile */
+  text-align: center; /* centers text */
+  border-bottom: 1px solid #444; /* divider line between links */
+  transition: 0.3s;
+}
+
+/* =========================
+   REMOVE BORDER FROM LAST LINK
+========================= */
+nav a:last-child {
+  border-bottom: none;
+}
+
+/* =========================
+   HOVER EFFECT FOR LINKS
+========================= */
+nav a:hover {
+  background-color: lightblue;
+  color: #222;
+  border-radius: 5px;
+}
+
+/* =========================
+   TABLET + DESKTOP VIEW
+   Changes layout at 768px and wider
+========================= */
+@media (min-width: 768px) {
+  nav {
+    flex-direction: row; /* switch to horizontal layout */
+    justify-content: center; /* center links */
+    align-items: center;
+  }
+
+  nav a {
+    border-bottom: none; /* remove vertical dividers */
+    border-right: 1px solid #444; /* add horizontal dividers */
+    padding: 15px 25px; /* more spacing */
+  }
+
+  nav a:last-child {
+    border-right: none; /* remove border from last link */
+  }
+}
+
+/* =========================
+   HEADER SECTION
+========================= */
+header {
+  background-color: #0077cc; /* blue background */
+  color: white;
+  text-align: center;
+  padding: 40px;
+}
+
+/* =========================
+   MAIN CONTENT AREA
+========================= */
+main {
+  padding: 30px;
+  max-width: 800px; /* keeps content readable */
+  margin: auto; /* centers main section */
+  background-color: white;
+}
+
+/* =========================
+   FOOTER SECTION
+========================= */
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #222;
+  color: white;
+  margin-top: 20px;
+}
+
+/* =========================
+   PROJECT CARD FLEX LAYOUT
+========================= */
+.projects-container {
+  display: flex; /* flex container */
+  flex-wrap: wrap; /* allows cards to wrap */
+  gap: 20px; /* spacing between cards */
+  justify-content: flex-start; /* align cards to the left */
+  padding: 30px;
+}
+
+/* =========================
+   INDIVIDUAL PROJECT CARD
+========================= */
+.project-card {
+  width: 300px;
+  background-color: rgb(170, 163, 163);
+  border: 1px solid #ddd;
+  border-radius: 10px; /* rounded corners */
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* subtle shadow */
+  transition: transform 0.3s ease;
+}
+
+/* =========================
+   PROJECT CARD IMAGE
+========================= */
+.project-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover; /* keeps image proportions */
+  border-radius: 8px;
+}
+
+/* =========================
+   CARD HOVER ANIMATION
+========================= */
+.project-card:hover {
+  transform: translateY(-8px); /* lifts card upward */
+}
+
+/* =========================
+   RESPONSIVE PROJECT CARD LAYOUT
+   Controls how many cards appear per row
+========================= */
+
+/* Tablet / small desktop: 2 cards */
+@media (min-width: 768px) {
+  .project-card {
+    width: calc(50% - 20px); /* 2 cards per row */
+    max-width: 300px;
+  }
+}
+
+/* Desktop: 3 cards */
+@media (min-width: 1024px) {
+  .project-card {
+    width: calc(33.333% - 20px); /* 3 cards per row */
+    max-width: none;
+  }
+}
+
+/* Large desktop: 4 cards */
+@media (min-width: 1440px) {
+  .project-card {
+    width: calc(25% - 20px); /* 4 cards per row */
+  }
+}

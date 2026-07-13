@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riverside Inn & Suites - Elegant Accommodations Downtown</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans">
+
+  <!-- NAVIGATION BAR -->
+  <nav class="bg-slate-800 text-white py-4 px-6 fixed w-full top-0 z-50 shadow-lg">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <!-- Hotel Logo/Name -->
+      <h1 class="text-2xl font-serif">Riverside Inn & Suites</h1>
+
+      <!-- Navigation Links -->
+      <div class="hidden md:flex gap-6">
+        <a href="#rooms" class="hover:text-blue-300 transition-colors">Rooms</a>
+        <a href="#amenities" class="hover:text-blue-300 transition-colors">Amenities</a>
+        <a href="#contact" class="hover:text-blue-300 transition-colors">Contact</a>
+      </div>
+
+      <!-- CTA Button -->
+      <a href="#contact" class="bg-blue-500 text-white px-6 py-2 rounded-md font-semibold hover:bg-blue-600 transition-colors">
+        Book Now
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero h-screen flex items-center justify-center bg-gradient-to-br from-slate-700 via-blue-800 to-cyan-700 text-white text-center px-6 pt-20">
+    <div class="max-w-4xl mx-auto">
+      <!-- Main Headline -->
+      <h1 class="text-5xl md:text-7xl font-serif font-bold mb-6 leading-tight">
+        Riverside Inn & Suites
+      </h1>
+
+      <!-- Tagline -->
+      <p class="text-xl md:text-3xl mb-8 font-light">
+        Your Downtown Sanctuary
+      </p>
+
+      <!-- Subheadline -->
+      <p class="text-lg md:text-xl mb-10 text-gray-100">
+        Boutique elegance meets modern comfort along the historic riverfront
+      </p>
+
+      <!-- Primary CTA -->
+      <a href="#contact" class="bg-white text-slate-800 px-10 py-4 rounded-full text-xl font-semibold hover:bg-gray-100 inline-block transition-all transform hover:scale-105 shadow-xl">
+        Check Availability
+      </a>
+
+      <!-- Additional Info -->
+      <div class="mt-10 flex flex-col md:flex-row gap-6 justify-center text-sm">
+        <div class="flex items-center justify-center gap-2">
+          <span>📍</span>
+          <span>Prime Downtown Location</span>
+        </div>
+        <div class="flex items-center justify-center gap-2">
+          <span>⭐</span>
+          <span>4.9 Star Rating</span>
+        </div>
+        <div class="flex items-center justify-center gap-2">
+          <span>🅿️</span>
+          <span>Free Parking Included</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROOM TYPES SECTION -->
+  <section id="rooms" class="py-20 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Header -->
+      <h2 class="text-4xl md:text-5xl font-serif font-bold text-center mb-4 text-gray-800">
+        Our Accommodations
+      </h2>
+      <p class="text-center text-gray-600 mb-12 text-lg">
+        Thoughtfully designed spaces for every type of stay
+      </p>
+
+      <!-- Room Types Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Room Type 1 -->
+        <div class="bg-gray-50 rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow">
+          <!-- Room Image Placeholder -->
+          <div class="bg-gradient-to-br from-slate-400 to-blue-500 h-56 flex items-center justify-center text-white text-6xl">
+            🛏️
+          </div>
+
+          <!-- Room Details -->
+          <div class="p-6">
+            <h3 class="text-2xl font-serif font-bold mb-3 text-gray-800">
+              Classic King Suite
+            </h3>
+            <p class="text-gray-600 mb-4 leading-relaxed">
+              Spacious room with king bed, sitting area, work desk, and city views. Perfect for business travelers or couples.
+            </p>
+
+            <!-- Amenities List -->
+            <ul class="text-sm text-gray-600 space-y-2 mb-4">
+              <li>✓ King-size bed with premium linens</li>
+              <li>✓ 55" Smart TV with streaming</li>
+              <li>✓ Mini-fridge and coffee maker</li>
+              <li>✓ Marble bathroom with rainfall shower</li>
+            </ul>
+
+            <!-- Price & CTA -->
+            <div class="flex justify-between items-center">
+              <span class="text-2xl font-bold text-blue-600">$149<span class="text-sm text-gray-500">/night</span></span>
+              <a href="#contact" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">
+                Book Now
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room Type 2 -->
+        <div class="bg-gray-50 rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow">
+          <div class="bg-gradient-to-br from-cyan-400 to-blue-600 h-56 flex items-center justify-center text-white text-6xl">
+            🛏️🛏️
+          </div>
+          <div class="p-6">
+            <h3 class="text-2xl font-serif font-bold mb-3 text-gray-800">
+              Deluxe Double Suite
+            </h3>
+            <p class="text-gray-600 mb-4 leading-relaxed">
+              Two queen beds ideal for families or friends traveling together. Extra space with sofa seating area.
+            </p>
+            <ul class="text-sm text-gray-600 space-y-2 mb-4">
+              <li>✓ Two queen beds with premium linens</li>
+              <li>✓ Spacious layout (450 sq ft)</li>
+              <li>✓ Microwave and mini-fridge</li>
+              <li>✓ Large bathroom with tub/shower combo</li>
+            </ul>
+            <div class="flex justify-between items-center">
+              <span class="text-2xl font-bold text-blue-600">$179<span class="text-sm text-gray-500">/night</span></span>
+              <a href="#contact" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">
+                Book Now
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room Type 3 -->
+        <div class="bg-gray-50 rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow border-2 border-blue-500">
+          <div class="bg-gradient-to-br from-blue-600 to-purple-600 h-56 flex items-center justify-center text-white text-6xl">
+            ✨
+          </div>
+          <div class="p-6">
+            <!-- Popular Badge -->
+            <div class="inline-block bg-blue-500 text-white text-xs px-3 py-1 rounded-full mb-2">
+              MOST POPULAR
+            </div>
+            <h3 class="text-2xl font-serif font-bold mb-3 text-gray-800">
+              Executive Riverside Suite
+            </h3>
+            <p class="text-gray-600 mb-4 leading-relaxed">
+              Our premium suite with panoramic river views, separate living room, and luxury amenities throughout.
+            </p>
+            <ul class="text-sm text-gray-600 space-y-2 mb-4">
+              <li>✓ King bed + separate living area</li>
+              <li>✓ Floor-to-ceiling river views</li>
+              <li>✓ Whirlpool tub and dual vanities</li>
+              <li>✓ Complimentary breakfast included</li>
+            </ul>
+            <div class="flex justify-between items-center">
+              <span class="text-2xl font-bold text-blue-600">$249<span class="text-sm text-gray-500">/night</span></span>
+              <a href="#contact" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">
+                Book Now
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- AMENITIES SECTION -->
+  <section id="amenities" class="py-20 px-6 bg-slate-50">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Header -->
+      <h2 class="text-4xl md:text-5xl font-serif font-bold text-center mb-4 text-gray-800">
+        Hotel Amenities
+      </h2>
+      <p class="text-center text-gray-600 mb-12 text-lg">
+        Everything you need for a comfortable and memorable stay
+      </p>
+
+      <!-- Amenities Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <!-- Amenity 1 -->
+        <div class="text-center">
+          <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 text-4xl">
+            🏊
+          </div>
+          <h3 class="text-xl font-bold mb-2 text-gray-800">Indoor Pool & Spa</h3>
+          <p class="text-gray-600">
+            Year-round heated pool and hot tub, open 6am-10pm daily
+          </p>
+        </div>
+
+        <!-- Amenity 2 -->
+        <div class="text-center">
+          <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 text-4xl">
+            🍳
+          </div>
+          <h3 class="text-xl font-bold mb-2 text-gray-800">Continental Breakfast</h3>
+          <p class="text-gray-600">
+            Complimentary hot breakfast buffet served daily 6:30am-10am
+          </p>
+        </div>
+
+        <!-- Amenity 3 -->
+        <div class="text-center">
+          <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 text-4xl">
+            💪
+          </div>
+          <h3 class="text-xl font-bold mb-2 text-gray-800">Fitness Center</h3>
+          <p class="text-gray-600">
+            24/7 access to modern equipment and free weights
+          </p>
+        </div>
+
+        <!-- Amenity 4 -->
+        <div class="text-center">
+          <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 text-4xl">
+            🅿️
+          </div>
+          <h3 class="text-xl font-bold mb-2 text-gray-800">Free Parking</h3>
+          <p class="text-gray-600">
+            Secure covered parking for all guests at no extra charge
+          </p>
+        </div>
+
+        <!-- Amenity 5 -->
+        <div class="text-center">
+          <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 text-4xl">
+            📶
+          </div>
+          <h3 class="text-xl font-bold mb-2 text-gray-800">High-Speed WiFi</h3>
+          <p class="text-gray-600">
+            Complimentary fiber internet throughout the property
+          </p>
+        </div>
+
+        <!-- Amenity 6 -->
+        <div class="text-center">
+          <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 text-4xl">
+            💼
+          </div>
+          <h3 class="text-xl font-bold mb-2 text-gray-800">Business Center</h3>
+          <p class="text-gray-600">
+            Printing, copying, and meeting rooms available
+          </p>
+        </div>
+
+        <!-- Amenity 7 -->
+        <div class="text-center">
+          <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 text-4xl">
+            🧺
+          </div>
+          <h3 class="text-xl font-bold mb-2 text-gray-800">Laundry Service</h3>
+          <p class="text-gray-600">
+            Guest laundry facilities and dry cleaning service
+          </p>
+        </div>
+
+        <!-- Amenity 8 -->
+        <div class="text-center">
+          <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 text-4xl">
+            🐕
+          </div>
+          <h3 class="text-xl font-bold mb-2 text-gray-800">Pet-Friendly</h3>
+          <p class="text-gray-600">
+            Well-behaved pets welcome with small additional fee
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION -->
+  <section class="py-20 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Header -->
+      <h2 class="text-4xl md:text-5xl font-serif font-bold text-center mb-4 text-gray-800">
+        Guest Reviews
+      </h2>
+      <p class="text-center text-gray-600 mb-12 text-lg">
+        See why travelers choose Riverside Inn
+      </p>
+
+      <!-- Testimonials Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Testimonial 1 -->
+        <div class="bg-slate-50 p-8 rounded-lg shadow-md">
+          <div class="text-blue-500 text-2xl mb-4">★★★★★</div>
+          <p class="text-gray-700 mb-6 italic leading-relaxed">
+            "Perfect location right on the riverwalk! Room was spotless, staff was incredibly welcoming, and the breakfast was delicious. Will definitely stay here again."
+          </p>
+          <p class="font-semibold text-gray-800">
+            - Rachel S.
+          </p>
+          <p class="text-sm text-gray-500">Business Traveler</p>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="bg-slate-50 p-8 rounded-lg shadow-md">
+          <div class="text-blue-500 text-2xl mb-4">★★★★★</div>
+          <p class="text-gray-700 mb-6 italic leading-relaxed">
+            "Stayed here for our anniversary and it was wonderful. The Executive Suite had amazing river views and the staff surprised us with champagne. Very romantic!"
+          </p>
+          <p class="font-semibold text-gray-800">
+            - Mark & Lisa D.
+          </p>
+          <p class="text-sm text-gray-500">Weekend Getaway</p>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="bg-slate-50 p-8 rounded-lg shadow-md">
+          <div class="text-blue-500 text-2xl mb-4">★★★★★</div>
+          <p class="text-gray-700 mb-6 italic leading-relaxed">
+            "Great value for a boutique hotel. Clean, quiet, comfortable beds. Walking distance to restaurants and attractions. Free parking was a huge bonus downtown."
+          </p>
+          <p class="font-semibold text-gray-800">
+            - James P.
+          </p>
+          <p class="text-sm text-gray-500">Leisure Travel</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA SECTION -->
+  <section class="py-20 px-6 bg-gradient-to-r from-slate-700 via-blue-800 to-cyan-700 text-white text-center">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-4xl md:text-5xl font-serif font-bold mb-6">
+        Book Your Perfect Stay
+      </h2>
+      <p class="text-xl md:text-2xl mb-8">
+        Reserve now and enjoy our best available rates. Limited availability on weekends!
+      </p>
+      <a href="#contact" class="bg-white text-slate-800 px-12 py-4 rounded-full text-xl font-bold hover:bg-gray-100 inline-block transition-all transform hover:scale-105 shadow-xl">
+        Check Availability
+      </a>
+      <p class="mt-6 text-sm text-gray-200">
+        Best Rate Guarantee • Free Cancellation up to 24 hours
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="bg-slate-900 text-white py-12 px-6">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 text-center md:text-left">
+
+      <!-- Contact Column -->
+      <div>
+        <h3 class="text-xl font-serif font-bold mb-4 text-blue-300">Contact Us</h3>
+        <p class="mb-2">123 Riverfront Drive</p>
+        <p class="mb-2">Historic Downtown</p>
+        <p class="mb-2">City, State 98765</p>
+        <p class="mt-4">(555) 321-7890</p>
+        <p>reservations@riversideinn.com</p>
+      </div>
+
+      <!-- Hours Column -->
+      <div>
+        <h3 class="text-xl font-serif font-bold mb-4 text-blue-300">Front Desk</h3>
+        <p class="mb-2"><strong>Check-in:</strong> 3:00 PM</p>
+        <p class="mb-2"><strong>Check-out:</strong> 11:00 AM</p>
+        <p class="mb-4"><strong>24-Hour Assistance:</strong> Always available</p>
+        <p class="text-sm text-gray-400">Early check-in and late check-out available upon request</p>
+      </div>
+
+      <!-- Social Column -->
+      <div>
+        <h3 class="text-xl font-serif font-bold mb-4 text-blue-300">Connect</h3>
+        <div class="flex justify-center md:justify-start gap-4 mb-6">
+          <a href="#" class="hover:text-blue-300 transition-colors">Facebook</a>
+          <a href="#" class="hover:text-blue-300 transition-colors">Instagram</a>
+          <a href="#" class="hover:text-blue-300 transition-colors">TripAdvisor</a>
+        </div>
+        <p class="text-gray-400 text-sm">
+          © 2024 Riverside Inn & Suites. All rights reserved.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

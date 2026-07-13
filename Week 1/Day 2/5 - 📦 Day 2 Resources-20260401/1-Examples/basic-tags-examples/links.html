@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!--
+  This file demonstrates HTML link tags
+  Links connect pages together and are what make the web "work"
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Links Example</title>
+</head>
+<body>
+    <h1>Restaurant Website Navigation</h1>
+
+    <!--
+      <a> tag: Anchor tag creates a clickable link
+      href attribute: Where the link goes (the destination)
+      The text between <a> and </a> is what users click on
+    -->
+
+    <!--
+      BASIC LINK
+      This would link to another page in the same folder
+    -->
+    <h2>Internal Links (Same Website)</h2>
+    <p>Check out our <a href="menu.html">full menu</a> for today's specials.</p>
+
+    <!--
+      ABSOLUTE URL
+      Full web address including http:// or https://
+      Used for linking to OTHER websites
+    -->
+    <h2>External Links (Different Websites)</h2>
+    <p>Read our <a href="https://www.yelp.com/biz/marias-taco-stand">reviews on Yelp</a>.</p>
+
+    <!--
+      RELATIVE URL
+      Path relative to current file location
+      ./ means "current folder"
+      ../ means "parent folder (one level up)"
+    -->
+    <h2>More Internal Links</h2>
+    <p>Visit our <a href="./about.html">About Us</a> page to learn our story.</p>
+    <p>See <a href="./location.html">where we're located</a> and our hours.</p>
+    <p>Apply to <a href="../careers/jobs.html">join our team</a>!</p>
+
+    <!--
+      EMAIL LINKS
+      mailto: creates a link that opens user's email program
+    -->
+    <h2>Contact Links</h2>
+    <p>Email us at <a href="mailto:info@mariastacos.com">info@mariastacos.com</a></p>
+
+    <!--
+      PHONE LINKS
+      tel: creates a clickable phone number (especially useful on mobile)
+    -->
+    <p>Call us: <a href="tel:+15125551234">(512) 555-1234</a></p>
+
+    <!--
+      target="_blank" attribute
+      Opens link in a NEW tab/window
+      Use for external links so users don't leave your site
+      IMPORTANT: Always include rel="noopener" for security
+    -->
+    <h2>Opening Links in New Tabs</h2>
+    <p>Follow us on <a href="https://instagram.com/mariastacos" target="_blank" rel="noopener">Instagram</a> for daily specials.</p>
+
+    <!--
+      NAVIGATION MENU
+      Typical website navigation using list of links
+      (Tomorrow you'll learn how to style this to look like a real menu bar)
+    -->
+    <h2>Site Navigation Example</h2>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="location.html">Location</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!--
+      ANCHOR LINKS (Jump to section on same page)
+      Use # followed by an ID to jump to that element
+      Useful for "back to top" or table of contents
+    -->
+    <h2>Jump Links (Same Page)</h2>
+    <p><a href="#breakfast">Jump to Breakfast Menu</a></p>
+    <p><a href="#lunch">Jump to Lunch Menu</a></p>
+    <p><a href="#dinner">Jump to Dinner Menu</a></p>
+
+    <!-- These would be the sections you jump to -->
+    <h3 id="breakfast">Breakfast Menu</h3>
+    <p>Served 7am - 11am daily...</p>
+
+    <h3 id="lunch">Lunch Menu</h3>
+    <p>Served 11am - 4pm daily...</p>
+
+    <h3 id="dinner">Dinner Menu</h3>
+    <p>Served 4pm - 9pm daily...</p>
+
+    <!--
+      BEST PRACTICES FOR LINKS:
+      1. Make link text descriptive ("view our menu" not "click here")
+      2. Use target="_blank" with rel="noopener" for external links
+      3. Don't link to pages that don't exist yet
+      4. Test all your links to make sure they work
+      5. Link text should make sense when read alone
+    -->
+
+    <h2>Good vs Bad Link Text</h2>
+    <p><strong>BAD:</strong> To see our menu, <a href="menu.html">click here</a>.</p>
+    <p><strong>GOOD:</strong> View our <a href="menu.html">complete menu with prices</a>.</p>
+
+    <!-- Screen readers often list all links on a page, so "click here" isn't helpful! -->
+
+</body>
+</html>

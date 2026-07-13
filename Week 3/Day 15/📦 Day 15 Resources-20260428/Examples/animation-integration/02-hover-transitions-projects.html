@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Grid with Hover Transitions - Portfolio Integration</title>
+  <style>
+    /* ==========================================
+       PROJECT GRID WITH PROFESSIONAL HOVER EFFECTS
+       Uses Day 12 transition techniques
+       ========================================== */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f7fa;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 16px;
+      font-size: 2.5rem;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #7f8c8d;
+      margin-bottom: 48px;
+      font-size: 1.2rem;
+    }
+
+    /* ==========================================
+       PROJECT GRID LAYOUT
+       ========================================== */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    /* ==========================================
+       PROJECT CARD STYLING
+       ========================================== */
+
+    .project-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+      /* TRANSITIONS: Smooth changes on hover */
+      transition-property: transform, box-shadow;
+      transition-duration: 0.3s;
+      transition-timing-function: ease-in-out;
+
+      /* Shorthand version: transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; */
+    }
+
+    /* HOVER STATE: Card lifts up with stronger shadow */
+    .project-card:hover {
+      /* Move up 8px */
+      transform: translateY(-8px);
+      /* Larger, more prominent shadow */
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ==========================================
+       PROJECT IMAGE WITH OVERLAY
+       ========================================== */
+
+    .project-image {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* OVERLAY: Appears on hover */
+    .project-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+
+      /* Start invisible and slightly scaled down */
+      opacity: 0;
+      transform: scale(0.9);
+
+      /* Smooth transition when appearing */
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    /* SHOW OVERLAY ON CARD HOVER */
+    .project-card:hover .project-overlay {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ==========================================
+       PROJECT CONTENT
+       ========================================== */
+
+    .project-content {
+      padding: 24px;
+    }
+
+    .project-title {
+      color: #2c3e50;
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .project-description {
+      color: #7f8c8d;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tech-tag {
+      background: #ecf0f1;
+      color: #2c3e50;
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-size: 0.85rem;
+      font-weight: 500;
+
+      /* Subtle hover effect on tags */
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .tech-tag:hover {
+      background: #3498db;
+      color: white;
+    }
+
+    .project-link {
+      display: inline-block;
+      color: #3498db;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 0;
+      border-bottom: 2px solid transparent;
+
+      /* Smooth transition for underline */
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .project-link:hover {
+      border-color: #3498db;
+      color: #2980b9;
+    }
+
+    /* ==========================================
+       RESPONSIVE DESIGN
+       ========================================== */
+
+    @media (max-width: 1024px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .subtitle {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>My Projects</h1>
+    <p class="subtitle">Hover over each project to see more details</p>
+
+    <div class="projects-grid">
+
+      <!-- PROJECT 1: Restaurant Website -->
+      <article class="project-card">
+        <div class="project-image">
+          🍽️
+          <div class="project-overlay">View Project</div>
+        </div>
+        <div class="project-content">
+          <h3 class="project-title">Bella Vista Restaurant</h3>
+          <p class="project-description">
+            Responsive restaurant website with online menu, reservation system, and customer reviews.
+          </p>
+          <div class="tech-stack">
+            <span class="tech-tag">HTML5</span>
+            <span class="tech-tag">CSS3</span>
+            <span class="tech-tag">JavaScript</span>
+          </div>
+          <a href="#" class="project-link">View Live Site →</a>
+        </div>
+      </article>
+
+      <!-- PROJECT 2: Shift Scheduler -->
+      <article class="project-card">
+        <div class="project-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+          📅
+          <div class="project-overlay">View Project</div>
+        </div>
+        <div class="project-content">
+          <h3 class="project-title">Shift Scheduler Pro</h3>
+          <p class="project-description">
+            Employee scheduling app for retail managers. Drag-and-drop interface for creating weekly schedules.
+          </p>
+          <div class="tech-stack">
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">Tailwind</span>
+            <span class="tech-tag">Node.js</span>
+          </div>
+          <a href="#" class="project-link">View Live Site →</a>
+        </div>
+      </article>
+
+      <!-- PROJECT 3: Inventory Tracker -->
+      <article class="project-card">
+        <div class="project-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+          📦
+          <div class="project-overlay">View Project</div>
+        </div>
+        <div class="project-content">
+          <h3 class="project-title">Inventory Tracker</h3>
+          <p class="project-description">
+            Real-time stock management system for retail stores. Track products, set reorder alerts, generate reports.
+          </p>
+          <div class="tech-stack">
+            <span class="tech-tag">HTML5</span>
+            <span class="tech-tag">CSS Grid</span>
+            <span class="tech-tag">Local Storage</span>
+          </div>
+          <a href="#" class="project-link">View Live Site →</a>
+        </div>
+      </article>
+
+      <!-- PROJECT 4: Order Management -->
+      <article class="project-card">
+        <div class="project-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+          🛒
+          <div class="project-overlay">View Project</div>
+        </div>
+        <div class="project-content">
+          <h3 class="project-title">Quick Order System</h3>
+          <p class="project-description">
+            Streamlined ordering system for restaurants. Customers can browse menu, customize orders, and checkout.
+          </p>
+          <div class="tech-stack">
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">Express</span>
+            <span class="tech-tag">PostgreSQL</span>
+          </div>
+          <a href="#" class="project-link">View Live Site →</a>
+        </div>
+      </article>
+
+      <!-- PROJECT 5: Customer Service Hub -->
+      <article class="project-card">
+        <div class="project-image" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+          💬
+          <div class="project-overlay">View Project</div>
+        </div>
+        <div class="project-content">
+          <h3 class="project-title">Support Ticket System</h3>
+          <p class="project-description">
+            Customer service platform for tracking and resolving support requests. Status tracking and priority management.
+          </p>
+          <div class="tech-stack">
+            <span class="tech-tag">Vue.js</span>
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">MongoDB</span>
+          </div>
+          <a href="#" class="project-link">View Live Site →</a>
+        </div>
+      </article>
+
+      <!-- PROJECT 6: Event Coordinator -->
+      <article class="project-card">
+        <div class="project-image" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+          🎉
+          <div class="project-overlay">View Project</div>
+        </div>
+        <div class="project-content">
+          <h3 class="project-title">Event Planner Dashboard</h3>
+          <p class="project-description">
+            Complete event management system for hotels and venues. Guest lists, seating charts, vendor coordination.
+          </p>
+          <div class="tech-stack">
+            <span class="tech-tag">HTML5</span>
+            <span class="tech-tag">CSS3</span>
+            <span class="tech-tag">JavaScript</span>
+          </div>
+          <a href="#" class="project-link">View Live Site →</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <!-- ==========================================
+       TEACHING NOTES
+       ==========================================
+
+  WHY THIS APPROACH WORKS FOR PORTFOLIOS:
+
+  1. CARD LIFT EFFECT:
+     - translateY(-8px) moves card up
+     - Increased box-shadow creates "floating" effect
+     - Professional, modern interaction pattern
+     - Shows attention to detail
+
+  2. TRANSITION PROPERTIES EXPLAINED:
+     - transition-property: WHAT changes (transform, box-shadow)
+     - transition-duration: HOW LONG (0.3s = 300 milliseconds)
+     - transition-timing-function: HOW IT MOVES (ease-in-out = smooth)
+
+  3. OVERLAY REVEAL TECHNIQUE:
+     - Overlay starts: opacity: 0, scale(0.9)
+     - On hover: opacity: 1, scale(1)
+     - Creates professional "peek" effect
+     - Shows there's interactive content
+
+  4. MULTIPLE TRANSITION TARGETS:
+     - Card itself: transform + box-shadow
+     - Overlay: opacity + transform
+     - Tags: background + color
+     - Link: border-color + color
+     - Each uses appropriate timing
+
+  5. TRANSITION VS ANIMATION:
+     - TRANSITIONS: For state changes (hover, focus, active)
+     - ANIMATIONS: For automatic effects (entrance, loading)
+     - This example uses transitions because user triggers them
+
+  ==========================================
+  TIMING GUIDELINES (from testing):
+  ==========================================
+
+  0.1-0.2s: Very fast (color changes, small effects)
+  0.3s: Standard speed (most hover effects) ← WE USE THIS
+  0.5s: Slower (deliberate, noticeable)
+  1s+: Very slow (loading states, page transitions)
+
+  For portfolio hover effects, 0.3s is the sweet spot:
+  - Fast enough to feel responsive
+  - Slow enough to see the effect
+  - Professional standard
+
+  ==========================================
+  EASE-IN-OUT EXPLAINED:
+  ==========================================
+
+  Animation starts slow → speeds up → slows down at end
+
+  Think of it like:
+  - Car pulling away from stop sign (slow start)
+  - Car at cruising speed (fast middle)
+  - Car approaching red light (slow end)
+
+  Other timing functions:
+  - ease: Default, similar to ease-in-out
+  - linear: Constant speed (robotic feeling)
+  - ease-in: Slow start, fast end (falling object)
+  - ease-out: Fast start, slow end (bouncing ball)
+
+  ==========================================
+  SERVICE INDUSTRY PROJECT IDEAS:
+  ==========================================
+
+  These 6 projects show diverse skills:
+  1. Restaurant Website: Customer-facing marketing
+  2. Shift Scheduler: Internal team management
+  3. Inventory Tracker: Operations and logistics
+  4. Order System: E-commerce and transactions
+  5. Support Tickets: Customer service platform
+  6. Event Planner: Complex coordination tool
+
+  Each project demonstrates:
+  - Different tech stacks (variety shows adaptability)
+  - Real-world service industry problems
+  - Professional UI/UX attention
+  - Progressive complexity
+
+  ==========================================
+  ACCESSIBILITY CONSIDERATIONS:
+  ==========================================
+
+  Hover effects need keyboard equivalents:
+  - Add :focus styles matching :hover
+  - Example: .project-card:hover, .project-card:focus { ... }
+
+  Consider users who can't hover:
+  - Mobile users (no mouse)
+  - Keyboard navigation users
+  - Assistive technology users
+
+  Make information accessible without hover:
+  - Core info visible always (title, description)
+  - Hover enhances, doesn't hide critical content
+
+  ==========================================
+  CUSTOMIZATION IDEAS:
+  ==========================================
+
+  Change lift amount:
+  - Subtle: translateY(-4px)
+  - Standard: translateY(-8px) ← CURRENT
+  - Dramatic: translateY(-12px)
+
+  Change shadow intensity:
+  - Subtle: box-shadow: 0 8px 16px rgba(0,0,0,0.1)
+  - Standard: box-shadow: 0 12px 24px rgba(0,0,0,0.15) ← CURRENT
+  - Dramatic: box-shadow: 0 16px 32px rgba(0,0,0,0.2)
+
+  Add rotation:
+  - transform: translateY(-8px) rotate(1deg);
+  - Creates playful, dynamic effect
+
+  Add scale:
+  - transform: translateY(-8px) scale(1.02);
+  - Card grows slightly while lifting
+
+  ========================================== -->
+
+</body>
+</html>

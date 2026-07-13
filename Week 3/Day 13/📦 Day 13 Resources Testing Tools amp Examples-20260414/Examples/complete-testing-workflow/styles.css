@@ -1,0 +1,339 @@
+/*
+   Bella's Italian Restaurant CSS
+   INTENTIONAL BUGS for Day 13 Browser Testing Practice
+
+   Students should find and fix these bugs:
+   1. Navigation flexbox missing vendor prefixes
+   2. Hero animation missing vendor prefixes
+   3. Button transitions missing vendor prefixes
+   4. CSS variables without fallbacks
+   5. Transform properties missing prefixes
+*/
+
+/* CSS VARIABLES (Bug: Missing fallbacks) */
+:root {
+    --primary-color: #d32f2f;
+    --secondary-color: #c62828;
+    --text-dark: #333333;
+    --text-light: #666666;
+    --background-light: #f5f5f5;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark); /* Bug: No fallback color */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* NAVIGATION (Bug: Missing vendor prefixes for flexbox) */
+.navbar {
+    background-color: #1a1a1a;
+    padding: 1rem 2rem;
+    display: flex; /* Bug: Missing -webkit-flex, -moz-flex */
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.nav-menu {
+    display: flex; /* Bug: Missing vendor prefixes */
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: background-color 0.3s; /* Bug: Missing vendor prefixes */
+}
+
+.nav-menu a:hover {
+    background-color: var(--primary-color); /* Bug: No fallback */
+}
+
+/* HERO SECTION (Bug: Animation missing vendor prefixes) */
+.hero {
+    background: linear-gradient(135deg, rgba(211, 47, 47, 0.9), rgba(198, 40, 40, 0.9)),
+                url('hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+}
+
+.hero-content {
+    animation: fadeInUp 1.2s ease-out; /* Bug: Missing -webkit-animation */
+}
+
+/* Bug: Missing @-webkit-keyframes fadeInUp */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px); /* Bug: Missing -webkit-transform */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-title {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* BUTTONS (Bug: Missing vendor prefixes) */
+.btn-primary {
+    background-color: var(--primary-color); /* Bug: No fallback */
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease; /* Bug: Missing -webkit-, -moz-, -o- */
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color); /* Bug: No fallback */
+    transform: scale(1.05); /* Bug: Missing vendor prefixes */
+}
+
+.btn-secondary {
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.3s ease; /* Bug: Missing vendor prefixes */
+}
+
+.btn-secondary:hover {
+    background-color: #1b5e20;
+    transform: translateY(-2px); /* Bug: Missing vendor prefixes */
+}
+
+/* MENU SECTION */
+.menu-section {
+    padding: 4rem 0;
+    background-color: var(--background-light); /* Bug: No fallback */
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: var(--text-dark); /* Bug: No fallback */
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.menu-card {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Bug: Missing vendor prefixes */
+}
+
+.menu-card:hover {
+    transform: translateY(-10px); /* Bug: Missing vendor prefixes */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.card-image {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f0f0f0;
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+.card-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark); /* Bug: No fallback */
+}
+
+.price {
+    font-size: 1.75rem;
+    color: var(--primary-color); /* Bug: No fallback */
+    font-weight: bold;
+    margin: 1rem 0;
+}
+
+.card-content p {
+    color: var(--text-light); /* Bug: No fallback */
+    margin-bottom: 1rem;
+}
+
+/* ABOUT SECTION */
+.about-section {
+    padding: 4rem 0;
+    background-color: white;
+}
+
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    color: var(--text-light); /* Bug: No fallback */
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.about-content p {
+    margin-bottom: 1.5rem;
+}
+
+/* CONTACT SECTION */
+.contact-section {
+    padding: 4rem 0;
+    background-color: var(--background-light); /* Bug: No fallback */
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.contact-info h3 {
+    color: var(--primary-color); /* Bug: No fallback */
+    margin-bottom: 0.5rem;
+}
+
+.contact-info p {
+    color: var(--text-light); /* Bug: No fallback */
+    margin-bottom: 0.5rem;
+}
+
+.form-input,
+.form-textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: Arial, sans-serif;
+}
+
+.form-textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+/* FOOTER */
+.footer {
+    background-color: #1a1a1a;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .nav-menu {
+        flex-direction: column; /* Bug: Missing vendor prefixes */
+        gap: 0.5rem;
+    }
+}
+
+/*
+   INSTRUCTOR NOTES - Expected Bugs Students Should Find:
+
+   1. FLEXBOX NAVIGATION (Bug in Firefox/Safari):
+      - Line 40: display: flex; needs -webkit-flex, -moz-flex, -ms-flexbox
+      - Line 49: display: flex; needs vendor prefixes
+      - Line 207: flex-direction: column; needs vendor prefixes
+
+   2. HERO ANIMATION (Bug in Safari):
+      - Line 82: animation: fadeInUp needs -webkit-animation
+      - Line 86: Missing @-webkit-keyframes fadeInUp definition
+      - Line 89, 93: transform needs -webkit-transform
+
+   3. BUTTON TRANSITIONS (Bug in Safari):
+      - Line 108: transition needs -webkit-, -moz-, -o- prefixes
+      - Line 113: transform needs vendor prefixes
+      - Line 125: transition needs vendor prefixes
+      - Line 129: transform needs vendor prefixes
+      - Line 148: transition needs vendor prefixes
+      - Line 152: transform needs vendor prefixes
+
+   4. CSS VARIABLES WITHOUT FALLBACKS (Bug in older browsers):
+      - Lines 28, 66, 112, 135, 140, 161, 179, 182, 186, 193 all use var() without fallbacks
+
+   5. RESPONSIVE FLEXBOX (Bug in mobile view):
+      - Line 207: flex-direction needs vendor prefixes
+
+   TESTING WORKFLOW FOR STUDENTS:
+   1. Open index.html in Chrome (baseline)
+   2. Open in Firefox - navigation may be broken
+   3. Open in Safari - animations, transitions, and transforms won't work
+   4. Use DevTools to inspect broken elements
+   5. Add vendor prefixes to fix issues
+   6. Re-test in all browsers
+
+   This is a comprehensive, real-world example perfect for Day 13 practice!
+*/

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Three Column Desktop - Day 9</title>
+    <style>
+        * {margin: 0; padding: 0; box-sizing: border-box;}
+        body {font-family: Arial, sans-serif; background-color: #f5f5f5; padding: 1rem;}
+        h1 {color: #2c3e50; text-align: center; margin-bottom: 2rem;}
+
+        /* 📱 MOBILE: 1 column */
+        .card-grid {display: grid; grid-template-columns: 1fr; gap: 1rem;}
+
+        /* 💻 TABLET: 2 columns */
+        @media (min-width: 768px) {
+            body {padding: 2rem;}
+            .card-grid {grid-template-columns: repeat(2, 1fr); gap: 1.5rem;}
+        }
+
+        /* 🖥️ DESKTOP: 3 columns */
+        @media (min-width: 1024px) {
+            body {max-width: 1200px; margin: 0 auto;}
+            .card-grid {grid-template-columns: repeat(3, 1fr); gap: 2rem;}
+        }
+
+        .card {background-color: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1); transition: transform 0.3s ease;}
+        .card:hover {transform: translateY(-5px); box-shadow: 0 5px 20px rgba(0,0,0,0.2);}
+        .card-image {height: 180px; display: flex; align-items: center; justify-content: center; font-size: 3rem;}
+        .card-content {padding: 1.5rem;}
+        .card-title {color: #2c3e50; margin-bottom: 0.5rem; font-size: 1.2rem;}
+        .card-description {color: #555; line-height: 1.6; margin-bottom: 1rem; font-size: 0.95rem;}
+        .card-price {color: #e74c3c; font-size: 1.4rem; font-weight: bold;}
+
+        .indicator {background-color: #e74c3c; color: white; padding: 0.75rem; text-align: center; font-weight: bold; border-radius: 5px; margin-bottom: 1rem;}
+        @media (min-width: 768px) and (max-width: 1023px) {.indicator {background-color: #3498db;} .indicator::before {content: "💻 TABLET - 2 Columns | ";}}
+        @media (min-width: 1024px) {.indicator {background-color: #2ecc71;} .indicator::before {content: "🖥️ DESKTOP - 3 Columns | ";}}
+        @media (max-width: 767px) {.indicator::before {content: "📱 MOBILE - 1 Column | ";}}
+
+        .info {background-color: #e8f4f8; padding: 1rem; border-radius: 8px; margin-bottom: 2rem; border-left: 4px solid #3498db;}
+    </style>
+</head>
+<body>
+    <h1>Responsive Grid: 1→2→3 Columns</h1>
+    <div class="indicator">Resize to see changes!</div>
+
+    <div class="info">
+        <p><strong>Mobile:</strong> 1 column | <strong>Tablet:</strong> 2 columns | <strong>Desktop:</strong> 3 columns</p>
+        <p style="margin-top: 0.5rem;">This is the most common responsive pattern for restaurant menus!</p>
+    </div>
+
+    <div class="card-grid">
+        <div class="card">
+            <div class="card-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">🦞</div>
+            <div class="card-content"><h3 class="card-title">Lobster Bisque</h3><p class="card-description">Creamy soup with fresh lobster.</p><div class="card-price">$12.99</div></div>
+        </div>
+        <div class="card">
+            <div class="card-image" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">🐟</div>
+            <div class="card-content"><h3 class="card-title">Grilled Salmon</h3><p class="card-description">Atlantic salmon with lemon butter.</p><div class="card-price">$24.99</div></div>
+        </div>
+        <div class="card">
+            <div class="card-image" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">🦀</div>
+            <div class="card-content"><h3 class="card-title">Crab Cakes</h3><p class="card-description">Maryland-style with remoulade.</p><div class="card-price">$18.99</div></div>
+        </div>
+        <div class="card">
+            <div class="card-image" style="background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);">🍤</div>
+            <div class="card-content"><h3 class="card-title">Shrimp Scampi</h3><p class="card-description">Jumbo shrimp in garlic butter.</p><div class="card-price">$22.99</div></div>
+        </div>
+        <div class="card">
+            <div class="card-image" style="background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);">🐠</div>
+            <div class="card-content"><h3 class="card-title">Fish Tacos</h3><p class="card-description">Grilled mahi-mahi with avocado.</p><div class="card-price">$16.99</div></div>
+        </div>
+        <div class="card">
+            <div class="card-image" style="background: linear-gradient(135deg, #fdcbf1 0%, #e6dee9 100%);">🥘</div>
+            <div class="card-content"><h3 class="card-title">Seafood Paella</h3><p class="card-description">Spanish rice with seafood.</p><div class="card-price">$28.99</div></div>
+        </div>
+    </div>
+
+    <div class="info" style="margin-top: 2rem; background-color: #fff3cd; border-left-color: #ffc107;">
+        <h3 style="color: #856404;">🎓 Challenge: Add a 4th breakpoint at 1440px with 4 columns!</h3>
+    </div>
+</body>
+</html>

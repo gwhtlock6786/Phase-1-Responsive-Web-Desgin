@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reducing HTTP Requests</title>
+
+    <!-- ✅ CRITICAL CSS: Inline to eliminate one HTTP request -->
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:Arial,sans-serif;line-height:1.6;background:#f4f4f4}
+        .header{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:2rem;text-align:center}
+        .container{max-width:1200px;margin:0 auto;padding:2rem}
+        .card{background:#fff;border-radius:8px;padding:2rem;margin:2rem 0;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+        h1,h2,h3{margin-bottom:1rem}
+        .comparison-table{width:100%;border-collapse:collapse;margin:1.5rem 0}
+        .comparison-table th,.comparison-table td{padding:0.75rem;text-align:left;border:1px solid #ddd}
+        .comparison-table th{background:#667eea;color:#fff}
+        .code{background:#263238;color:#aed581;padding:1.5rem;border-radius:8px;overflow-x:auto;font-family:'Courier New',monospace;line-height:1.6;margin:1rem 0}
+        .icon-inline{width:24px;height:24px;vertical-align:middle;fill:currentColor}
+        ul{margin-left:2rem;margin-top:0.5rem}
+        .success{background:#d4edda;border-left:4px solid #28a745;padding:1.5rem;margin:2rem 0;border-radius:4px;color:#155724}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📊 Reducing HTTP Requests</h1>
+        <p>Fewer requests = faster loading</p>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>What are HTTP Requests?</h2>
+            <p><strong>Simple Explanation:</strong> Every time your page needs a file (CSS, image, font, script), the browser makes a separate request to download it.</p>
+            <ul>
+                <li><strong>Problem:</strong> Each request takes time (connection, download, processing)</li>
+                <li><strong>Reality:</strong> 50-100 requests per page is common (too many!)</li>
+                <li><strong>Goal:</strong> Reduce to 20-30 requests for better performance</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>HTTP Request Overhead</h2>
+            <table class="comparison-table">
+                <tr>
+                    <th>Request Type</th>
+                    <th>Overhead Per Request</th>
+                    <th>Impact on 50 Requests</th>
+                </tr>
+                <tr>
+                    <td>DNS Lookup</td>
+                    <td>20-120ms</td>
+                    <td>1-6 seconds wasted</td>
+                </tr>
+                <tr>
+                    <td>TCP Connection</td>
+                    <td>50-200ms</td>
+                    <td>2.5-10 seconds wasted</td>
+                </tr>
+                <tr>
+                    <td>SSL Handshake</td>
+                    <td>100-300ms</td>
+                    <td>5-15 seconds wasted</td>
+                </tr>
+                <tr>
+                    <td>Total Overhead</td>
+                    <td>170-620ms each</td>
+                    <td>8.5-31 seconds before content!</td>
+                </tr>
+            </table>
+            <p style="margin-top:1rem"><strong>Key Insight:</strong> The overhead of making requests often takes longer than downloading the actual files!</p>
+        </div>
+
+        <div class="card">
+            <h2>Technique 1: Inline Critical CSS</h2>
+            <h3>❌ Bad: External CSS = Extra Request</h3>
+            <div class="code">&lt;head&gt;
+  &lt;!-- Requires HTTP request --&gt;
+  &lt;link rel="stylesheet" href="critical.css"&gt;
+&lt;/head&gt;
+
+&lt;!-- Total: 1 HTTP request for 5KB file --&gt;</div>
+
+            <h3 style="margin-top:1.5rem">✅ Good: Inline Critical Styles</h3>
+            <div class="code">&lt;head&gt;
+  &lt;style&gt;
+    /* Critical CSS inlined, no request needed */
+    body { font-family: Arial; }
+    .header { background: #667eea; }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;!-- Total: 0 HTTP requests! --&gt;</div>
+            <p style="margin-top:1rem"><strong>Savings:</strong> 1 request = 170-620ms faster</p>
+        </div>
+
+        <div class="card">
+            <h2>Technique 2: CSS Sprites (Multiple Images → One Image)</h2>
+            <h3>❌ Bad: Separate Images = Many Requests</h3>
+            <div class="code">&lt;img src="icon-home.png"&gt;
+&lt;img src="icon-menu.png"&gt;
+&lt;img src="icon-search.png"&gt;
+&lt;img src="icon-cart.png"&gt;
+&lt;img src="icon-user.png"&gt;
+
+&lt;!-- Total: 5 HTTP requests for 5 small images --&gt;</div>
+
+            <h3 style="margin-top:1.5rem">✅ Good: Single Sprite Sheet</h3>
+            <div class="code">&lt;!-- One image with all icons --&gt;
+&lt;div class="icon icon-home"&gt;&lt;/div&gt;
+&lt;div class="icon icon-menu"&gt;&lt;/div&gt;
+&lt;div class="icon icon-search"&gt;&lt;/div&gt;
+
+&lt;style&gt;
+  .icon {
+    background-image: url('sprites.png');
+    width: 24px;
+    height: 24px;
+  }
+  .icon-home { background-position: 0 0; }
+  .icon-menu { background-position: -24px 0; }
+  .icon-search { background-position: -48px 0; }
+&lt;/style&gt;
+
+&lt;!-- Total: 1 HTTP request instead of 5! --&gt;</div>
+            <p style="margin-top:1rem"><strong>Savings:</strong> 4 requests = 680-2480ms faster</p>
+        </div>
+
+        <div class="card">
+            <h2>Technique 3: Inline Small SVG Icons</h2>
+            <h3>❌ Bad: External Icon Files</h3>
+            <div class="code">&lt;img src="icon-heart.svg"&gt;
+&lt;img src="icon-star.svg"&gt;
+&lt;img src="icon-cart.svg"&gt;
+
+&lt;!-- Total: 3 HTTP requests --&gt;</div>
+
+            <h3 style="margin-top:1.5rem">✅ Good: Inline SVG (Used on This Page!)</h3>
+            <div class="code">&lt;!-- SVG code directly in HTML, no request needed --&gt;
+&lt;svg class="icon" viewBox="0 0 24 24"&gt;
+  &lt;path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/&gt;
+&lt;/svg&gt;
+
+&lt;!-- Total: 0 HTTP requests --&gt;</div>
+            
+            <p style="margin-top:1rem"><strong>Example:</strong> This page uses inline SVG for icons! 
+                <svg class="icon-inline" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="icon-inline" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Technique 4: Combine CSS/JS Files</h2>
+            <h3>❌ Bad: Multiple Stylesheet Files</h3>
+            <div class="code">&lt;link rel="stylesheet" href="normalize.css"&gt;
+&lt;link rel="stylesheet" href="typography.css"&gt;
+&lt;link rel="stylesheet" href="layout.css"&gt;
+&lt;link rel="stylesheet" href="components.css"&gt;
+&lt;link rel="stylesheet" href="utilities.css"&gt;
+
+&lt;!-- Total: 5 HTTP requests --&gt;</div>
+
+            <h3 style="margin-top:1.5rem">✅ Good: Single Combined File</h3>
+            <div class="code">&lt;link rel="stylesheet" href="styles.min.css"&gt;
+
+&lt;!-- styles.min.css contains all CSS combined + minified --&gt;
+&lt;!-- Total: 1 HTTP request instead of 5! --&gt;</div>
+            <p style="margin-top:1rem"><strong>Savings:</strong> 4 requests = 680-2480ms faster</p>
+        </div>
+
+        <div class="card">
+            <h2>Real-World Comparison</h2>
+            <table class="comparison-table">
+                <tr>
+                    <th>Scenario</th>
+                    <th>Requests Before</th>
+                    <th>Requests After</th>
+                    <th>Time Saved</th>
+                </tr>
+                <tr>
+                    <td>Restaurant menu page</td>
+                    <td>87 requests</td>
+                    <td>23 requests</td>
+                    <td>10.9-39.7 seconds</td>
+                </tr>
+                <tr>
+                    <td>Portfolio landing page</td>
+                    <td>52 requests</td>
+                    <td>18 requests</td>
+                    <td>5.8-21.1 seconds</td>
+                </tr>
+                <tr>
+                    <td>Product catalog page</td>
+                    <td>124 requests</td>
+                    <td>31 requests</td>
+                    <td>15.8-57.7 seconds</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Quick Wins Checklist</h2>
+            <ol style="margin-left:2rem">
+                <li><strong>Inline critical CSS</strong> (saves 1-2 requests)</li>
+                <li><strong>Combine CSS files</strong> into one (saves 3-10 requests)</li>
+                <li><strong>Combine JavaScript files</strong> (saves 3-10 requests)</li>
+                <li><strong>Use CSS sprites</strong> for multiple small images (saves 5-20 requests)</li>
+                <li><strong>Inline small SVGs</strong> instead of separate files (saves 3-15 requests)</li>
+                <li><strong>Use data URIs</strong> for tiny images (saves 1-5 requests)</li>
+                <li><strong>Remove unused code</strong> (fewer files to load)</li>
+            </ol>
+        </div>
+
+        <div class="success">
+            <h2>✅ Target Goals</h2>
+            <ul style="margin-left:2rem">
+                <li><strong>Ideal:</strong> Under 20 HTTP requests</li>
+                <li><strong>Good:</strong> 20-30 HTTP requests</li>
+                <li><strong>Acceptable:</strong> 30-50 HTTP requests</li>
+                <li><strong>Poor:</strong> Over 50 HTTP requests (needs optimization)</li>
+            </ul>
+            <p style="margin-top:1rem"><strong>Check yours:</strong> Chrome DevTools → Network tab → See total requests at bottom</p>
+        </div>
+    </div>
+
+    <!--
+    TEACHING NOTES:
+    - Each HTTP request adds overhead (DNS, TCP, SSL)
+    - Overhead often takes longer than downloading actual content
+    - Goal: Reduce from 50-100 to 20-30 requests
+    - Techniques: Inline CSS, combine files, sprites, inline SVG
+    - Use DevTools Network tab to count requests
+    - Every request saved = 170-620ms faster
+    - Typical savings: 5-20 seconds on slow connections
+    -->
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexbox Browser Test</title>
+    <!--
+        PURPOSE: Test flexbox layout across Chrome, Firefox, Safari/Edge
+        WHAT TO CHECK:
+        - Are navigation items horizontal?
+        - Are menu cards in a row?
+        - Do items center properly?
+        - Does justify-content work the same?
+        - Are gaps between items consistent?
+
+        EXPECTED ISSUES:
+        - Older browsers might not support flexbox without vendor prefixes
+        - Gap property might not work in older Safari versions
+        - Flex shorthand might render differently
+    -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        /* FLEXBOX NAVIGATION - Test #1: Basic Flexbox */
+        .nav-bar {
+            background-color: #343a40;
+            padding: 1rem;
+            /* This should display items horizontally */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            /* Test: Are these items in a row? */
+            display: flex;
+            list-style: none;
+            gap: 2rem; /* NOTE: gap property may not work in older Safari */
+        }
+
+        .nav-menu li a {
+            color: #fff;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-menu li a:hover {
+            background-color: #495057;
+        }
+
+        /* FLEXBOX CARDS - Test #2: Flex Container with Wrapping */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .menu-grid {
+            /* Test: Do cards display in a row and wrap on smaller screens? */
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .menu-card {
+            /* Test: Are cards equal width? */
+            flex: 1 1 280px; /* grow | shrink | basis */
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .menu-card h3 {
+            color: #007bff;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-card .price {
+            font-size: 1.25rem;
+            color: #28a745;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .menu-card .description {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* FLEXBOX CENTERING - Test #3: Vertical and Horizontal Centering */
+        .centered-content {
+            display: flex;
+            justify-content: center; /* Horizontal centering */
+            align-items: center;     /* Vertical centering */
+            min-height: 200px;
+            background-color: #e9ecef;
+            margin: 2rem 0;
+            border-radius: 8px;
+        }
+
+        .centered-box {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* TESTING INSTRUCTIONS */
+        .test-instructions {
+            background-color: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .test-instructions h2 {
+            color: #856404;
+            margin-bottom: 1rem;
+        }
+
+        .test-instructions ul {
+            margin-left: 2rem;
+            color: #856404;
+        }
+
+        .test-instructions li {
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION TEST -->
+    <nav class="nav-bar">
+        <div class="nav-logo">Pizza Palace</div>
+        <ul class="nav-menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>Today's Menu Specials</h1>
+
+        <!-- TESTING INSTRUCTIONS -->
+        <div class="test-instructions">
+            <h2>Browser Testing Checklist for This Page:</h2>
+            <ul>
+                <li><strong>Navigation Bar:</strong> Are menu items horizontal? Is spacing consistent?</li>
+                <li><strong>Menu Cards:</strong> Do cards display in a row? Are they equal width?</li>
+                <li><strong>Gap Property:</strong> Is there spacing between cards? (May fail in older Safari)</li>
+                <li><strong>Centering:</strong> Is the "Order Now" box centered horizontally and vertically?</li>
+                <li><strong>Responsive Wrapping:</strong> Do cards wrap nicely when you resize the browser?</li>
+            </ul>
+            <p><strong>How to test:</strong> Open this page in Chrome, Firefox, and Safari/Edge. Compare side-by-side. Take screenshots of any differences.</p>
+        </div>
+
+        <!-- MENU CARDS TEST -->
+        <div class="menu-grid">
+            <div class="menu-card">
+                <h3>Margherita Pizza</h3>
+                <p class="price">$12.99</p>
+                <p class="description">
+                    Fresh mozzarella, tomato sauce, basil, and olive oil on our handmade dough.
+                </p>
+            </div>
+
+            <div class="menu-card">
+                <h3>Pepperoni Classic</h3>
+                <p class="price">$14.99</p>
+                <p class="description">
+                    Loaded with pepperoni, mozzarella cheese, and our signature pizza sauce.
+                </p>
+            </div>
+
+            <div class="menu-card">
+                <h3>Veggie Supreme</h3>
+                <p class="price">$13.99</p>
+                <p class="description">
+                    Bell peppers, onions, mushrooms, olives, and fresh tomatoes.
+                </p>
+            </div>
+        </div>
+
+        <!-- CENTERING TEST -->
+        <div class="centered-content">
+            <div class="centered-box">
+                <h3>Special Offer!</h3>
+                <p>Order now and get 20% off your first pizza</p>
+                <p><strong>This box should be perfectly centered</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- INSTRUCTOR NOTES:
+
+    COMMON FLEXBOX BUGS TO EXPECT:
+
+    1. GAP PROPERTY: Safari versions before 14.1 don't support gap on flex containers.
+       Students may see cards touching each other in older Safari.
+       FIX: Use margin on child elements instead of gap.
+
+    2. FLEX SHORTHAND: The flex: 1 1 280px shorthand may render differently.
+       Some browsers interpret flex-basis differently.
+       FIX: Use explicit flex-grow, flex-shrink, flex-basis properties.
+
+    3. NAVIGATION SPACING: The gap: 2rem on nav-menu may not work in older browsers.
+       Students may see nav items cramped together.
+       FIX: Add margin-right to nav-menu li elements.
+
+    4. VENDOR PREFIXES: Older browsers need -webkit-flex, -moz-flex, -ms-flexbox
+       Students should add these in their fixes.
+
+    TESTING WORKFLOW:
+    1. Open in Chrome (baseline - should look perfect)
+    2. Open in Firefox (check if nav items still horizontal)
+    3. Open in Safari/Edge (check gap property support)
+    4. Use DevTools to inspect flexbox properties
+    5. Look for crossed-out properties or warnings
+    -->
+
+</body>
+</html>

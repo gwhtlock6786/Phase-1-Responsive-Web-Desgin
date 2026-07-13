@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Images with srcset - Different Sizes for Different Screens</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f4f4f4;
+        }
+
+        header {
+            background: #3498db;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .info-box h2 {
+            color: #1565c0;
+            margin-bottom: 1rem;
+        }
+
+        .info-box ul {
+            margin-left: 2rem;
+            color: #1565c0;
+        }
+
+        .hero-section {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .hero-section img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-content {
+            padding: 2rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .code-example {
+            background: #263238;
+            color: #aed581;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .size-indicator {
+            display: inline-block;
+            background: #4caf50;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📱 Responsive Images with srcset</h1>
+        <p>Serve Different Image Sizes for Different Screen Sizes</p>
+    </header>
+
+    <div class="container">
+        <div class="info-box">
+            <h2>🎯 Why srcset Matters:</h2>
+            <ul>
+                <li><strong>Mobile users don't need huge images:</strong> Why download 2000px image on 375px phone?</li>
+                <li><strong>Save bandwidth:</strong> Smaller images = faster loading = happier customers</li>
+                <li><strong>Browser picks best size:</strong> Automatically selects appropriate image</li>
+                <li><strong>Works on all devices:</strong> Phone, tablet, laptop, desktop - all get right size</li>
+            </ul>
+        </div>
+
+        <h2>Example 1: Hero Image with srcset</h2>
+        <div class="hero-section">
+            <!--
+            HOW srcset WORKS:
+            - Browser looks at screen size and pixel density
+            - Chooses the best image from options
+            - Downloads ONLY that one image
+            - Fallback to src if srcset not supported
+
+            SIZES EXPLAINED:
+            - 400w means "this image is 400 pixels wide"
+            - 800w means "this image is 800 pixels wide"
+            - 1200w means "this image is 1200 pixels wide"
+            - Browser picks based on screen size and pixel density
+            -->
+            <img src="https://via.placeholder.com/1200x600/e74c3c/ffffff?text=Restaurant+Hero+%28Large%29"
+                 srcset="https://via.placeholder.com/400x200/e74c3c/ffffff?text=Small+%2840KB%29 400w,
+                         https://via.placeholder.com/800x400/e74c3c/ffffff?text=Medium+%28120KB%29 800w,
+                         https://via.placeholder.com/1200x600/e74c3c/ffffff?text=Large+%28250KB%29 1200w"
+                 sizes="100vw"
+                 alt="Restaurant Interior"
+                 width="1200"
+                 height="600">
+            <div class="hero-content">
+                <h3>Welcome to Bella Vista Restaurant</h3>
+                <p>Above image uses srcset to serve different sizes:</p>
+                <ul>
+                    <li><strong>Mobile:</strong> 400px wide (40KB) - perfect for phones</li>
+                    <li><strong>Tablet:</strong> 800px wide (120KB) - right size for tablets</li>
+                    <li><strong>Desktop:</strong> 1200px wide (250KB) - full quality for large screens</li>
+                </ul>
+                <span class="size-indicator" id="hero-indicator">Checking screen size...</span>
+            </div>
+        </div>
+
+        <div class="code-example">
+&lt;img src="fallback-image.jpg"
+     srcset="small-400px.jpg 400w,
+             medium-800px.jpg 800w,
+             large-1200px.jpg 1200w"
+     sizes="100vw"
+     alt="Restaurant Hero"
+     width="1200"
+     height="600"&gt;
+
+<!-- EXPLANATION:
+src = fallback for old browsers
+srcset = list of image options with their widths
+400w, 800w, 1200w = actual width of each image in pixels
+sizes = tells browser how much space image will take
+100vw = image takes 100% of viewport width
+width/height = dimensions of largest image (prevents layout shift)
+-->
+        </div>
+
+        <h2>Example 2: Product Grid with srcset</h2>
+        <p>These product images also use srcset, but with different sizes attribute:</p>
+
+        <div class="product-grid">
+            <div class="product-card">
+                <!--
+                SIZES ATTRIBUTE EXPLAINED:
+                - sizes="(max-width: 768px) 100vw, 33vw" means:
+                - On screens 768px or smaller: image takes 100% width
+                - On larger screens: image takes 33% width (1/3 of screen)
+                - Browser uses this + screen size to pick right image from srcset
+                -->
+                <img src="https://via.placeholder.com/600x400/3498db/ffffff?text=Pizza"
+                     srcset="https://via.placeholder.com/300x200/3498db/ffffff?text=Small+%2825KB%29 300w,
+                             https://via.placeholder.com/600x400/3498db/ffffff?text=Medium+%2875KB%29 600w"
+                     sizes="(max-width: 768px) 100vw, 33vw"
+                     alt="Margherita Pizza"
+                     width="600"
+                     height="400"
+                     loading="lazy">
+                <div class="product-info">
+                    <h3>Margherita Pizza</h3>
+                    <p>$14.99</p>
+                    <span class="size-indicator">Mobile: 25KB | Desktop: 75KB</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://via.placeholder.com/600x400/2ecc71/ffffff?text=Pasta"
+                     srcset="https://via.placeholder.com/300x200/2ecc71/ffffff?text=Small+%2822KB%29 300w,
+                             https://via.placeholder.com/600x400/2ecc71/ffffff?text=Medium+%2868KB%29 600w"
+                     sizes="(max-width: 768px) 100vw, 33vw"
+                     alt="Seafood Pasta"
+                     width="600"
+                     height="400"
+                     loading="lazy">
+                <div class="product-info">
+                    <h3>Seafood Pasta</h3>
+                    <p>$22.99</p>
+                    <span class="size-indicator">Mobile: 22KB | Desktop: 68KB</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://via.placeholder.com/600x400/f39c12/ffffff?text=Dessert"
+                     srcset="https://via.placeholder.com/300x200/f39c12/ffffff?text=Small+%2820KB%29 300w,
+                             https://via.placeholder.com/600x400/f39c12/ffffff?text=Medium+%2862KB%29 600w"
+                     sizes="(max-width: 768px) 100vw, 33vw"
+                     alt="Tiramisu"
+                     width="600"
+                     height="400"
+                     loading="lazy">
+                <div class="product-info">
+                    <h3>Tiramisu</h3>
+                    <p>$7.99</p>
+                    <span class="size-indicator">Mobile: 20KB | Desktop: 62KB</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h2>📊 Real-World Impact:</h2>
+            <ul>
+                <li><strong>Mobile Savings:</strong> 70% smaller images on phones</li>
+                <li><strong>Faster Loading:</strong> Right-sized images load 3x faster</li>
+                <li><strong>Better UX:</strong> No wasted bandwidth or wait time</li>
+                <li><strong>Automatic:</strong> Browser picks best size, you don't have to detect device</li>
+            </ul>
+        </div>
+
+        <h2>How to Create Multiple Image Sizes</h2>
+        <div class="code-example">
+# Using ImageMagick (command line tool)
+convert original.jpg -resize 400 small-400.jpg
+convert original.jpg -resize 800 medium-800.jpg
+convert original.jpg -resize 1200 large-1200.jpg
+
+# Or use online tools:
+# - TinyPNG (tinypng.com) - resize + compress
+# - Squoosh (squoosh.app) - Google's image optimizer
+# - ImageOptim (imageoptim.com) - Mac app
+
+# Then use in HTML:
+&lt;img src="large-1200.jpg"
+     srcset="small-400.jpg 400w,
+             medium-800.jpg 800w,
+             large-1200.jpg 1200w"
+     sizes="100vw"
+     alt="Description"&gt;
+        </div>
+    </div>
+
+    <script>
+        // Show which image size browser selected (educational purpose)
+        window.addEventListener('load', () => {
+            const width = window.innerWidth;
+            const indicator = document.getElementById('hero-indicator');
+
+            if (width <= 450) {
+                indicator.textContent = `Your screen: ${width}px - Browser loaded SMALL image (40KB)`;
+            } else if (width <= 900) {
+                indicator.textContent = `Your screen: ${width}px - Browser loaded MEDIUM image (120KB)`;
+            } else {
+                indicator.textContent = `Your screen: ${width}px - Browser loaded LARGE image (250KB)`;
+            }
+        });
+    </script>
+
+    <!--
+    TEACHING NOTES:
+    =============
+
+    srcset SYNTAX BREAKDOWN:
+
+    <img src="fallback.jpg"                 ← Old browsers use this
+         srcset="small.jpg 400w,            ← Option 1: 400px wide image
+                 medium.jpg 800w,           ← Option 2: 800px wide image
+                 large.jpg 1200w"           ← Option 3: 1200px wide image
+         sizes="(max-width: 768px) 100vw,   ← Mobile: image is full width
+                33vw"                        ← Desktop: image is 1/3 width
+         alt="Description"
+         width="1200"                        ← Largest image dimensions
+         height="600">
+
+    SIZES ATTRIBUTE EXPLAINED:
+    - Tells browser how much space image will occupy
+    - Uses media queries to specify different sizes
+    - Format: "(condition) size, default-size"
+    - Example: "(max-width: 768px) 100vw, 50vw"
+      Means: On mobile, image is 100% wide. On desktop, 50% wide.
+
+    BROWSER SELECTION LOGIC:
+    1. Browser checks screen width and pixel density
+    2. Looks at sizes attribute to see how much space image needs
+    3. Calculates: "I need an image at least X pixels wide"
+    4. Picks the smallest image from srcset that's big enough
+    5. Downloads ONLY that image
+
+    REAL-WORLD EXAMPLE:
+    Phone screen: 375px wide, 2x pixel density = needs 750px image
+    Browser sees: 400w (too small), 800w (perfect!), 1200w (too big)
+    Downloads: 800w image (medium size)
+
+    WHY THIS MATTERS:
+    - Mobile user downloads 120KB instead of 250KB
+    - Saves 52% bandwidth
+    - Loads faster
+    - Uses less mobile data
+    - Better user experience
+
+    WHEN TO USE:
+    - Any image larger than 400px
+    - Hero images
+    - Feature images
+    - Product photos
+    - Not needed for tiny icons/logos
+
+    BEST PRACTICES:
+    1. Create 2-3 sizes (small, medium, large)
+    2. Small: 400-600px (for mobile)
+    3. Medium: 800-1000px (for tablets)
+    4. Large: 1200-1600px (for desktop)
+    5. Always include width/height attributes
+    6. Always include descriptive alt text
+    7. Use loading="lazy" for below-fold images
+
+    Compare file sizes in browser DevTools Network tab!
+    -->
+</body>
+</html>

@@ -1,0 +1,16 @@
+/* =========================
+   HOME PAGE CSS (TAILWIND HANDLES EVERYTHING)
+   Only optional enhancements left
+========================= */
+
+/* Optional smoother hover feel (not required but nice) */
+main {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Optional: subtle enhancement if not using Tailwind hover */
+main:hover {
+  transform: translateY(-4px);
+}

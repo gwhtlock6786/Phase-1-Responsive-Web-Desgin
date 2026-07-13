@@ -1,0 +1,331 @@
+/*
+COASTAL SEAFOOD BISTRO - RESPONSIVE STYLESHEET
+Mobile-First Approach with Three Breakpoints
+
+This stylesheet demonstrates:
+- Mobile-first CSS (base styles for mobile, then enhance for larger screens)
+- Three breakpoints: 768px (tablet), 1024px (desktop), 1440px (wide desktop)
+- Responsive navigation, grid layouts, typography, and spacing
+*/
+
+/* =================================
+   RESET & BASE STYLES
+   ================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px; /* Base for rem units */
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8f9fa;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =================================
+   📱 MOBILE STYLES (Default - < 768px)
+   ================================= */
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    padding: 1rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+    text-align: center;
+    color: white;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+/* Mobile Navigation - Vertical Stack */
+.nav {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.nav a {
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    transition: background-color 0.3s ease;
+}
+
+.nav a:hover,
+.nav a.active {
+    background-color: rgba(52, 152, 219, 0.3);
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.hero h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* Main Content */
+.container {
+    padding: 2rem 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-title {
+    color: #2c3e50;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* Card Grid - Mobile: 1 Column */
+.card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.card {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.card-image {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+.card-title {
+    color: #2c3e50;
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-description {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.card-price {
+    color: #e74c3c;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Info Boxes */
+.info-box {
+    background-color: #e8f4f8;
+    border-left: 4px solid #3498db;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border-radius: 5px;
+}
+
+/* Contact Form */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #2c3e50;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.btn {
+    background-color: #3498db;
+    color: white;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #2980b9;
+}
+
+/* Footer */
+.footer {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: 3rem;
+}
+
+/* =================================
+   💻 TABLET STYLES (768px - 1023px)
+   ================================= */
+@media (min-width: 768px) {
+    /* Header */
+    .header {
+        padding: 1rem 2rem;
+    }
+
+    .logo {
+        font-size: 2.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Navigation - Horizontal */
+    .nav {
+        flex-direction: row;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .nav a {
+        border-bottom: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 5px;
+    }
+
+    /* Hero */
+    .hero {
+        padding: 4rem 2rem;
+    }
+
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+    }
+
+    /* Container */
+    .container {
+        padding: 3rem 2rem;
+    }
+
+    .section-title {
+        font-size: 2.2rem;
+    }
+
+    /* Card Grid - Tablet: 2 Columns */
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+
+    .card-image {
+        height: 220px;
+    }
+}
+
+/* =================================
+   🖥️ DESKTOP STYLES (1024px - 1439px)
+   ================================= */
+@media (min-width: 1024px) {
+    /* Hero */
+    .hero {
+        padding: 5rem 3rem;
+    }
+
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+
+    .hero p {
+        font-size: 1.4rem;
+    }
+
+    /* Container */
+    .container {
+        padding: 4rem 2rem;
+    }
+
+    .section-title {
+        font-size: 2.5rem;
+    }
+
+    /* Card Grid - Desktop: 3 Columns */
+    .card-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.5rem;
+    }
+
+    .card-image {
+        height: 200px;
+    }
+
+    /* Footer */
+    .footer {
+        padding: 3rem 2rem;
+    }
+}
+
+/* =================================
+   🖥️ WIDE DESKTOP (≥ 1440px)
+   ================================= */
+@media (min-width: 1440px) {
+    /* Card Grid - Wide Desktop: 4 Columns for menu items */
+    .card-grid.menu-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}

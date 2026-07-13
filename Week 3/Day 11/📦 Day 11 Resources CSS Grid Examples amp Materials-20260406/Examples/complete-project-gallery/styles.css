@@ -1,0 +1,283 @@
+/*
+COMPLETE PROJECT GALLERY STYLES
+This is a fully-working example students can reference
+*/
+
+/* RESET & BASE STYLES */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background: #f5f7fa;
+}
+
+/* HEADER STYLES */
+.site-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 2rem 0;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.site-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.tagline {
+  font-size: 1.125rem;
+  opacity: 0.9;
+  margin-bottom: 1.5rem;
+}
+
+.main-nav {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.main-nav a {
+  color: white;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  background: rgba(255,255,255,0.2);
+}
+
+/* CONTAINER */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+/* INTRO SECTION */
+.intro-section {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.intro-section h2 {
+  font-size: 2rem;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+}
+
+.intro-section p {
+  font-size: 1.125rem;
+  color: #7f8c8d;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/*
+PROJECT GALLERY GRID
+THIS IS THE KEY CSS FOR DAY 11!
+*/
+.project-gallery {
+  display: grid;
+
+  /* RESPONSIVE GRID - The Magic Formula */
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  /* Explanation:
+     - repeat() creates multiple columns
+     - auto-fit fits as many columns as possible
+     - minmax(350px, 1fr) = minimum 350px wide, maximum 1fr (equal flexible)
+     - Result: 1 column on mobile, 2 on tablet, 3 on wide desktop
+     - NO MEDIA QUERIES NEEDED! */
+
+  gap: 2rem;
+  /* gap adds space between grid items (cleaner than margins) */
+}
+
+/* PROJECT CARD STYLES */
+.project-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HOVER EFFECT - Card lifts on hover */
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+}
+
+/* PROJECT IMAGE (placeholder with gradient) */
+.project-image {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.project-number {
+  font-size: 4rem;
+  font-weight: bold;
+  color: rgba(255,255,255,0.3);
+}
+
+/* PROJECT CONTENT */
+.project-content {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-title {
+  font-size: 1.5rem;
+  color: #2c3e50;
+  margin-bottom: 0.75rem;
+}
+
+.project-description {
+  color: #7f8c8d;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+/* TECH STACK TAGS */
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tech-tag {
+  background: #e8f4f8;
+  color: #3498db;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* PROJECT LINKS/BUTTONS */
+.project-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.3s ease;
+  flex: 1;
+}
+
+.btn-primary {
+  background: #3498db;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #2980b9;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #3498db;
+  border: 2px solid #3498db;
+}
+
+.btn-secondary:hover {
+  background: #3498db;
+  color: white;
+}
+
+/* FOOTER */
+.site-footer {
+  background: #2c3e50;
+  color: white;
+  padding: 2rem 0;
+  margin-top: 4rem;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  text-align: center;
+}
+
+.footer-note {
+  margin-top: 0.5rem;
+  opacity: 0.8;
+  font-size: 0.9375rem;
+}
+
+/*
+RESPONSIVE BEHAVIOR
+Grid adapts automatically, but we'll add some fine-tuning
+*/
+
+@media (max-width: 768px) {
+  /* MOBILE ADJUSTMENTS */
+  .site-header h1 {
+    font-size: 2rem;
+  }
+
+  .main-nav {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  /* Grid automatically goes to 1 column due to minmax(350px, 1fr) */
+  /* No grid changes needed! */
+
+  .project-links {
+    flex-direction: column;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  /* TABLET - Grid automatically shows 2 columns */
+  /* No changes needed, Grid handles it! */
+}
+
+@media (min-width: 1025px) {
+  /* DESKTOP - Grid automatically shows 3 columns */
+  /* No changes needed, Grid handles it! */
+}
+
+/*
+KEY LEARNING POINTS FOR STUDENTS:
+1. display: grid activates Grid layout
+2. grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)) makes it responsive
+3. gap: 2rem adds spacing between all grid items
+4. Grid items (.project-card) automatically fill available columns
+5. NO media queries needed for grid responsiveness!
+6. Hover effects (transform: translateY) add professional touch
+7. Flexbox inside grid items for card content layout (Grid + Flexbox together!)
+*/

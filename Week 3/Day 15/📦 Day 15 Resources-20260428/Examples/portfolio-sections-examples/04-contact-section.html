@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Section Examples</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+
+  <!-- ========================================
+       CONTACT SECTION EXAMPLES
+       Ways for employers/clients to reach you
+       ======================================== -->
+
+  <!-- CONTACT PATTERN 1: Simple Contact Info -->
+  <section class="py-16 px-6 bg-white">
+    <div class="max-w-4xl mx-auto text-center">
+
+      <h2 class="text-4xl font-bold mb-4 text-gray-800">
+        Get In Touch
+      </h2>
+      <p class="text-xl text-gray-600 mb-12">
+        I'm currently looking for new opportunities. Let's connect!
+      </p>
+
+      <!-- Contact methods -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Email -->
+        <div>
+          <div class="text-5xl mb-4">📧</div>
+          <h3 class="font-bold text-lg mb-2 text-gray-800">Email</h3>
+          <a href="mailto:alex@example.com" class="text-blue-600 hover:text-blue-800">
+            alex@example.com
+          </a>
+        </div>
+
+        <!-- LinkedIn -->
+        <div>
+          <div class="text-5xl mb-4">💼</div>
+          <h3 class="font-bold text-lg mb-2 text-gray-800">LinkedIn</h3>
+          <a href="#" class="text-blue-600 hover:text-blue-800">
+            linkedin.com/in/alexjohnson
+          </a>
+        </div>
+
+        <!-- GitHub -->
+        <div>
+          <div class="text-5xl mb-4">💻</div>
+          <h3 class="font-bold text-lg mb-2 text-gray-800">GitHub</h3>
+          <a href="#" class="text-blue-600 hover:text-blue-800">
+            github.com/alexjohnson
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Call-to-action button -->
+      <div class="mt-12">
+        <a href="mailto:alex@example.com"
+           class="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 rounded-lg text-lg font-semibold inline-block transition-colors">
+          Send Me an Email
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT PATTERN 2: Contact Form (No Backend) -->
+  <section class="py-16 px-6 bg-gray-50">
+    <div class="max-w-2xl mx-auto">
+
+      <h2 class="text-4xl font-bold text-center mb-4 text-gray-800">
+        Contact Me
+      </h2>
+      <p class="text-center text-gray-600 mb-12">
+        Fill out the form below and I'll get back to you within 24 hours.
+      </p>
+
+      <!-- Contact form - styled but no backend yet (Phase 1) -->
+      <form class="bg-white p-8 rounded-lg shadow-lg">
+
+        <!-- Name field -->
+        <div class="mb-6">
+          <label for="name" class="block text-gray-700 font-semibold mb-2">
+            Your Name *
+          </label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            required
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="John Doe"
+          >
+        </div>
+
+        <!-- Email field -->
+        <div class="mb-6">
+          <label for="email" class="block text-gray-700 font-semibold mb-2">
+            Your Email *
+          </label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="john@example.com"
+          >
+        </div>
+
+        <!-- Subject field -->
+        <div class="mb-6">
+          <label for="subject" class="block text-gray-700 font-semibold mb-2">
+            Subject
+          </label>
+          <input
+            type="text"
+            id="subject"
+            name="subject"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Job Opportunity"
+          >
+        </div>
+
+        <!-- Message field -->
+        <div class="mb-6">
+          <label for="message" class="block text-gray-700 font-semibold mb-2">
+            Message *
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            required
+            rows="5"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+            placeholder="Tell me about your project or opportunity..."
+          ></textarea>
+        </div>
+
+        <!-- Submit button -->
+        <button
+          type="submit"
+          class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 rounded-lg transition-colors"
+        >
+          Send Message
+        </button>
+
+        <!-- Note about Phase 1 (remove this in Phase 4 when backend is added) -->
+        <p class="text-sm text-gray-500 text-center mt-4">
+          * Note: This form is styled but not yet connected to a backend (Phase 4 project)
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTACT PATTERN 3: Split Layout (Info + Form) -->
+  <section class="py-16 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+
+      <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">
+        Let's Work Together
+      </h2>
+
+      <!-- Two-column layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+
+        <!-- Left side: Contact info and social -->
+        <div>
+          <h3 class="text-2xl font-bold mb-6 text-gray-800">
+            Get In Touch
+          </h3>
+          <p class="text-gray-600 mb-8 leading-relaxed">
+            I'm currently open to full-time opportunities in web development.
+            If you're looking for a dedicated developer with a unique background
+            in the service industry, let's talk!
+          </p>
+
+          <!-- Contact details -->
+          <div class="space-y-6">
+            <!-- Email -->
+            <div class="flex items-start gap-4">
+              <div class="text-3xl">📧</div>
+              <div>
+                <h4 class="font-semibold text-gray-800">Email</h4>
+                <a href="mailto:contact@example.com" class="text-blue-600 hover:text-blue-800">
+                  contact@example.com
+                </a>
+              </div>
+            </div>
+
+            <!-- Phone (optional) -->
+            <div class="flex items-start gap-4">
+              <div class="text-3xl">📱</div>
+              <div>
+                <h4 class="font-semibold text-gray-800">Phone</h4>
+                <a href="tel:+1234567890" class="text-blue-600 hover:text-blue-800">
+                  (123) 456-7890
+                </a>
+              </div>
+            </div>
+
+            <!-- Location -->
+            <div class="flex items-start gap-4">
+              <div class="text-3xl">📍</div>
+              <div>
+                <h4 class="font-semibold text-gray-800">Location</h4>
+                <p class="text-gray-600">Portland, Oregon</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social media links -->
+          <div class="mt-8">
+            <h4 class="font-semibold text-gray-800 mb-4">Connect With Me</h4>
+            <div class="flex gap-4">
+              <a href="#" class="w-12 h-12 bg-blue-500 hover:bg-blue-600 text-white rounded-full flex items-center justify-center text-xl transition-colors">
+                💼
+              </a>
+              <a href="#" class="w-12 h-12 bg-gray-800 hover:bg-gray-900 text-white rounded-full flex items-center justify-center text-xl transition-colors">
+                💻
+              </a>
+              <a href="#" class="w-12 h-12 bg-blue-400 hover:bg-blue-500 text-white rounded-full flex items-center justify-center text-xl transition-colors">
+                🐦
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right side: Quick contact form -->
+        <div>
+          <h3 class="text-2xl font-bold mb-6 text-gray-800">
+            Send a Quick Message
+          </h3>
+
+          <form class="space-y-4">
+            <!-- Name -->
+            <div>
+              <label for="quick-name" class="block text-gray-700 font-medium mb-2">
+                Name
+              </label>
+              <input
+                type="text"
+                id="quick-name"
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="Your name"
+              >
+            </div>
+
+            <!-- Email -->
+            <div>
+              <label for="quick-email" class="block text-gray-700 font-medium mb-2">
+                Email
+              </label>
+              <input
+                type="email"
+                id="quick-email"
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="your@email.com"
+              >
+            </div>
+
+            <!-- Message -->
+            <div>
+              <label for="quick-message" class="block text-gray-700 font-medium mb-2">
+                Message
+              </label>
+              <textarea
+                id="quick-message"
+                rows="4"
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                placeholder="Your message..."
+              ></textarea>
+            </div>
+
+            <!-- Submit -->
+            <button
+              type="submit"
+              class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 rounded-lg transition-colors"
+            >
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESIGN NOTES:
+
+  Pattern 1 - Simple Contact Info:
+  - Best for: Minimalist portfolios, freelancers
+  - Content: Email, social links, CTA button
+  - Layout: 3-column grid on desktop, stacks on mobile
+  - Use: When you want people to email you directly
+
+  Pattern 2 - Contact Form:
+  - Best for: Professional portfolios expecting inquiries
+  - Content: Full contact form with all fields
+  - Note: Form is styled but not functional in Phase 1 (no backend)
+  - In Phase 4: Will connect to backend server
+
+  Pattern 3 - Split Layout:
+  - Best for: Comprehensive contact sections
+  - Content: Contact info + form in two columns
+  - Layout: Side-by-side on large screens, stacks on mobile
+  - Use: When you want to provide multiple contact options
+
+  FORM STYLING:
+  - focus:ring-2 focus:ring-blue-500 = Blue outline on focus
+  - focus:outline-none = Remove default browser outline
+  - border border-gray-300 = Light gray border
+  - rounded-lg = Rounded corners
+
+  FORM ACCESSIBILITY:
+  - Always use <label> elements with for attribute
+  - required attribute marks required fields
+  - type="email" provides email validation
+  - placeholder gives examples of expected input
+
+  PHASE 1 LIMITATIONS:
+  - Forms styled but not functional (no JavaScript yet)
+  - No form submission (no backend until Phase 4)
+  - Students learn form HTML structure and styling only
+  - In Phase 2: Add JavaScript validation
+  - In Phase 4: Connect to backend API
+
+  CONTACT INFO TIPS:
+  - Use professional email (not "coolboy123@yahoo.com")
+  - Include LinkedIn (most important for job hunting)
+  - Optional: GitHub, Twitter, personal website
+  - Location: City and state (not full address)
+  - Phone: Optional (many people prefer email)
+
+  -->
+
+</body>
+</html>

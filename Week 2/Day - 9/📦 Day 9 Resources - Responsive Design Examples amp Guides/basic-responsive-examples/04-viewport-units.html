@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viewport Units - Day 9 Example</title>
+    <style>
+        /*
+        VIEWPORT UNITS: Sizes based on the browser window size
+        Think of it like measuring things based on your phone screen size:
+        "This button should be 50% of my screen width"
+
+        vw = viewport width (1vw = 1% of screen width)
+        vh = viewport height (1vh = 1% of screen height)
+
+        ANALOGY: Instagram stories are 100vh (100% of your screen height)
+        */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        /* Full-screen hero section - like Instagram stories */
+        .hero {
+            /* 100vh = 100% of viewport height = full screen height */
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            /* 8vw = 8% of viewport width */
+            /* On 375px mobile: 8% × 375 = 30px */
+            /* On 1920px desktop: 8% × 1920 = 153.6px */
+            font-size: 8vw;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 3vw;
+            max-width: 80vw; /* Max 80% of screen width */
+        }
+
+        /* Limit text size on large screens */
+        @media (min-width: 768px) {
+            .hero h1 {
+                font-size: 4rem; /* Fixed size on large screens */
+            }
+            .hero p {
+                font-size: 1.5rem;
+                max-width: 600px; /* Fixed max width */
+            }
+        }
+
+        /* Section with viewport-based spacing */
+        .section {
+            padding: 5vh 5vw; /* 5% of height, 5% of width */
+            background-color: #ecf0f1;
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 2vh;
+            font-size: 2rem;
+        }
+
+        /* Cards that adapt to screen size */
+        .card {
+            background-color: white;
+            padding: 3vh 3vw;
+            margin-bottom: 3vh;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #3498db;
+            margin-bottom: 1vh;
+        }
+
+        /* Full-width banner */
+        .banner {
+            width: 100vw; /* 100% of viewport width */
+            background-color: #e74c3c;
+            color: white;
+            padding: 2vh 5vw;
+            text-align: center;
+            font-size: 1.5rem;
+            margin: 5vh 0;
+        }
+
+        /* Fixed header that's always visible */
+        .fixed-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 8vh; /* 8% of viewport height */
+            background-color: rgba(44, 62, 80, 0.95);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Add padding to body so content isn't hidden under fixed header */
+        .content {
+            margin-top: 8vh;
+        }
+
+        /* Comparison boxes */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2vh;
+            margin: 3vh 0;
+        }
+
+        @media (min-width: 768px) {
+            .comparison {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .comparison-box {
+            padding: 2vh 2vw;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .px-box {
+            background-color: #e8f4f8;
+            border: 3px solid #3498db;
+        }
+
+        .vw-box {
+            background-color: #fef5e7;
+            border: 3px solid #f39c12;
+        }
+
+        .demo-box {
+            margin: 2vh 0;
+            padding: 2vh 2vw;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed header - stays at top when scrolling -->
+    <div class="fixed-header">
+        Coastal Seafood Bistro - Scroll to see examples
+    </div>
+
+    <!-- Full-screen hero section -->
+    <div class="hero">
+        <h1>Welcome to Our Restaurant</h1>
+        <p>This hero section is 100vh tall - it fills your entire screen!</p>
+        <p style="margin-top: 2vh; font-size: 1rem; opacity: 0.9;">Scroll down ↓</p>
+    </div>
+
+    <!-- Main content section -->
+    <div class="content">
+        <div class="section">
+            <h2>What Are Viewport Units?</h2>
+
+            <div class="card">
+                <h3>vw - Viewport Width</h3>
+                <p><strong>1vw = 1% of the screen width</strong></p>
+                <p>On a 375px phone: 50vw = 187.5px</p>
+                <p>On a 1920px monitor: 50vw = 960px</p>
+                <p style="margin-top: 1rem; padding: 1rem; background-color: #e8f4f8; border-radius: 5px;">
+                    <strong>Use Case:</strong> Full-width banners, responsive text, sections that need to scale with screen
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>vh - Viewport Height</h3>
+                <p><strong>1vh = 1% of the screen height</strong></p>
+                <p>On a 667px tall phone: 50vh = 333.5px</p>
+                <p>On a 1080px tall monitor: 50vh = 540px</p>
+                <p style="margin-top: 1rem; padding: 1rem; background-color: #e8f4f8; border-radius: 5px;">
+                    <strong>Use Case:</strong> Full-screen sections (like Instagram stories), vertical spacing
+                </p>
+            </div>
+
+            <h2 style="margin-top: 5vh;">Live Demonstrations</h2>
+
+            <!-- Comparison -->
+            <div class="comparison">
+                <div class="comparison-box px-box">
+                    <h3>Fixed Size (300px)</h3>
+                    <div class="demo-box" style="width: 300px; margin: 2vh auto; background-color: #3498db;">
+                        Always 300px wide
+                    </div>
+                    <p>This box doesn't change size when you resize the browser</p>
+                </div>
+
+                <div class="comparison-box vw-box">
+                    <h3>Viewport Size (50vw)</h3>
+                    <div class="demo-box" style="width: 50vw; margin: 2vh auto; background-color: #f39c12;">
+                        Always 50% of screen width
+                    </div>
+                    <p>This box is always 50% of your screen width - try resizing!</p>
+                </div>
+            </div>
+
+            <!-- Restaurant examples -->
+            <h2 style="margin-top: 5vh;">Restaurant Website Examples</h2>
+
+            <div class="card">
+                <h3>🍽️ Full-Screen Hero Image</h3>
+                <p><code>height: 100vh;</code> - Makes your hero section fill the entire screen, perfect for a dramatic entrance photo of your restaurant</p>
+                <div style="margin-top: 1rem; height: 40vh; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem;">
+                    This is 40vh tall (40% of screen height)
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📱 Responsive Menu Cards</h3>
+                <p><code>padding: 3vh 3vw;</code> - Spacing that scales with screen size, so it looks good on all devices</p>
+                <div style="margin-top: 1rem; padding: 3vh 3vw; background-color: #3498db; color: white; border-radius: 8px;">
+                    This card's padding is 3vh (top/bottom) and 3vw (left/right). Try resizing to see it scale!
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🎯 Call-to-Action Buttons</h3>
+                <p><code>width: 80vw;</code> on mobile - Big, easy-to-tap buttons that scale with screen</p>
+                <div style="margin-top: 1rem;">
+                    <button style="width: 80vw; max-width: 400px; padding: 2vh 3vw; background-color: #e74c3c; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer;">
+                        Order Now (80vw width, max 400px)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Full-width banner -->
+        <div class="banner">
+            This banner is 100vw wide - it spans the entire screen width!
+        </div>
+
+        <div class="section">
+            <h2>When to Use Viewport Units</h2>
+
+            <div class="card">
+                <h3>✅ Good Uses</h3>
+                <ul style="margin-left: 2rem; margin-top: 1rem; line-height: 1.8;">
+                    <li>Full-screen hero sections (<code>height: 100vh</code>)</li>
+                    <li>Full-width banners (<code>width: 100vw</code>)</li>
+                    <li>Spacing that scales with screen (<code>padding: 5vh 5vw</code>)</li>
+                    <li>Large headings on landing pages (<code>font-size: 5vw</code> with max-width)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>❌ Be Careful With</h3>
+                <ul style="margin-left: 2rem; margin-top: 1rem; line-height: 1.8;">
+                    <li>Body text (text can become too small or too large)</li>
+                    <li>On very wide screens (always set max-width or max-font-size)</li>
+                    <li>On very narrow screens (always set min-width or min-font-size)</li>
+                </ul>
+                <p style="margin-top: 1rem; padding: 1rem; background-color: #fff3cd; border-left: 4px solid #ffc107; border-radius: 5px;">
+                    <strong>Pro Tip:</strong> Combine viewport units with media queries for best results!<br>
+                    Example: <code>font-size: 5vw;</code> on mobile, then <code>font-size: 3rem;</code> on desktop
+                </p>
+            </div>
+
+            <div class="card" style="background-color: #e8f4f8;">
+                <h3>🎓 Student Exercise</h3>
+                <p><strong>Challenge:</strong> Create a full-screen "Special Offers" section below this card!</p>
+                <ol style="margin-left: 2rem; margin-top: 1rem; line-height: 1.8;">
+                    <li>Make it <code>height: 100vh</code> (full screen)</li>
+                    <li>Use a gradient background</li>
+                    <li>Center the text with Flexbox</li>
+                    <li>Use <code>font-size: 6vw</code> for the heading</li>
+                    <li>Add a media query to limit the font size on large screens</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!--
+    KEY CONCEPTS FOR STUDENTS:
+    1. vw/vh units are based on screen size, not parent element
+    2. 100vw = full screen width, 100vh = full screen height
+    3. Great for full-screen sections and responsive spacing
+    4. Always test on different screen sizes
+    5. Combine with media queries for best control
+
+    REAL-WORLD EXAMPLE:
+    Instagram Stories = 100vh (fills your entire phone screen)
+    Instagram Feed Post = width in vw units (adapts to screen size)
+    -->
+</body>
+</html>

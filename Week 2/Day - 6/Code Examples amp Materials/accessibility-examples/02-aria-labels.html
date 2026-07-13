@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARIA Labels Examples</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 20px; }
+    .example { border: 2px solid #3498db; padding: 20px; margin-bottom: 20px; background-color: #ebf5fb; }
+    nav { background-color: #2c3e50; padding: 10px; margin-bottom: 10px; }
+    nav a { color: white; margin-right: 15px; text-decoration: none; }
+    code { background-color: #eee; padding: 2px 6px; }
+  </style>
+</head>
+<body>
+  <h1>ARIA Labels for Accessibility</h1>
+
+  <div class="example">
+    <h2>What is ARIA?</h2>
+    <p><strong>ARIA = Accessible Rich Internet Applications</strong></p>
+    <p>ARIA attributes add extra information for screen readers when native HTML doesn't provide enough context.</p>
+    <p><strong>Golden Rule:</strong> Use semantic HTML FIRST. Only use ARIA when needed to clarify!</p>
+  </div>
+
+  <div class="example">
+    <h2>Example 1: Distinguishing Multiple Navigation Elements</h2>
+    <p><strong>Problem:</strong> Page has multiple &lt;nav&gt; elements. Screen reader announces "navigation" multiple times - confusing!</p>
+    <p><strong>Solution:</strong> Use <code>aria-label</code> to distinguish them.</p>
+
+    <!-- Main navigation at top of page -->
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <p><code>&lt;nav aria-label="Main navigation"&gt;</code></p>
+    <p><strong>Screen reader says:</strong> "Main navigation region with 4 links"</p>
+
+    <!-- Footer navigation -->
+    <nav aria-label="Footer navigation" style="background-color: #34495e;">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="careers.html">Careers</a>
+    </nav>
+    <p><code>&lt;nav aria-label="Footer navigation"&gt;</code></p>
+    <p><strong>Screen reader says:</strong> "Footer navigation region with 3 links"</p>
+    <p><strong>Why this helps:</strong> User knows WHICH navigation they're in!</p>
+  </div>
+
+  <div class="example">
+    <h2>Example 2: Icon-Only Buttons</h2>
+    <p><strong>Problem:</strong> Button has only an icon (✕), no visible text. Screen reader can't describe its purpose.</p>
+    <p><strong>Solution:</strong> Use <code>aria-label</code> to describe what the button does.</p>
+
+    <button aria-label="Close menu" style="font-size: 24px; padding: 10px;">✕</button>
+    <p><code>&lt;button aria-label="Close menu"&gt;✕&lt;/button&gt;</code></p>
+    <p><strong>Screen reader says:</strong> "Close menu button"</p>
+    <p><strong>Without aria-label:</strong> "X button" or "Times button" - not clear what it closes!</p>
+  </div>
+
+  <div class="example">
+    <h2>Example 3: Search Input Without Visible Label</h2>
+    <p><strong>Problem:</strong> Search box has placeholder text but no &lt;label&gt; element. Screen reader needs context.</p>
+    <p><strong>Solution:</strong> Use <code>aria-label</code> on the input.</p>
+
+    <input type="search" aria-label="Search menu items" placeholder="Search..." style="padding: 8px; font-size: 16px;">
+    <p><code>&lt;input type="search" aria-label="Search menu items" placeholder="Search..."&gt;</code></p>
+    <p><strong>Screen reader says:</strong> "Search menu items, search field"</p>
+    <p><strong>Better alternative:</strong> Visible &lt;label&gt; is ALWAYS preferred! Only use aria-label when design requires hidden label.</p>
+  </div>
+
+  <div class="example">
+    <h2>❌ Common ARIA Mistakes to Avoid</h2>
+    <h3>Mistake 1: Using ARIA When Semantic HTML Works</h3>
+    <p><strong>Wrong:</strong> <code>&lt;div aria-role="button" aria-label="Submit"&gt;Submit&lt;/div&gt;</code></p>
+    <p><strong>Right:</strong> <code>&lt;button&gt;Submit&lt;/button&gt;</code></p>
+    <p>Use native &lt;button&gt; instead of making a div act like a button!</p>
+
+    <h3>Mistake 2: Redundant ARIA Labels</h3>
+    <p><strong>Wrong:</strong> <code>&lt;button aria-label="Submit form"&gt;Submit Form&lt;/button&gt;</code></p>
+    <p><strong>Right:</strong> <code>&lt;button&gt;Submit Form&lt;/button&gt;</code></p>
+    <p>Button already has visible text "Submit Form" - no need for aria-label!</p>
+
+    <h3>Mistake 3: Empty ARIA Labels</h3>
+    <p><strong>Wrong:</strong> <code>&lt;button aria-label=""&gt;✕&lt;/button&gt;</code></p>
+    <p><strong>Right:</strong> <code>&lt;button aria-label="Close menu"&gt;✕&lt;/button&gt;</code></p>
+    <p>If you use aria-label, it must be meaningful!</p>
+  </div>
+
+  <div class="example">
+    <h2>✅ When to Use ARIA</h2>
+    <ul>
+      <li>✅ Multiple same elements need distinction (multiple &lt;nav&gt; elements)</li>
+      <li>✅ Icon-only buttons or links (no visible text)</li>
+      <li>✅ Form inputs without visible labels (design requirement)</li>
+      <li>✅ Complex widgets like sliders, tabs, accordions</li>
+    </ul>
+
+    <h2>❌ When NOT to Use ARIA</h2>
+    <ul>
+      <li>❌ When semantic HTML already does the job (&lt;button&gt;, &lt;nav&gt;, &lt;header&gt;)</li>
+      <li>❌ When visible text labels exist (redundant)</li>
+      <li>❌ "Just in case" - don't add ARIA unless there's a specific accessibility need</li>
+    </ul>
+
+    <p><strong>Remember:</strong> First rule of ARIA is "Don't use ARIA!" Use semantic HTML first, ARIA only when necessary.</p>
+  </div>
+</body>
+</html>

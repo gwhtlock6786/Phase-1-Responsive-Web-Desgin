@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gershon Whitlock - Contact</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="project.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <header>
+      <h1>Contact Me</h1>
+      <p>Send me a message and I’ll get back to you soon.</p>
+    </header>
+
+    <main>
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Contact Information</legend>
+
+          <label for="fullname">Full Name:</label><br />
+          <input
+            type="text"
+            id="fullname"
+            name="fullname"
+            required
+          /><br /><br />
+
+          <label for="email">Email Address:</label><br />
+          <input type="email" id="email" name="email" required /><br /><br />
+
+          <label for="phone">Phone Number:</label><br />
+          <input type="tel" id="phone" name="phone" /><br /><br />
+
+          <label for="subject">Subject:</label><br />
+          <select id="subject" name="subject">
+            <option value="general">General Question</option>
+            <option value="project">Project Inquiry</option>
+            <option value="feedback">Website Feedback</option></select
+          ><br /><br />
+
+          <label for="message">Message:</label><br />
+          <textarea id="message" name="message" rows="5" required></textarea
+          ><br /><br />
+
+          <button type="submit">Send Message</button>
+        </fieldset>
+      </form>
+    </main>
+
+    <footer>
+      <p>© 2026 Gershon Whitlock. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

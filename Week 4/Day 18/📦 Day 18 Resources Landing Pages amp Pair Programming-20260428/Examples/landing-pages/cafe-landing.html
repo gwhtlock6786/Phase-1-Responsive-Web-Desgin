@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brew Haven Coffee - Artisan Coffee & Community Space</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans">
+
+  <!-- NAVIGATION BAR -->
+  <nav class="bg-amber-900 text-white py-4 px-6 fixed w-full top-0 z-50 shadow-lg">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <!-- Cafe Logo/Name -->
+      <h1 class="text-2xl font-bold">☕ Brew Haven</h1>
+
+      <!-- Navigation Links -->
+      <div class="hidden md:flex gap-6">
+        <a href="#menu" class="hover:text-amber-300 transition-colors">Menu</a>
+        <a href="#about" class="hover:text-amber-300 transition-colors">About</a>
+        <a href="#contact" class="hover:text-amber-300 transition-colors">Visit</a>
+      </div>
+
+      <!-- CTA Button -->
+      <a href="#contact" class="bg-amber-500 text-amber-900 px-6 py-2 rounded-full font-semibold hover:bg-amber-400 transition-colors">
+        Order Online
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero h-screen flex items-center justify-center bg-gradient-to-br from-amber-950 via-amber-800 to-orange-700 text-white text-center px-6 pt-20">
+    <div class="max-w-4xl mx-auto">
+      <!-- Main Headline -->
+      <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+        Brew Haven Coffee
+      </h1>
+
+      <!-- Tagline -->
+      <p class="text-xl md:text-3xl mb-8 font-light">
+        Where Great Coffee Meets Community
+      </p>
+
+      <!-- Subheadline -->
+      <p class="text-lg md:text-xl mb-10 text-amber-100">
+        Locally roasted beans • Handcrafted drinks • Cozy atmosphere
+      </p>
+
+      <!-- Primary CTA -->
+      <a href="#menu" class="bg-white text-amber-900 px-10 py-4 rounded-full text-xl font-bold hover:bg-gray-100 inline-block transition-all transform hover:scale-105">
+        See Our Menu
+      </a>
+
+      <!-- Hours Badge -->
+      <div class="mt-10 inline-block bg-amber-800 bg-opacity-50 backdrop-blur-sm px-8 py-4 rounded-full">
+        <p class="text-lg">Open Daily: 6:00 AM - 8:00 PM</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU HIGHLIGHTS SECTION -->
+  <section id="menu" class="py-20 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Header -->
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 text-gray-800">
+        Signature Drinks
+      </h2>
+      <p class="text-center text-gray-600 mb-12 text-lg">
+        Handcrafted with locally roasted beans
+      </p>
+
+      <!-- Menu Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <!-- Menu Item 1 -->
+        <div class="bg-amber-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow border-2 border-amber-200">
+          <div class="text-6xl mb-4 text-center">☕</div>
+          <h3 class="text-2xl font-bold mb-2 text-gray-800 text-center">
+            Classic Espresso
+          </h3>
+          <p class="text-gray-600 text-center mb-4 leading-relaxed">
+            Rich, bold espresso pulled from our house blend. The foundation of all great coffee drinks.
+          </p>
+          <p class="text-center text-2xl font-bold text-amber-700">$3.50</p>
+        </div>
+
+        <!-- Menu Item 2 -->
+        <div class="bg-amber-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow border-2 border-amber-200">
+          <div class="text-6xl mb-4 text-center">🥤</div>
+          <h3 class="text-2xl font-bold mb-2 text-gray-800 text-center">
+            Iced Caramel Latte
+          </h3>
+          <p class="text-gray-600 text-center mb-4 leading-relaxed">
+            Smooth espresso with steamed milk and house-made caramel syrup over ice. Our most popular drink!
+          </p>
+          <p class="text-center text-2xl font-bold text-amber-700">$5.75</p>
+        </div>
+
+        <!-- Menu Item 3 -->
+        <div class="bg-amber-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow border-2 border-amber-200">
+          <div class="text-6xl mb-4 text-center">🍵</div>
+          <h3 class="text-2xl font-bold mb-2 text-gray-800 text-center">
+            Matcha Latte
+          </h3>
+          <p class="text-gray-600 text-center mb-4 leading-relaxed">
+            Premium ceremonial-grade matcha whisked with your choice of milk. Available hot or iced.
+          </p>
+          <p class="text-center text-2xl font-bold text-amber-700">$5.25</p>
+        </div>
+
+        <!-- Menu Item 4 -->
+        <div class="bg-amber-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow border-2 border-amber-200">
+          <div class="text-6xl mb-4 text-center">🧋</div>
+          <h3 class="text-2xl font-bold mb-2 text-gray-800 text-center">
+            Cold Brew Float
+          </h3>
+          <p class="text-gray-600 text-center mb-4 leading-relaxed">
+            Smooth cold brew coffee topped with vanilla bean ice cream. A sweet twist on coffee!
+          </p>
+          <p class="text-center text-2xl font-bold text-amber-700">$6.50</p>
+        </div>
+
+      </div>
+
+      <!-- Full Menu Link -->
+      <div class="text-center mt-12">
+        <a href="#contact" class="inline-block bg-amber-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-amber-700 transition-colors">
+          View Full Menu & Pastries
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="py-20 px-6 bg-amber-50">
+    <div class="max-w-4xl mx-auto">
+      <!-- Section Header -->
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-8 text-gray-800">
+        Our Story
+      </h2>
+
+      <!-- Content -->
+      <div class="text-lg text-gray-700 leading-relaxed space-y-6">
+        <p>
+          Brew Haven opened in 2020 with a simple mission: create a welcoming space where great coffee brings people together. What started as a dream between two friends has grown into a beloved community gathering spot.
+        </p>
+        <p>
+          We partner with local roaster Mountain Peak Coffee to source and roast our beans. Every cup is crafted with care by our trained baristas who are passionate about coffee and hospitality. We use sustainable practices, compostable cups, and support local farmers.
+        </p>
+        <p>
+          More than just a coffee shop, Brew Haven is a community hub. We host open mic nights, book clubs, and art shows. Our walls feature rotating displays from local artists. Free WiFi and plenty of outlets make us a favorite spot for remote workers and students.
+        </p>
+      </div>
+
+      <!-- Values Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+        <div class="text-center p-6 bg-white rounded-lg">
+          <div class="text-4xl mb-3">🌱</div>
+          <h3 class="font-bold text-lg mb-2">Sustainable</h3>
+          <p class="text-sm text-gray-600">Compostable cups, local sourcing, minimal waste</p>
+        </div>
+        <div class="text-center p-6 bg-white rounded-lg">
+          <div class="text-4xl mb-3">🤝</div>
+          <h3 class="font-bold text-lg mb-2">Community</h3>
+          <p class="text-sm text-gray-600">Local artists, events, gathering space</p>
+        </div>
+        <div class="text-center p-6 bg-white rounded-lg">
+          <div class="text-4xl mb-3">⭐</div>
+          <h3 class="font-bold text-lg mb-2">Quality</h3>
+          <p class="text-sm text-gray-600">Locally roasted beans, skilled baristas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM FEED SECTION (Simulated) -->
+  <section class="py-20 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Header -->
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 text-gray-800">
+        Follow Us @BrewHavenCoffee
+      </h2>
+      <p class="text-center text-gray-600 mb-12 text-lg">
+        See what's brewing on Instagram
+      </p>
+
+      <!-- Simulated Instagram Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <!-- Each "post" is a placeholder -->
+        <div class="bg-gradient-to-br from-amber-400 to-orange-500 aspect-square rounded-lg flex items-center justify-center text-white text-4xl">
+          📸
+        </div>
+        <div class="bg-gradient-to-br from-orange-400 to-red-500 aspect-square rounded-lg flex items-center justify-center text-white text-4xl">
+          📸
+        </div>
+        <div class="bg-gradient-to-br from-amber-500 to-yellow-500 aspect-square rounded-lg flex items-center justify-center text-white text-4xl">
+          📸
+        </div>
+        <div class="bg-gradient-to-br from-yellow-400 to-amber-400 aspect-square rounded-lg flex items-center justify-center text-white text-4xl">
+          📸
+        </div>
+      </div>
+
+      <!-- Instagram CTA -->
+      <div class="text-center mt-8">
+        <a href="#" class="inline-block bg-gradient-to-r from-purple-500 to-pink-500 text-white px-8 py-3 rounded-full font-semibold hover:from-purple-600 hover:to-pink-600 transition-all">
+          Follow on Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION -->
+  <section class="py-20 px-6 bg-amber-50">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Header -->
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 text-gray-800">
+        What Our Regulars Say
+      </h2>
+      <p class="text-center text-gray-600 mb-12 text-lg">
+        Real reviews from real coffee lovers
+      </p>
+
+      <!-- Testimonials Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Testimonial 1 -->
+        <div class="bg-white p-8 rounded-lg shadow-md">
+          <div class="text-amber-500 text-2xl mb-4">★★★★★</div>
+          <p class="text-gray-700 mb-6 italic leading-relaxed">
+            "My favorite coffee shop in town! The baristas know my order by heart and the atmosphere is perfect for getting work done. Can't recommend enough!"
+          </p>
+          <p class="font-semibold text-gray-800">
+            - Emily K.
+          </p>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="bg-white p-8 rounded-lg shadow-md">
+          <div class="text-amber-500 text-2xl mb-4">★★★★★</div>
+          <p class="text-gray-700 mb-6 italic leading-relaxed">
+            "Best iced latte I've ever had. They use local roasted beans and you can really taste the quality. Plus the pastries are amazing!"
+          </p>
+          <p class="font-semibold text-gray-800">
+            - David M.
+          </p>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="bg-white p-8 rounded-lg shadow-md">
+          <div class="text-amber-500 text-2xl mb-4">★★★★★</div>
+          <p class="text-gray-700 mb-6 italic leading-relaxed">
+            "Such a welcoming community space. I come for the coffee and stay for the vibes. Love the monthly open mic nights!"
+          </p>
+          <p class="font-semibold text-gray-800">
+            - Jasmine T.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA SECTION -->
+  <section class="py-20 px-6 bg-gradient-to-r from-amber-900 via-orange-700 to-amber-800 text-white text-center">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">
+        Start Your Day Right
+      </h2>
+      <p class="text-xl md:text-2xl mb-8">
+        Visit us today or order ahead for pickup. Your perfect cup awaits!
+      </p>
+      <div class="flex flex-col md:flex-row gap-4 justify-center">
+        <a href="#contact" class="bg-white text-amber-900 px-10 py-4 rounded-full text-lg font-bold hover:bg-gray-100 inline-block transition-all transform hover:scale-105">
+          Visit Us
+        </a>
+        <a href="#contact" class="bg-amber-500 text-white px-10 py-4 rounded-full text-lg font-bold hover:bg-amber-600 inline-block transition-all">
+          Order Online
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="bg-amber-950 text-white py-12 px-6">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 text-center md:text-left">
+
+      <!-- Contact Column -->
+      <div>
+        <h3 class="text-xl font-bold mb-4 text-amber-400">Visit Us</h3>
+        <p class="mb-2">321 Coffee Street</p>
+        <p class="mb-2">Arts District</p>
+        <p class="mb-2">City, State 13579</p>
+        <p class="mt-4">(555) Coffee-1 (263-3331)</p>
+        <p>hello@brewhaven.com</p>
+      </div>
+
+      <!-- Hours Column -->
+      <div>
+        <h3 class="text-xl font-bold mb-4 text-amber-400">Hours</h3>
+        <p class="mb-2"><strong>Monday - Friday:</strong></p>
+        <p class="mb-4">6:00 AM - 8:00 PM</p>
+        <p class="mb-2"><strong>Saturday - Sunday:</strong></p>
+        <p class="mb-4">7:00 AM - 9:00 PM</p>
+        <p class="text-sm text-gray-400">Open Mic: First Friday of every month</p>
+      </div>
+
+      <!-- Social Column -->
+      <div>
+        <h3 class="text-xl font-bold mb-4 text-amber-400">Connect</h3>
+        <div class="flex justify-center md:justify-start gap-4 mb-6">
+          <a href="#" class="hover:text-amber-400 transition-colors">Instagram</a>
+          <a href="#" class="hover:text-amber-400 transition-colors">Facebook</a>
+          <a href="#" class="hover:text-amber-400 transition-colors">TikTok</a>
+        </div>
+        <p class="text-gray-400 text-sm">
+          © 2024 Brew Haven Coffee. All rights reserved.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

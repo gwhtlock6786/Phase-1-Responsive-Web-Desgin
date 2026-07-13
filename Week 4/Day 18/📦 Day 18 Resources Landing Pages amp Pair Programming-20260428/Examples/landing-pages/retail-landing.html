@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Threads Boutique - Unique Fashion for Bold Individuals</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans">
+
+  <!-- NAVIGATION BAR -->
+  <nav class="bg-black text-white py-4 px-6 fixed w-full top-0 z-50 shadow-lg">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <!-- Boutique Logo/Name -->
+      <h1 class="text-2xl font-bold tracking-wider">URBAN THREADS</h1>
+
+      <!-- Navigation Links -->
+      <div class="hidden md:flex gap-8">
+        <a href="#collections" class="hover:text-pink-400 transition-colors">Collections</a>
+        <a href="#about" class="hover:text-pink-400 transition-colors">About</a>
+        <a href="#contact" class="hover:text-pink-400 transition-colors">Visit Us</a>
+      </div>
+
+      <!-- CTA Button -->
+      <a href="#contact" class="bg-pink-500 text-white px-6 py-2 rounded-md font-semibold hover:bg-pink-600 transition-colors">
+        Shop Now
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <!-- Split layout hero - text on one side, visual emphasis on the other -->
+  <section class="hero min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-900 via-pink-700 to-orange-500 text-white px-6 pt-20">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+      <!-- Left Column - Text Content -->
+      <div>
+        <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+          Express Your Unique Style
+        </h1>
+        <p class="text-xl md:text-2xl mb-8 font-light">
+          Curated fashion for individuals who dare to be different
+        </p>
+        <p class="text-lg mb-10 text-gray-100">
+          Sustainable, ethical, and unforgettable pieces from emerging designers
+        </p>
+
+        <!-- CTA Button -->
+        <a href="#collections" class="bg-white text-purple-900 px-10 py-4 rounded-full text-lg font-bold hover:bg-gray-100 inline-block transition-all transform hover:scale-105">
+          Explore Collections
+        </a>
+      </div>
+
+      <!-- Right Column - Visual Element -->
+      <!-- In production, this would be a high-quality product image -->
+      <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-lg p-12 text-center">
+        <div class="text-8xl mb-4">👗</div>
+        <p class="text-xl font-light">New arrivals weekly</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FEATURED COLLECTIONS SECTION -->
+  <section id="collections" class="py-20 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Header -->
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 text-gray-800">
+        Featured Collections
+      </h2>
+      <p class="text-center text-gray-600 mb-12 text-lg">
+        Handpicked styles for every season and occasion
+      </p>
+
+      <!-- Collections Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <!-- Collection Card 1 -->
+        <div class="group cursor-pointer">
+          <!-- Image Placeholder -->
+          <div class="bg-gradient-to-br from-purple-400 to-pink-400 h-80 rounded-lg mb-4 flex items-center justify-center text-white text-6xl overflow-hidden transform transition-transform group-hover:scale-105">
+            ✨
+          </div>
+          <!-- Collection Name -->
+          <h3 class="text-2xl font-bold mb-2 text-gray-800">
+            Evening Elegance
+          </h3>
+          <!-- Description -->
+          <p class="text-gray-600">
+            Sophisticated dresses and accessories for special occasions. From cocktail parties to galas.
+          </p>
+        </div>
+
+        <!-- Collection Card 2 -->
+        <div class="group cursor-pointer">
+          <div class="bg-gradient-to-br from-blue-400 to-cyan-400 h-80 rounded-lg mb-4 flex items-center justify-center text-white text-6xl overflow-hidden transform transition-transform group-hover:scale-105">
+            🎨
+          </div>
+          <h3 class="text-2xl font-bold mb-2 text-gray-800">
+            Street Art Chic
+          </h3>
+          <p class="text-gray-600">
+            Urban-inspired casual wear with bold prints and contemporary cuts. Perfect for everyday confidence.
+          </p>
+        </div>
+
+        <!-- Collection Card 3 -->
+        <div class="group cursor-pointer">
+          <div class="bg-gradient-to-br from-green-400 to-teal-400 h-80 rounded-lg mb-4 flex items-center justify-center text-white text-6xl overflow-hidden transform transition-transform group-hover:scale-105">
+            🌿
+          </div>
+          <h3 class="text-2xl font-bold mb-2 text-gray-800">
+            Eco Essentials
+          </h3>
+          <p class="text-gray-600">
+            Sustainable fashion made from organic and recycled materials. Look good, feel good, do good.
+          </p>
+        </div>
+
+        <!-- Collection Card 4 -->
+        <div class="group cursor-pointer">
+          <div class="bg-gradient-to-br from-orange-400 to-red-400 h-80 rounded-lg mb-4 flex items-center justify-center text-white text-6xl overflow-hidden transform transition-transform group-hover:scale-105">
+            🔥
+          </div>
+          <h3 class="text-2xl font-bold mb-2 text-gray-800">
+            Bold Statements
+          </h3>
+          <p class="text-gray-600">
+            Eye-catching pieces for those who aren't afraid to stand out. Vibrant colors and daring designs.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="py-20 px-6 bg-gray-50">
+    <div class="max-w-4xl mx-auto">
+      <!-- Section Header -->
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-8 text-gray-800">
+        Our Philosophy
+      </h2>
+
+      <!-- Content -->
+      <div class="text-lg text-gray-700 leading-relaxed space-y-6">
+        <p>
+          Urban Threads was founded in 2019 with a simple mission: help people express their authentic selves through fashion. We believe clothing is more than fabric - it's a form of self-expression, confidence, and art.
+        </p>
+        <p>
+          Every piece in our boutique is carefully selected from independent designers who share our values: sustainability, ethical production, and creative innovation. We don't chase trends - we curate timeless pieces with personality.
+        </p>
+        <p>
+          When you shop at Urban Threads, you're not just buying clothes. You're supporting emerging designers, sustainable practices, and a community of individuals who celebrate uniqueness. You're investing in pieces that tell your story.
+        </p>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 text-center">
+        <div>
+          <div class="text-4xl font-bold text-pink-600 mb-2">50+</div>
+          <p class="text-gray-600">Independent Designers</p>
+        </div>
+        <div>
+          <div class="text-4xl font-bold text-pink-600 mb-2">100%</div>
+          <p class="text-gray-600">Ethical Sourcing</p>
+        </div>
+        <div>
+          <div class="text-4xl font-bold text-pink-600 mb-2">5000+</div>
+          <p class="text-gray-600">Happy Customers</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION -->
+  <section class="py-20 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Header -->
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 text-gray-800">
+        Customer Love
+      </h2>
+      <p class="text-center text-gray-600 mb-12 text-lg">
+        See what our community is saying
+      </p>
+
+      <!-- Testimonials Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Testimonial 1 -->
+        <div class="bg-gradient-to-br from-purple-100 to-pink-100 p-8 rounded-xl">
+          <div class="text-pink-500 text-2xl mb-4">★★★★★</div>
+          <p class="text-gray-700 mb-6 italic leading-relaxed">
+            "I finally found a boutique that gets my style! Every piece is unique and well-made. I always get compliments on my Urban Threads outfits."
+          </p>
+          <p class="font-semibold text-gray-800">
+            - Maya P.
+          </p>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="bg-gradient-to-br from-purple-100 to-pink-100 p-8 rounded-xl">
+          <div class="text-pink-500 text-2xl mb-4">★★★★★</div>
+          <p class="text-gray-700 mb-6 italic leading-relaxed">
+            "Love that they focus on sustainable fashion without sacrificing style. Quality is amazing and the staff is so helpful with styling advice."
+          </p>
+          <p class="font-semibold text-gray-800">
+            - Jordan K.
+          </p>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="bg-gradient-to-br from-purple-100 to-pink-100 p-8 rounded-xl">
+          <div class="text-pink-500 text-2xl mb-4">★★★★★</div>
+          <p class="text-gray-700 mb-6 italic leading-relaxed">
+            "Urban Threads helped me discover my personal style. I'm obsessed with their curated collections and shop here every month."
+          </p>
+          <p class="font-semibold text-gray-800">
+            - Alex M.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA SECTION -->
+  <section class="py-20 px-6 bg-gradient-to-r from-purple-900 via-pink-700 to-orange-600 text-white text-center">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">
+        Discover Your Next Favorite Piece
+      </h2>
+      <p class="text-xl md:text-2xl mb-8">
+        New arrivals added weekly. Visit us in-store or schedule a personal styling session.
+      </p>
+      <div class="flex flex-col md:flex-row gap-4 justify-center">
+        <a href="#contact" class="bg-white text-purple-900 px-10 py-4 rounded-full text-lg font-bold hover:bg-gray-100 inline-block transition-all transform hover:scale-105">
+          Visit Our Store
+        </a>
+        <a href="#contact" class="bg-transparent border-2 border-white text-white px-10 py-4 rounded-full text-lg font-bold hover:bg-white hover:text-purple-900 inline-block transition-all">
+          Book Styling Session
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="bg-black text-white py-12 px-6">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 text-center md:text-left">
+
+      <!-- Contact Column -->
+      <div>
+        <h3 class="text-xl font-bold mb-4 text-pink-400">Visit Us</h3>
+        <p class="mb-2">789 Fashion Avenue</p>
+        <p class="mb-2">Arts District</p>
+        <p class="mb-2">City, State 54321</p>
+        <p class="mt-4">(555) 246-8101</p>
+        <p>hello@urbanthreads.com</p>
+      </div>
+
+      <!-- Hours Column -->
+      <div>
+        <h3 class="text-xl font-bold mb-4 text-pink-400">Store Hours</h3>
+        <p class="mb-2"><strong>Monday - Saturday:</strong></p>
+        <p class="mb-4">10:00 AM - 7:00 PM</p>
+        <p class="mb-2"><strong>Sunday:</strong></p>
+        <p>12:00 PM - 6:00 PM</p>
+        <p class="mt-4 text-sm text-gray-400">Personal styling by appointment</p>
+      </div>
+
+      <!-- Social Column -->
+      <div>
+        <h3 class="text-xl font-bold mb-4 text-pink-400">Connect With Us</h3>
+        <div class="flex justify-center md:justify-start gap-4 mb-6">
+          <a href="#" class="hover:text-pink-400 transition-colors">Instagram</a>
+          <a href="#" class="hover:text-pink-400 transition-colors">Pinterest</a>
+          <a href="#" class="hover:text-pink-400 transition-colors">TikTok</a>
+        </div>
+        <p class="text-gray-400 text-sm">
+          © 2024 Urban Threads Boutique. All rights reserved.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

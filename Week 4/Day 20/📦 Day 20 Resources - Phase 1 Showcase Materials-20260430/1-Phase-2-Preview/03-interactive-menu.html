@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phase 2 Preview: Interactive Restaurant Menu</title>
+    <style>
+        /* YOU ALREADY KNOW THIS - PHASE 1 CSS! */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fc4a1a 0%, #f7b733 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #fc4a1a;
+            margin-bottom: 10px;
+        }
+
+        .phase-badge {
+            display: block;
+            text-align: center;
+            background: #f7b733;
+            color: #333;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        /* FILTER BUTTONS */
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            padding: 12px 24px;
+            border: 2px solid #fc4a1a;
+            background: white;
+            color: #fc4a1a;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover {
+            background: #fc4a1a;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(252, 74, 26, 0.3);
+        }
+
+        .filter-btn.active {
+            background: #fc4a1a;
+            color: white;
+        }
+
+        /* MENU ITEMS GRID */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .menu-item {
+            background: white;
+            border: 2px solid #f0f0f0;
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .menu-item:hover {
+            border-color: #fc4a1a;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .menu-item.hidden {
+            display: none;
+        }
+
+        .item-category {
+            display: inline-block;
+            background: #f7b733;
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .item-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        .item-description {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .item-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fc4a1a;
+        }
+
+        /* COUNT DISPLAY */
+        .count-display {
+            text-align: center;
+            padding: 20px;
+            background: #f8f8f8;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .count-display h3 {
+            color: #fc4a1a;
+            margin-bottom: 10px;
+        }
+
+        .info {
+            background: #fff8f0;
+            border-left: 4px solid #fc4a1a;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .info h3 {
+            color: #fc4a1a;
+            margin-bottom: 10px;
+        }
+
+        .info ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .info li {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍽️ Bruno's Restaurant Menu</h1>
+        <div class="phase-badge">PHASE 2 WEEK 6 - WORKING WITH DATA & FILTERING!</div>
+
+        <!-- CATEGORY FILTER BUTTONS -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterMenu('all')">All Items</button>
+            <button class="filter-btn" onclick="filterMenu('appetizers')">Appetizers</button>
+            <button class="filter-btn" onclick="filterMenu('entrees')">Entrees</button>
+            <button class="filter-btn" onclick="filterMenu('desserts')">Desserts</button>
+            <button class="filter-btn" onclick="filterMenu('drinks')">Drinks</button>
+        </div>
+
+        <!-- ITEM COUNT DISPLAY -->
+        <div class="count-display">
+            <h3>Showing <span id="itemCount">12</span> items</h3>
+        </div>
+
+        <!-- MENU ITEMS (GENERATED BY JAVASCRIPT) -->
+        <div class="menu-grid" id="menuGrid">
+            <!-- Items will be added here by JavaScript! -->
+        </div>
+
+        <div class="info">
+            <h3>🎓 What You'll Learn in Phase 2 Week 6:</h3>
+            <ul>
+                <li><strong>Arrays</strong> - Store lists of menu items (or any data!)</li>
+                <li><strong>Objects</strong> - Store complex data like name, price, category together</li>
+                <li><strong>Loops</strong> - Go through all items and create HTML for each one</li>
+                <li><strong>Filtering</strong> - Show only items that match a category</li>
+                <li><strong>DOM Creation</strong> - Build HTML elements with JavaScript</li>
+                <li><strong>Event Handling</strong> - Respond to button clicks</li>
+            </ul>
+            <p><strong>💼 Real-World Application:</strong> Every online menu, product catalog, and e-commerce site uses these exact techniques!</p>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- YOU'LL LEARN THIS IN PHASE 2 WEEK 6 DAY 3! -->
+    <!-- ========================================== -->
+    <script>
+        // PHASE 2: ARRAY OF OBJECTS - STORING MENU DATA
+        // This is how real restaurants store their menu in apps!
+        const menuItems = [
+            {
+                name: "Mozzarella Sticks",
+                category: "appetizers",
+                description: "Crispy breaded mozzarella with marinara sauce",
+                price: 8.99
+            },
+            {
+                name: "Caesar Salad",
+                category: "appetizers",
+                description: "Fresh romaine, parmesan, croutons, Caesar dressing",
+                price: 7.99
+            },
+            {
+                name: "Buffalo Wings",
+                category: "appetizers",
+                description: "Spicy chicken wings with blue cheese dip",
+                price: 11.99
+            },
+            {
+                name: "Grilled Salmon",
+                category: "entrees",
+                description: "Atlantic salmon with lemon butter and vegetables",
+                price: 18.99
+            },
+            {
+                name: "Cheeseburger Deluxe",
+                category: "entrees",
+                description: "Half-pound burger with cheese, lettuce, tomato, fries",
+                price: 14.99
+            },
+            {
+                name: "Chicken Parmesan",
+                category: "entrees",
+                description: "Breaded chicken breast with marinara and mozzarella",
+                price: 16.99
+            },
+            {
+                name: "Vegetable Stir Fry",
+                category: "entrees",
+                description: "Fresh vegetables in Asian sauce over rice",
+                price: 13.99
+            },
+            {
+                name: "Chocolate Lava Cake",
+                category: "desserts",
+                description: "Warm chocolate cake with molten center, vanilla ice cream",
+                price: 7.99
+            },
+            {
+                name: "New York Cheesecake",
+                category: "desserts",
+                description: "Classic creamy cheesecake with strawberry topping",
+                price: 6.99
+            },
+            {
+                name: "Ice Cream Sundae",
+                category: "desserts",
+                description: "Three scoops with chocolate sauce and whipped cream",
+                price: 5.99
+            },
+            {
+                name: "Fresh Lemonade",
+                category: "drinks",
+                description: "Homemade lemonade with real lemons",
+                price: 3.99
+            },
+            {
+                name: "Iced Coffee",
+                category: "drinks",
+                description: "Cold brew coffee over ice",
+                price: 4.49
+            }
+        ];
+
+        // PHASE 2: FUNCTION TO DISPLAY MENU ITEMS
+        // This creates the HTML for each menu item
+        function displayMenu(items) {
+            const menuGrid = document.getElementById('menuGrid');
+
+            // PHASE 2: CLEAR PREVIOUS ITEMS
+            menuGrid.innerHTML = '';
+
+            // PHASE 2: LOOP THROUGH EACH ITEM
+            // For each menu item, create a card
+            items.forEach(function(item) {
+                // PHASE 2: CREATE HTML ELEMENTS
+                const itemCard = document.createElement('div');
+                itemCard.className = 'menu-item';
+
+                // PHASE 2: TEMPLATE LITERALS (backticks)
+                // This lets us inject JavaScript variables into HTML
+                itemCard.innerHTML = `
+                    <span class="item-category">${item.category}</span>
+                    <div class="item-name">${item.name}</div>
+                    <div class="item-description">${item.description}</div>
+                    <div class="item-price">$${item.price.toFixed(2)}</div>
+                `;
+
+                // PHASE 2: ADD TO PAGE
+                menuGrid.appendChild(itemCard);
+            });
+
+            // PHASE 2: UPDATE THE COUNT
+            document.getElementById('itemCount').textContent = items.length;
+        }
+
+        // PHASE 2: FUNCTION TO FILTER MENU
+        // This shows only items from selected category
+        function filterMenu(category) {
+            // PHASE 2: UPDATE ACTIVE BUTTON
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // PHASE 2: FILTER ARRAY
+            let filteredItems;
+
+            if (category === 'all') {
+                // Show all items
+                filteredItems = menuItems;
+            } else {
+                // PHASE 2: ARRAY FILTER METHOD
+                // Only keep items where category matches
+                filteredItems = menuItems.filter(function(item) {
+                    return item.category === category;
+                });
+            }
+
+            // PHASE 2: DISPLAY FILTERED ITEMS
+            displayMenu(filteredItems);
+        }
+
+        // PHASE 2: INITIALIZE - SHOW ALL ITEMS WHEN PAGE LOADS
+        displayMenu(menuItems);
+    </script>
+
+    <!-- ========================================== -->
+    <!-- BY PHASE 2 WEEK 6, YOU'LL BUILD INTERACTIVE MENUS, -->
+    <!-- PRODUCT CATALOGS, TODO LISTS, AND MORE! -->
+    <!-- ========================================== -->
+</body>
+</html>

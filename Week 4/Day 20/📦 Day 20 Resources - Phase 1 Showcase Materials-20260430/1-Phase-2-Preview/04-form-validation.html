@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phase 2 Preview: Form Validation</title>
+    <style>
+        /* YOU ALREADY KNOW THIS - PHASE 1 CSS! */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .phase-badge {
+            display: block;
+            text-align: center;
+            background: #764ba2;
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        /* FORM STYLES */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* VALIDATION STATES */
+        input.valid {
+            border-color: #27ae60;
+            background-color: #f0fff4;
+        }
+
+        input.invalid {
+            border-color: #e74c3c;
+            background-color: #fff5f5;
+        }
+
+        /* ERROR AND SUCCESS MESSAGES */
+        .message {
+            margin-top: 8px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .error-message {
+            color: #e74c3c;
+        }
+
+        .success-message {
+            color: #27ae60;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        /* PASSWORD STRENGTH INDICATOR */
+        .strength-meter {
+            height: 8px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            margin-top: 8px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .strength-meter.show {
+            display: block;
+        }
+
+        .strength-bar {
+            height: 100%;
+            transition: width 0.3s, background-color 0.3s;
+            width: 0;
+        }
+
+        .strength-bar.weak {
+            width: 33%;
+            background: #e74c3c;
+        }
+
+        .strength-bar.medium {
+            width: 66%;
+            background: #f39c12;
+        }
+
+        .strength-bar.strong {
+            width: 100%;
+            background: #27ae60;
+        }
+
+        /* SUBMIT BUTTON */
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* SUCCESS MODAL */
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+            text-align: center;
+            z-index: 1000;
+        }
+
+        .success-modal.show {
+            display: block;
+        }
+
+        .success-modal h2 {
+            color: #27ae60;
+            margin-bottom: 20px;
+        }
+
+        .info {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .info h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .info ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .info li {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Registration Form</h1>
+        <div class="phase-badge">PHASE 2 WEEK 7 - SMART FORM VALIDATION!</div>
+
+        <form id="registrationForm">
+            <!-- NAME FIELD -->
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" placeholder="Enter your full name">
+                <div class="error-message message" id="nameError">Please enter your full name (at least 2 words)</div>
+                <div class="success-message message" id="nameSuccess">✓ Looks good!</div>
+            </div>
+
+            <!-- EMAIL FIELD -->
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" placeholder="you@example.com">
+                <div class="error-message message" id="emailError">Please enter a valid email address</div>
+                <div class="success-message message" id="emailSuccess">✓ Valid email!</div>
+            </div>
+
+            <!-- PASSWORD FIELD -->
+            <div class="form-group">
+                <label for="password">Password *</label>
+                <input type="password" id="password" placeholder="Create a strong password">
+                <div class="strength-meter" id="strengthMeter">
+                    <div class="strength-bar" id="strengthBar"></div>
+                </div>
+                <div class="error-message message" id="passwordError">Password must be at least 8 characters with uppercase, lowercase, and number</div>
+                <div class="success-message message" id="passwordSuccess">✓ Strong password!</div>
+            </div>
+
+            <!-- CONFIRM PASSWORD FIELD -->
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password *</label>
+                <input type="password" id="confirmPassword" placeholder="Re-enter your password">
+                <div class="error-message message" id="confirmError">Passwords don't match</div>
+                <div class="success-message message" id="confirmSuccess">✓ Passwords match!</div>
+            </div>
+
+            <!-- SUBMIT BUTTON -->
+            <button type="submit" class="submit-btn" id="submitBtn" disabled>Create Account</button>
+        </form>
+
+        <!-- SUCCESS MODAL -->
+        <div class="success-modal" id="successModal">
+            <h2>🎉 Account Created!</h2>
+            <p>Welcome! Your account has been successfully created.</p>
+        </div>
+
+        <div class="info">
+            <h3>🎓 What You'll Learn in Phase 2 Week 7:</h3>
+            <ul>
+                <li><strong>Form Events</strong> - Detect when users type or submit forms</li>
+                <li><strong>Input Validation</strong> - Check if data is correct before submitting</li>
+                <li><strong>Regular Expressions</strong> - Pattern matching for emails, passwords</li>
+                <li><strong>Real-Time Feedback</strong> - Show errors/success as users type</li>
+                <li><strong>String Methods</strong> - Check length, match patterns, split text</li>
+                <li><strong>Preventing Submission</strong> - Stop invalid forms from being sent</li>
+            </ul>
+            <p><strong>💼 Why This Matters:</strong> Every login, signup, and contact form on the web uses these validation techniques!</p>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- YOU'LL LEARN THIS IN PHASE 2 WEEK 7 DAY 4! -->
+    <!-- ========================================== -->
+    <script>
+        // PHASE 2: GET ALL FORM ELEMENTS
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const submitBtn = document.getElementById('submitBtn');
+        const form = document.getElementById('registrationForm');
+
+        // PHASE 2: VALIDATION STATE TRACKING
+        let validationState = {
+            name: false,
+            email: false,
+            password: false,
+            confirmPassword: false
+        };
+
+        // PHASE 2: VALIDATE NAME (AT LEAST 2 WORDS)
+        nameInput.addEventListener('input', function() {
+            const value = this.value.trim();
+            const words = value.split(' ').filter(word => word.length > 0);
+
+            if (words.length >= 2) {
+                this.classList.add('valid');
+                this.classList.remove('invalid');
+                showMessage('nameSuccess');
+                hideMessage('nameError');
+                validationState.name = true;
+            } else {
+                this.classList.add('invalid');
+                this.classList.remove('valid');
+                showMessage('nameError');
+                hideMessage('nameSuccess');
+                validationState.name = false;
+            }
+
+            updateSubmitButton();
+        });
+
+        // PHASE 2: VALIDATE EMAIL (REGEX PATTERN)
+        emailInput.addEventListener('input', function() {
+            // Regular expression to match email format
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (emailPattern.test(this.value)) {
+                this.classList.add('valid');
+                this.classList.remove('invalid');
+                showMessage('emailSuccess');
+                hideMessage('emailError');
+                validationState.email = true;
+            } else {
+                this.classList.add('invalid');
+                this.classList.remove('valid');
+                showMessage('emailError');
+                hideMessage('emailSuccess');
+                validationState.email = false;
+            }
+
+            updateSubmitButton();
+        });
+
+        // PHASE 2: VALIDATE PASSWORD (STRENGTH CHECKING)
+        passwordInput.addEventListener('input', function() {
+            const password = this.value;
+            const strengthMeter = document.getElementById('strengthMeter');
+            const strengthBar = document.getElementById('strengthBar');
+
+            // Show strength meter
+            strengthMeter.classList.add('show');
+
+            // Check password strength
+            const hasUpperCase = /[A-Z]/.test(password);
+            const hasLowerCase = /[a-z]/.test(password);
+            const hasNumber = /[0-9]/.test(password);
+            const isLongEnough = password.length >= 8;
+
+            // Calculate strength
+            const strength = [hasUpperCase, hasLowerCase, hasNumber, isLongEnough].filter(Boolean).length;
+
+            // Update strength bar
+            strengthBar.className = 'strength-bar';
+            if (strength <= 2) {
+                strengthBar.classList.add('weak');
+            } else if (strength === 3) {
+                strengthBar.classList.add('medium');
+            } else {
+                strengthBar.classList.add('strong');
+            }
+
+            // Validate
+            if (strength === 4) {
+                this.classList.add('valid');
+                this.classList.remove('invalid');
+                showMessage('passwordSuccess');
+                hideMessage('passwordError');
+                validationState.password = true;
+            } else {
+                this.classList.add('invalid');
+                this.classList.remove('valid');
+                showMessage('passwordError');
+                hideMessage('passwordSuccess');
+                validationState.password = false;
+            }
+
+            updateSubmitButton();
+
+            // Re-validate confirm password if it has a value
+            if (confirmPasswordInput.value) {
+                confirmPasswordInput.dispatchEvent(new Event('input'));
+            }
+        });
+
+        // PHASE 2: VALIDATE PASSWORD CONFIRMATION
+        confirmPasswordInput.addEventListener('input', function() {
+            if (this.value === passwordInput.value && this.value.length > 0) {
+                this.classList.add('valid');
+                this.classList.remove('invalid');
+                showMessage('confirmSuccess');
+                hideMessage('confirmError');
+                validationState.confirmPassword = true;
+            } else {
+                this.classList.add('invalid');
+                this.classList.remove('valid');
+                showMessage('confirmError');
+                hideMessage('confirmSuccess');
+                validationState.confirmPassword = false;
+            }
+
+            updateSubmitButton();
+        });
+
+        // PHASE 2: HELPER FUNCTIONS
+        function showMessage(id) {
+            document.getElementById(id).classList.add('show');
+        }
+
+        function hideMessage(id) {
+            document.getElementById(id).classList.remove('show');
+        }
+
+        function updateSubmitButton() {
+            // Enable button only if ALL fields are valid
+            const allValid = Object.values(validationState).every(value => value === true);
+            submitBtn.disabled = !allValid;
+        }
+
+        // PHASE 2: HANDLE FORM SUBMISSION
+        form.addEventListener('submit', function(event) {
+            // Prevent default form submission
+            event.preventDefault();
+
+            // Show success modal
+            document.getElementById('successModal').classList.add('show');
+
+            // Hide modal after 3 seconds
+            setTimeout(function() {
+                document.getElementById('successModal').classList.remove('show');
+                form.reset();
+
+                // Reset validation states
+                Object.keys(validationState).forEach(key => {
+                    validationState[key] = false;
+                });
+
+                updateSubmitButton();
+
+                // Remove all validation classes
+                [nameInput, emailInput, passwordInput, confirmPasswordInput].forEach(input => {
+                    input.classList.remove('valid', 'invalid');
+                });
+
+                // Hide all messages
+                document.querySelectorAll('.message').forEach(msg => {
+                    msg.classList.remove('show');
+                });
+
+                // Hide strength meter
+                document.getElementById('strengthMeter').classList.remove('show');
+            }, 3000);
+        });
+    </script>
+
+    <!-- ========================================== -->
+    <!-- BY PHASE 2 WEEK 7, YOU'LL BUILD PROFESSIONAL -->
+    <!-- FORMS WITH REAL-TIME VALIDATION! -->
+    <!-- ========================================== -->
+</body>
+</html>

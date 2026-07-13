@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wrapping Cards - Responsive Flexbox Grid</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        /*
+        RESPONSIVE CARD GRID PATTERN:
+        - flex-wrap: wrap → cards move to next row when container gets narrow
+        - Fixed card width → cards maintain size, wrapping creates responsive behavior
+        - gap property → consistent spacing between all cards
+
+        This is THE STANDARD pattern for responsive card grids!
+        Used by: Netflix, Pinterest, Amazon product grids, etc.
+        */
+
+        .card-container {
+            display: flex;
+            flex-wrap: wrap; /* KEY: Allows cards to wrap to multiple rows */
+            gap: 20px; /* Space between cards (horizontally AND vertically) */
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        /*
+        Fixed-width cards create the wrapping behavior:
+        - Wide screen: 3-4 cards per row
+        - Medium screen: 2 cards per row
+        - Narrow screen: 1 card per row
+        Cards automatically wrap based on container width!
+        */
+        .card {
+            width: 250px; /* Fixed width forces wrapping on narrow screens */
+            background-color: white;
+            border: 2px solid #ecf0f1;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+        }
+
+        .card-icon {
+            font-size: 3.5em;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #2c3e50;
+            margin: 10px 0;
+            font-size: 1.3em;
+        }
+
+        .card p {
+            color: #7f8c8d;
+            font-size: 0.95em;
+            line-height: 1.5;
+            margin: 10px 0;
+        }
+
+        .price {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #27ae60;
+            margin: 15px 0 10px 0;
+        }
+
+        .order-button {
+            width: 100%;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .order-button:hover {
+            background-color: #c0392b;
+        }
+
+        .explanation {
+            max-width: 1200px;
+            margin: 20px auto;
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+        }
+
+        .demo-instruction {
+            max-width: 1200px;
+            margin: 20px auto;
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Responsive Card Grid with Wrapping</h1>
+
+    <div class="explanation">
+        <strong>Pattern:</strong> Six cards that wrap to multiple rows based on screen width.<br>
+        <strong>Key Properties:</strong> <code>flex-wrap: wrap</code>, <code>gap: 20px</code>, fixed card width (250px)
+    </div>
+
+    <div class="demo-instruction">
+        <strong>Try This:</strong> Resize your browser window to see cards automatically wrap!<br>
+        - <strong>Wide screen:</strong> 4 cards per row<br>
+        - <strong>Medium screen:</strong> 2-3 cards per row<br>
+        - <strong>Narrow screen:</strong> 1 card per row (mobile)<br>
+        This happens AUTOMATICALLY thanks to <code>flex-wrap: wrap</code>!
+    </div>
+
+    <div class="card-container">
+        <div class="card">
+            <div class="card-icon">🍕</div>
+            <h3>Margherita Pizza</h3>
+            <p>Fresh mozzarella, basil, and tomato sauce on our signature crispy crust</p>
+            <div class="price">$12.99</div>
+            <button class="order-button">Order Now</button>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🍝</div>
+            <h3>Spaghetti Carbonara</h3>
+            <p>Classic Italian pasta with bacon, egg, and creamy parmesan sauce</p>
+            <div class="price">$14.99</div>
+            <button class="order-button">Order Now</button>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🥗</div>
+            <h3>Caesar Salad</h3>
+            <p>Crisp romaine lettuce with parmesan, croutons, and Caesar dressing</p>
+            <div class="price">$9.99</div>
+            <button class="order-button">Order Now</button>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🍰</div>
+            <h3>Tiramisu</h3>
+            <p>Classic Italian coffee-flavored dessert with mascarpone and cocoa</p>
+            <div class="price">$7.99</div>
+            <button class="order-button">Order Now</button>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">☕</div>
+            <h3>Espresso</h3>
+            <p>Rich Italian espresso made from freshly ground premium beans</p>
+            <div class="price">$4.99</div>
+            <button class="order-button">Order Now</button>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🍷</div>
+            <h3>House Wine</h3>
+            <p>Select red or white wine from our carefully curated collection</p>
+            <div class="price">$8.99</div>
+            <button class="order-button">Order Now</button>
+        </div>
+    </div>
+
+    <div class="explanation">
+        <strong>How Wrapping Works:</strong><br>
+        1. Container has <code>display: flex</code> and <code>flex-wrap: wrap</code><br>
+        2. Each card has fixed width: <code>width: 250px</code><br>
+        3. When container is too narrow for all cards, they wrap to the next row<br>
+        4. <code>gap: 20px</code> maintains consistent spacing on ALL rows<br><br>
+
+        <strong>Math Example:</strong><br>
+        Container width: 1000px<br>
+        Card width: 250px<br>
+        Gap: 20px<br>
+        Cards per row: (1000 - 60) / 270 = ~3.5 → 3 cards fit, 4th wraps to next row
+    </div>
+</body>
+</html>

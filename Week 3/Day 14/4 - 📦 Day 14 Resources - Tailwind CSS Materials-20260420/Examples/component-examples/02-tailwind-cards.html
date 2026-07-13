@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tailwind Card Components</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-8">
+  <div class="max-w-6xl mx-auto">
+    <h1 class="text-3xl font-bold text-gray-800 mb-8 text-center">Tailwind Card Components</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Simple Card -->
+      <div class="bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-xl font-bold text-gray-800 mb-2">Simple Card</h2>
+        <p class="text-gray-600">Basic card with padding, rounded corners, and shadow.</p>
+      </div>
+
+      <!-- Card with Header -->
+      <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <div class="bg-blue-500 text-white p-4">
+          <h2 class="text-xl font-bold">Card with Header</h2>
+        </div>
+        <div class="p-6">
+          <p class="text-gray-600">Content goes here with colored header section.</p>
+        </div>
+      </div>
+
+      <!-- Card with Image -->
+      <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <div class="h-48 bg-gradient-to-br from-purple-400 to-pink-500"></div>
+        <div class="p-6">
+          <h2 class="text-xl font-bold text-gray-800 mb-2">Card with Image</h2>
+          <p class="text-gray-600">Image placeholder at top with content below.</p>
+        </div>
+      </div>
+
+      <!-- Restaurant Menu Card -->
+      <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+        <div class="h-40 bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center">
+          <span class="text-white text-4xl">🍔</span>
+        </div>
+        <div class="p-6">
+          <h3 class="text-2xl font-bold text-gray-800 mb-2">Gourmet Burger</h3>
+          <p class="text-gray-600 mb-4">Premium beef patty with fresh toppings</p>
+          <div class="flex items-center justify-between">
+            <span class="text-2xl font-bold text-green-600">$14.99</span>
+            <button class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Order</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Staff Card -->
+      <div class="bg-white rounded-lg shadow-md p-6 text-center">
+        <div class="w-24 h-24 bg-gray-300 rounded-full mx-auto mb-4 flex items-center justify-center text-4xl">👨‍🍳</div>
+        <h3 class="text-xl font-bold text-gray-800 mb-1">Chef John</h3>
+        <p class="text-sm text-gray-500 mb-3">Head Chef</p>
+        <p class="text-gray-600 text-sm">15 years experience in Italian cuisine</p>
+      </div>
+
+      <!-- Feature Card -->
+      <div class="bg-gradient-to-br from-blue-500 to-purple-600 text-white rounded-lg shadow-lg p-8">
+        <div class="text-4xl mb-4">⭐</div>
+        <h3 class="text-2xl font-bold mb-3">Premium Service</h3>
+        <p class="text-blue-100">Enjoy our exclusive members-only benefits and priority seating.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

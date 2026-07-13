@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile-First Text Sizing - Day 9 Example</title>
+    <style>
+        /*
+        MOBILE-FIRST APPROACH: Start with mobile styles, then add larger screens
+        This is like Instagram designing for phones FIRST, then adding desktop features
+
+        WHY? 60%+ of restaurant website traffic is from phones!
+        */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        /* MOBILE STYLES (default - no media query needed) */
+        /* These styles work for screens 375px and smaller (most phones) */
+
+        h1 {
+            /* rem = "root em" - relative to root font size (16px default) */
+            /* 1.75rem = 1.75 × 16px = 28px on mobile */
+            font-size: 1.75rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            /* 1.25rem = 1.25 × 16px = 20px on mobile */
+            font-size: 1.25rem;
+            color: #34495e;
+            margin-bottom: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        p {
+            /* 1rem = 1 × 16px = 16px on mobile */
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        .restaurant-name {
+            background-color: #3498db;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .menu-item {
+            background-color: white;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .price {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /*
+        TABLET BREAKPOINT: min-width means "screens 768px and LARGER"
+        This adds to (doesn't replace) the mobile styles above
+        */
+        @media (min-width: 768px) {
+            h1 {
+                /* 2.5rem = 2.5 × 16px = 40px on tablet/desktop */
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                /* 1.75rem = 1.75 × 16px = 28px on tablet/desktop */
+                font-size: 1.75rem;
+            }
+
+            p {
+                /* 1.125rem = 1.125 × 16px = 18px on tablet/desktop */
+                font-size: 1.125rem;
+            }
+
+            .restaurant-name {
+                padding: 1.5rem;
+            }
+
+            .menu-item {
+                padding: 1.5rem;
+            }
+        }
+
+        /*
+        DESKTOP BREAKPOINT: Even larger screens get even bigger text
+        */
+        @media (min-width: 1024px) {
+            h1 {
+                /* 3rem = 3 × 16px = 48px on large desktop */
+                font-size: 3rem;
+            }
+
+            h2 {
+                /* 2rem = 2 × 16px = 32px on large desktop */
+                font-size: 2rem;
+            }
+
+            body {
+                max-width: 1200px;
+                margin: 0 auto; /* Center the content */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="restaurant-name">
+        <h1>Coastal Seafood Bistro</h1>
+    </div>
+
+    <p>Welcome to our restaurant! Our text sizes change based on your screen size. Try resizing your browser window to see the text grow and shrink.</p>
+
+    <h2>Today's Specials</h2>
+
+    <div class="menu-item">
+        <h3>Grilled Salmon</h3>
+        <p>Fresh Atlantic salmon with lemon butter sauce, served with seasonal vegetables.</p>
+        <p class="price">$24.99</p>
+    </div>
+
+    <div class="menu-item">
+        <h3>Lobster Bisque</h3>
+        <p>Creamy lobster soup with a hint of sherry and fresh herbs.</p>
+        <p class="price">$12.99</p>
+    </div>
+
+    <div class="menu-item">
+        <h3>Crab Cakes</h3>
+        <p>Maryland-style crab cakes with remoulade sauce and coleslaw.</p>
+        <p class="price">$18.99</p>
+    </div>
+
+    <h2>Why Use rem Units?</h2>
+    <p><strong>rem units are responsive-friendly!</strong> They scale proportionally, making your design flexible. If a user increases their browser's default font size (for accessibility), rem units respect that change.</p>
+
+    <p><strong>Mobile-First Approach:</strong> We start with smaller text for phones, then increase it for tablets and desktops. This ensures our site loads fast on mobile and looks great everywhere!</p>
+
+    <!-- STUDENT EXERCISE: Try changing the breakpoint values (768px, 1024px)
+         to see how it affects when the text sizes change! -->
+</body>
+</html>

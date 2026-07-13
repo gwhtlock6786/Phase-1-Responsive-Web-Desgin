@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEFORE Optimization - Slow Loading Restaurant Menu</title>
+    <style>
+        /* Basic styling - not the performance problem */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .menu-item {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .menu-item img {
+            /* PROBLEM: No size specified, browser has to wait to know dimensions */
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .menu-item-content {
+            padding: 1.5rem;
+        }
+
+        .menu-item h3 {
+            color: #e74c3c;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            color: #27ae60;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .warning-box h2 {
+            color: #856404;
+            margin-bottom: 1rem;
+        }
+
+        .warning-box ul {
+            margin-left: 2rem;
+            color: #856404;
+        }
+
+        .warning-box li {
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🍕 Tony's Italian Restaurant</h1>
+        <p>BEFORE Optimization - This Page is SLOW! ⚠️</p>
+    </header>
+
+    <div class="container">
+        <div class="warning-box">
+            <h2>⚠️ Performance Problems on This Page:</h2>
+            <ul>
+                <li><strong>HUGE IMAGE FILES:</strong> Each photo is 2-5MB (should be under 200KB)</li>
+                <li><strong>WRONG FORMAT:</strong> Using large PNG files instead of optimized JPEG/WebP</li>
+                <li><strong>NO LAZY LOADING:</strong> All images load at once, even ones you can't see</li>
+                <li><strong>NO SIZE ATTRIBUTES:</strong> Browser doesn't know dimensions until image loads (causes layout shift)</li>
+                <li><strong>NO COMPRESSION:</strong> Images straight from camera, not optimized for web</li>
+            </ul>
+            <p><strong>Result:</strong> Page takes 10-20 seconds to load = customers leave!</p>
+            <p><strong>What You'd Do:</strong> Use placeholder images here to simulate large files. In real scenario, these would be 2-5MB photos.</p>
+        </div>
+
+        <h2>Our Menu</h2>
+        <div class="menu-grid">
+            <!-- PROBLEM: These images would be HUGE in real scenario (2-5MB each) -->
+            <!-- For learning purposes, imagine these are large unoptimized files -->
+
+            <div class="menu-item">
+                <!-- PROBLEM: No width/height attributes = layout shift when image loads -->
+                <img src="https://via.placeholder.com/800x600/e74c3c/ffffff?text=Margherita+Pizza+%282.5MB%29"
+                     alt="Margherita Pizza">
+                <div class="menu-item-content">
+                    <h3>Margherita Pizza</h3>
+                    <p>Fresh mozzarella, tomato sauce, basil, olive oil</p>
+                    <p class="price">$14.99</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/800x600/3498db/ffffff?text=Seafood+Pasta+%283.2MB%29"
+                     alt="Seafood Pasta">
+                <div class="menu-item-content">
+                    <h3>Seafood Linguine</h3>
+                    <p>Fresh clams, mussels, shrimp in white wine sauce</p>
+                    <p class="price">$22.99</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/800x600/2ecc71/ffffff?text=Caesar+Salad+%282.8MB%29"
+                     alt="Caesar Salad">
+                <div class="menu-item-content">
+                    <h3>Classic Caesar Salad</h3>
+                    <p>Romaine lettuce, parmesan, croutons, house-made dressing</p>
+                    <p class="price">$9.99</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/800x600/f39c12/ffffff?text=Chicken+Parm+%284.1MB%29"
+                     alt="Chicken Parmesan">
+                <div class="menu-item-content">
+                    <h3>Chicken Parmesan</h3>
+                    <p>Breaded chicken, marinara sauce, melted mozzarella</p>
+                    <p class="price">$18.99</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/800x600/9b59b6/ffffff?text=Tiramisu+%282.3MB%29"
+                     alt="Tiramisu">
+                <div class="menu-item-content">
+                    <h3>Classic Tiramisu</h3>
+                    <p>Espresso-soaked ladyfingers, mascarpone cream, cocoa</p>
+                    <p class="price">$7.99</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/800x600/e67e22/ffffff?text=Lasagna+%283.5MB%29"
+                     alt="Lasagna">
+                <div class="menu-item-content">
+                    <h3>Homemade Lasagna</h3>
+                    <p>Layers of pasta, meat sauce, ricotta, mozzarella</p>
+                    <p class="price">$16.99</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="warning-box" style="margin-top: 3rem;">
+            <h2>📊 Performance Impact:</h2>
+            <ul>
+                <li><strong>Total Page Size:</strong> ~18MB (should be under 2MB)</li>
+                <li><strong>Load Time:</strong> 10-20 seconds on average connection</li>
+                <li><strong>Mobile Data Cost:</strong> Uses customer's entire daily data allowance</li>
+                <li><strong>Bounce Rate:</strong> 50%+ of visitors leave before page loads</li>
+                <li><strong>Google Ranking:</strong> Penalized for slow speed</li>
+            </ul>
+            <p><strong>Real World:</strong> A restaurant losing 50% of customers because menu loads too slowly!</p>
+        </div>
+    </div>
+
+    <!--
+    TEACHING NOTES:
+    =============
+
+    This page demonstrates WHAT NOT TO DO:
+
+    1. LARGE FILE SIZES
+       - Problem: 2-5MB images straight from camera
+       - Impact: Takes 10-20 seconds to load
+       - Solution: Compress to under 200KB each
+
+    2. WRONG FORMAT
+       - Problem: Using PNG for photos (huge files)
+       - Impact: PNG is for graphics, not photos
+       - Solution: Use JPEG (or WebP with fallback)
+
+    3. NO LAZY LOADING
+       - Problem: All images load immediately
+       - Impact: Wastes bandwidth on images user can't see
+       - Solution: Add loading="lazy" attribute
+
+    4. NO SIZE ATTRIBUTES
+       - Problem: Browser doesn't know dimensions
+       - Impact: Page jumps around as images load (bad UX)
+       - Solution: Add width and height attributes
+
+    5. NO COMPRESSION
+       - Problem: Full quality not needed for web
+       - Impact: Unnecessarily large files
+       - Solution: Compress to 60-80% quality (looks same, way smaller)
+
+    REAL-WORLD ANALOGY:
+    If this was a physical restaurant menu, it would be like:
+    - Printing menu on huge poster boards instead of paper
+    - Making customers carry all 20 pages at once
+    - Using highest quality glossy prints when basic prints work fine
+
+    CUSTOMER IMPACT:
+    - 53% of mobile users leave if page takes over 3 seconds
+    - Each 1 second delay = 7% reduction in conversions
+    - Slow site = lost sales, especially on mobile
+
+    See 02-after-optimization.html for the FIXED version!
+    -->
+</body>
+</html>

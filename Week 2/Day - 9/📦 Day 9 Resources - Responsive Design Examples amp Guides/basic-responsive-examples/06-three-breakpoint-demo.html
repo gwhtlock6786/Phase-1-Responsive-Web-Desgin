@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Three Breakpoint Demo - Day 9 Example</title>
+    <style>
+        /*
+        THREE BREAKPOINT STRATEGY
+        Most common responsive design approach for restaurants:
+
+        📱 MOBILE: 0-767px (phones)
+        💻 TABLET: 768-1023px (tablets, small laptops)
+        🖥️ DESKTOP: 1024px+ (laptops, desktops)
+
+        WHY THESE NUMBERS?
+        768px = iPad vertical (most common tablet breakpoint)
+        1024px = iPad horizontal / small laptop (desktop breakpoint)
+
+        ANALOGY: McDonald's app has different layouts for:
+        - Phone: Big buttons, one column
+        - Tablet: Two columns, medium buttons
+        - Desktop: Full menu visible, multiple columns
+        */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ecf0f1;
+        }
+
+        /* ==========================================
+           📱 MOBILE STYLES (0-767px)
+           DEFAULT - No media query needed
+           ========================================== */
+
+        .breakpoint-indicator {
+            background-color: #e74c3c;
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .breakpoint-indicator::before {
+            content: "📱 MOBILE (< 768px)";
+        }
+
+        .container {
+            padding: 1rem;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1rem;
+        }
+
+        /* Mobile: Grid shows 1 column */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Mobile: Info boxes stack vertically */
+        .info-boxes {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-box {
+            background-color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+
+        /* Mobile: Features list simple */
+        .features {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .features h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .feature-item {
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .feature-item h4 {
+            color: #3498db;
+            margin-bottom: 0.3rem;
+        }
+
+        /* ==========================================
+           💻 TABLET STYLES (768px - 1023px)
+           ========================================== */
+        @media (min-width: 768px) {
+            .breakpoint-indicator {
+                background-color: #3498db;
+            }
+
+            .breakpoint-indicator::before {
+                content: "💻 TABLET (768px - 1023px)";
+            }
+
+            .container {
+                padding: 2rem;
+            }
+
+            .hero {
+                padding: 3rem 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            /* Tablet: Grid shows 2 columns */
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            /* Tablet: Info boxes side by side */
+            .info-boxes {
+                flex-direction: row;
+            }
+
+            /* Tablet: Features in two columns */
+            .features {
+                padding: 2rem;
+            }
+
+            .features h2 {
+                font-size: 2rem;
+            }
+
+            .feature-list {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+        }
+
+        /* ==========================================
+           🖥️ DESKTOP STYLES (1024px+)
+           ========================================== */
+        @media (min-width: 1024px) {
+            .breakpoint-indicator {
+                background-color: #2ecc71;
+            }
+
+            .breakpoint-indicator::before {
+                content: "🖥️ DESKTOP (≥ 1024px)";
+            }
+
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 2rem;
+            }
+
+            .hero {
+                padding: 4rem 3rem;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero p {
+                font-size: 1.3rem;
+            }
+
+            /* Desktop: Grid shows 3 columns */
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+            }
+
+            /* Desktop: Features in three columns */
+            .feature-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Comparison table */
+        .comparison-table {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .comparison-table h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <!-- Breakpoint indicator - changes color based on screen size -->
+    <div class="breakpoint-indicator"></div>
+
+    <div class="container">
+        <!-- Hero section -->
+        <div class="hero">
+            <h1>Coastal Seafood Bistro</h1>
+            <p>Resize your browser to see how this page adapts to different screen sizes!</p>
+        </div>
+
+        <!-- Grid demonstration -->
+        <h2 style="color: #2c3e50; margin-bottom: 1rem; text-align: center;">
+            Our Specialties (Watch the columns change!)
+        </h2>
+
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">🦞</div>
+                <h3>Fresh Seafood</h3>
+                <p>Locally sourced, delivered daily from the coast</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">👨‍🍳</div>
+                <h3>Expert Chefs</h3>
+                <p>Award-winning culinary team with 20+ years experience</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🌊</div>
+                <h3>Ocean View</h3>
+                <p>Stunning waterfront dining experience</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🍷</div>
+                <h3>Fine Wines</h3>
+                <p>Curated selection of local and imported wines</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🎵</div>
+                <h3>Live Music</h3>
+                <p>Weekend jazz performances in our lounge</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🎉</div>
+                <h3>Private Events</h3>
+                <p>Host your special occasions in our banquet hall</p>
+            </div>
+        </div>
+
+        <!-- Info boxes -->
+        <div class="info-boxes">
+            <div class="info-box" style="flex: 1;">
+                <h3 style="color: #e74c3c; margin-bottom: 0.5rem;">📱 Mobile View</h3>
+                <p>Single column, easy scrolling, big touch targets for phones</p>
+            </div>
+
+            <div class="info-box" style="flex: 1;">
+                <h3 style="color: #3498db; margin-bottom: 0.5rem;">💻 Tablet View</h3>
+                <p>Two columns, balanced layout, optimized for medium screens</p>
+            </div>
+
+            <div class="info-box" style="flex: 1;">
+                <h3 style="color: #2ecc71; margin-bottom: 0.5rem;">🖥️ Desktop View</h3>
+                <p>Three columns, full features, maximum content visible</p>
+            </div>
+        </div>
+
+        <!-- Features section -->
+        <div class="features">
+            <h2>How Our Layout Changes</h2>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <h4>Grid Columns</h4>
+                    <p><strong>Mobile:</strong> 1 column</p>
+                    <p><strong>Tablet:</strong> 2 columns</p>
+                    <p><strong>Desktop:</strong> 3 columns</p>
+                </div>
+
+                <div class="feature-item">
+                    <h4>Spacing</h4>
+                    <p><strong>Mobile:</strong> 1rem gap</p>
+                    <p><strong>Tablet:</strong> 1.5rem gap</p>
+                    <p><strong>Desktop:</strong> 2rem gap</p>
+                </div>
+
+                <div class="feature-item">
+                    <h4>Text Sizing</h4>
+                    <p><strong>Mobile:</strong> 1.8rem heading</p>
+                    <p><strong>Tablet:</strong> 2.5rem heading</p>
+                    <p><strong>Desktop:</strong> 3rem heading</p>
+                </div>
+
+                <div class="feature-item">
+                    <h4>Container</h4>
+                    <p><strong>Mobile:</strong> Full width</p>
+                    <p><strong>Tablet:</strong> Full width</p>
+                    <p><strong>Desktop:</strong> Max 1200px, centered</p>
+                </div>
+
+                <div class="feature-item">
+                    <h4>Padding</h4>
+                    <p><strong>Mobile:</strong> 1rem</p>
+                    <p><strong>Tablet:</strong> 2rem</p>
+                    <p><strong>Desktop:</strong> 2rem with max-width</p>
+                </div>
+
+                <div class="feature-item">
+                    <h4>Info Boxes</h4>
+                    <p><strong>Mobile:</strong> Stacked vertically</p>
+                    <p><strong>Tablet:</strong> Side by side (row)</p>
+                    <p><strong>Desktop:</strong> Side by side (row)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison table -->
+        <div class="comparison-table">
+            <h2>Breakpoint Strategy Summary</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Breakpoint</th>
+                        <th>Screen Width</th>
+                        <th>Devices</th>
+                        <th>Layout Strategy</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background-color: #ffe6e6;">
+                        <td><strong>📱 Mobile</strong></td>
+                        <td>0 - 767px</td>
+                        <td>Phones (iPhone, Android)</td>
+                        <td>Single column, vertical stacking, large touch targets</td>
+                    </tr>
+                    <tr style="background-color: #e6f2ff;">
+                        <td><strong>💻 Tablet</strong></td>
+                        <td>768px - 1023px</td>
+                        <td>Tablets (iPad, Galaxy Tab)</td>
+                        <td>Two columns, horizontal navigation, sidebar appears</td>
+                    </tr>
+                    <tr style="background-color: #e6ffe6;">
+                        <td><strong>🖥️ Desktop</strong></td>
+                        <td>1024px+</td>
+                        <td>Laptops, Desktops</td>
+                        <td>Three+ columns, max-width container, full features</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Code example -->
+        <div style="background-color: #2c3e50; color: white; padding: 2rem; border-radius: 8px; margin-top: 1rem;">
+            <h2 style="margin-bottom: 1rem;">The CSS Pattern</h2>
+            <pre style="background-color: rgba(0,0,0,0.3); padding: 1rem; border-radius: 5px; overflow-x: auto; line-height: 1.6;">
+<code>/* 📱 MOBILE (default - no media query) */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr; /* 1 column */
+  gap: 1rem;
+}
+
+/* 💻 TABLET (768px and up) */
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns */
+    gap: 1.5rem;
+  }
+}
+
+/* 🖥️ DESKTOP (1024px and up) */
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr); /* 3 columns */
+    gap: 2rem;
+  }
+}</code></pre>
+        </div>
+
+        <!-- Student exercise -->
+        <div style="background-color: #fff3cd; border: 3px solid #ffc107; padding: 2rem; border-radius: 8px; margin-top: 1rem;">
+            <h2 style="color: #856404; margin-bottom: 1rem;">🎓 Student Challenge</h2>
+            <p style="margin-bottom: 1rem; line-height: 1.6;"><strong>Task:</strong> Add a fourth breakpoint at 1440px for large desktop monitors!</p>
+            <ol style="margin-left: 2rem; line-height: 1.8;">
+                <li>Change the indicator to show "🖥️ LARGE DESKTOP (≥ 1440px)" in purple (#9b59b6)</li>
+                <li>Make the grid show 4 columns instead of 3</li>
+                <li>Increase the hero heading to 3.5rem</li>
+                <li>Increase the gap to 2.5rem</li>
+            </ol>
+            <p style="margin-top: 1rem; padding: 1rem; background-color: white; border-radius: 5px;">
+                <strong>💡 Hint:</strong> Add a new @media query with min-width: 1440px and copy the pattern from the 1024px breakpoint!
+            </p>
+        </div>
+    </div>
+
+    <!--
+    KEY LEARNING POINTS:
+
+    1. THREE STANDARD BREAKPOINTS:
+       - 768px: Tablet (most common tablet width)
+       - 1024px: Desktop (laptop/desktop transition)
+       - Optional: 1440px for large desktops
+
+    2. MOBILE-FIRST APPROACH:
+       - Start with mobile (no media query)
+       - Add tablet styles at 768px
+       - Add desktop styles at 1024px
+
+    3. COMMON CHANGES AT EACH BREAKPOINT:
+       - Grid columns increase (1 → 2 → 3)
+       - Text sizes increase
+       - Spacing increases
+       - Container gets max-width on desktop
+
+    4. TESTING:
+       - Test at 375px (iPhone), 768px (iPad), 1024px+ (laptop)
+       - Use Chrome DevTools to simulate different devices
+       - Manually resize browser to see transitions
+
+    REAL-WORLD EXAMPLE:
+    UberEats, DoorDash, and restaurant websites ALL use this pattern!
+    -->
+</body>
+</html>

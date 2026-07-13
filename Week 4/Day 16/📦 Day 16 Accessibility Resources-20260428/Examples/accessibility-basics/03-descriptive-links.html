@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descriptive Link Text - Restaurant Website</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            line-height: 1.8;
+        }
+        .bad { background: #ffebee; padding: 1.5rem; border-left: 4px solid #c62828; margin: 2rem 0; }
+        .good { background: #e8f5e9; padding: 1.5rem; border-left: 4px solid #2e7d32; margin: 2rem 0; }
+        .example { background: #f5f5f5; padding: 1rem; border-radius: 4px; margin: 1rem 0; }
+        h1 { color: #1976d2; }
+        h2 { color: #388e3c; margin-top: 2rem; }
+        h3 { color: #f57c00; }
+        code { background: #f5f5f5; padding: 0.2rem 0.4rem; border-radius: 3px; font-family: 'Courier New', monospace; }
+    </style>
+</head>
+<body>
+    <!--
+    WHY DESCRIPTIVE LINK TEXT MATTERS:
+
+    When screen reader users navigate websites, they often:
+    1. List all links on the page (pulls links out of context)
+    2. Tab through links sequentially
+    3. Search for specific links by name
+
+    RESTAURANT ANALOGY:
+    Imagine a waiter saying:
+    ❌ "Click here for that"
+    ✅ "Click here to view our full dinner menu"
+
+    The second tells you EXACTLY what you'll get!
+
+    BAD LINK TEXT = Vague directions
+    GOOD LINK TEXT = Clear, specific directions
+    -->
+
+    <h1>Joe's Pizza - Menu and Catering</h1>
+
+    <h2>❌ BAD EXAMPLES (Vague, Non-Descriptive)</h2>
+
+    <div class="bad">
+        <h3>Example 1: "Click Here"</h3>
+        <div class="example">
+            <p>Want to see our menu? <a href="menu.html">Click here</a>.</p>
+        </div>
+        <p><strong>Problem:</strong> Screen reader announces "Link: Click here" - tells you NOTHING about destination</p>
+        <p><strong>Out of context:</strong> User lists all links, sees 10 "Click here" links - which is which?</p>
+    </div>
+
+    <div class="bad">
+        <h3>Example 2: "Read More" (Multiple Times)</h3>
+        <div class="example">
+            <p>Our margherita pizza uses fresh mozzarella. <a href="margherita.html">Read more</a></p>
+            <p>Our pepperoni pizza is a customer favorite. <a href="pepperoni.html">Read more</a></p>
+            <p>Our veggie pizza is loaded with vegetables. <a href="veggie.html">Read more</a></p>
+        </div>
+        <p><strong>Problem:</strong> Three identical "Read more" links - screen reader user can't tell them apart</p>
+    </div>
+
+    <div class="bad">
+        <h3>Example 3: URL as Link Text</h3>
+        <div class="example">
+            <p>Visit our website at <a href="https://www.joespizza.com/menu">https://www.joespizza.com/menu</a> for the full menu.</p>
+        </div>
+        <p><strong>Problem:</strong> Screen reader reads entire URL character by character: "Link: H T T P S colon slash slash W W W dot J O E S P I Z Z A dot com slash menu"</p>
+        <p><strong>Also:</strong> Long URLs look ugly and are hard to click on mobile</p>
+    </div>
+
+    <div class="bad">
+        <h3>Example 4: "Here" Links</h3>
+        <div class="example">
+            <p>Our catering menu is available <a href="catering.html">here</a>.</p>
+        </div>
+        <p><strong>Problem:</strong> "Here" means nothing out of context (like "click here")</p>
+    </div>
+
+    <h2>✅ GOOD EXAMPLES (Descriptive, Specific)</h2>
+
+    <div class="good">
+        <h3>Example 1: Describe the Destination</h3>
+        <div class="example">
+            <p>Want to see our menu? <a href="menu.html">View our complete dinner menu with prices</a>.</p>
+        </div>
+        <p><strong>Why This Works:</strong> Screen reader announces "Link: View our complete dinner menu with prices"</p>
+        <p><strong>User knows:</strong> They'll see the full menu and prices before clicking</p>
+    </div>
+
+    <div class="good">
+        <h3>Example 2: Unique, Specific Descriptions</h3>
+        <div class="example">
+            <p>Our margherita pizza uses fresh mozzarella. <a href="margherita.html">Learn more about our Margherita pizza</a></p>
+            <p>Our pepperoni pizza is a customer favorite. <a href="pepperoni.html">See why Pepperoni pizza is #1 seller</a></p>
+            <p>Our veggie pizza is loaded with vegetables. <a href="veggie.html">Explore our healthy Veggie pizza options</a></p>
+        </div>
+        <p><strong>Why This Works:</strong> Each link is unique and describes specific content</p>
+        <p><strong>Bonus:</strong> Good for SEO too!</p>
+    </div>
+
+    <div class="good">
+        <h3>Example 3: Descriptive Text Instead of URL</h3>
+        <div class="example">
+            <p>Visit <a href="https://www.joespizza.com/menu">Joe's Pizza full menu page</a> for all our offerings.</p>
+        </div>
+        <p><strong>Why This Works:</strong> Screen reader says "Link: Joe's Pizza full menu page" - clear and concise</p>
+    </div>
+
+    <div class="good">
+        <h3>Example 4: Link Text Describes Action and Destination</h3>
+        <div class="example">
+            <p>Planning an event? <a href="catering.html">Request a catering quote for your party</a>.</p>
+        </div>
+        <p><strong>Why This Works:</strong> User knows they'll request a quote AND it's for catering</p>
+    </div>
+
+    <h2>🎯 REAL-WORLD EXAMPLE: Restaurant Ordering</h2>
+
+    <section class="example">
+        <h3>Joe's Pizza - Order Online</h3>
+
+        <p>Welcome to Joe's Pizza! We offer dine-in, takeout, and delivery.</p>
+
+        <div class="good">
+            <h4>✅ GOOD: Descriptive Links</h4>
+            <p><a href="menu.html">Browse our full menu with photos and prices</a></p>
+            <p><a href="order-online.html">Order pizza online for delivery or pickup</a></p>
+            <p><a href="catering.html">Request catering services for your event</a></p>
+            <p><a href="locations.html">Find Joe's Pizza locations and hours near you</a></p>
+            <p><a href="about.html">Learn about Joe's Pizza history and values</a></p>
+        </div>
+
+        <div class="bad">
+            <h4>❌ BAD: Vague Links</h4>
+            <p><a href="menu.html">Click here</a> for the menu</p>
+            <p><a href="order-online.html">Order now</a> (order what? where?)</p>
+            <p><a href="catering.html">More info</a> (info about what?)</p>
+            <p><a href="locations.html">Here</a> for locations</p>
+            <p><a href="about.html">Read more</a></p>
+        </div>
+    </section>
+
+    <h2>📏 LINK TEXT BEST PRACTICES</h2>
+
+    <ol>
+        <li><strong>Make link text descriptive</strong> - User should know destination without surrounding text</li>
+        <li><strong>Keep it concise</strong> - 2-8 words ideal, but be specific</li>
+        <li><strong>Front-load keywords</strong> - Important words first ("Menu" before "See our")</li>
+        <li><strong>Avoid redundancy</strong> - Don't say "link to" or "click here for" (it's obvious it's a link)</li>
+        <li><strong>Make each link unique</strong> - No duplicate "Read more" links</li>
+        <li><strong>Use action words</strong> - View, Explore, Learn, Request, Download, Contact</li>
+        <li><strong>Don't repeat URL</strong> - Hyperlink meaningful text, not the URL itself</li>
+        <li><strong>Indicate file type/size</strong> - "Download menu PDF (2MB)" warns users</li>
+    </ol>
+
+    <h2>🧪 TESTING YOUR LINK TEXT</h2>
+
+    <div class="example">
+        <h3>Method 1: The "Out of Context" Test</h3>
+        <p>Read just your link text, ignoring surrounding sentences:</p>
+        <ul>
+            <li>"Click here" - What am I clicking?</li>
+            <li>"View complete menu" - Clear!</li>
+            <li>"More" - More what?</li>
+            <li>"Request catering quote" - Clear!</li>
+        </ul>
+        <p><strong>If link text makes sense alone, it's good!</strong></p>
+    </div>
+
+    <div class="example">
+        <h3>Method 2: Screen Reader Link List</h3>
+        <ol>
+            <li>Open your page in Chrome</li>
+            <li>Right-click → Inspect → Accessibility tab</li>
+            <li>Look at link announcements</li>
+            <li>Are they clear and unique?</li>
+        </ol>
+    </div>
+
+    <div class="example">
+        <h3>Method 3: Lighthouse Audit</h3>
+        <p>Run Lighthouse accessibility audit and check:</p>
+        <ul>
+            <li>"Links do not have a discernible name" - FAIL means fix needed</li>
+            <li>"Link name" section shows what screen readers announce</li>
+        </ul>
+    </div>
+
+    <h2>🔄 BEFORE & AFTER: Full Restaurant Section</h2>
+
+    <div class="bad">
+        <h3>❌ BEFORE: Poor Link Text</h3>
+        <div class="example">
+            <h4>Welcome to Joe's Pizza</h4>
+            <p>We've been serving authentic New York pizza since 1995. <a href="about.html">Click here</a> to learn more.</p>
+            <p>Check out our menu <a href="menu.html">here</a>.</p>
+            <p>Want to order? <a href="order.html">Click here</a>.</p>
+            <p>Questions? <a href="contact.html">Contact us</a>.</p>
+        </div>
+        <p><strong>Screen reader hears:</strong> "Link: Click here", "Link: here", "Link: Click here", "Link: Contact us"</p>
+        <p><strong>Problem:</strong> Three identical announcements, no context!</p>
+    </div>
+
+    <div class="good">
+        <h3>✅ AFTER: Descriptive Link Text</h3>
+        <div class="example">
+            <h4>Welcome to Joe's Pizza</h4>
+            <p>We've been serving authentic New York pizza since 1995. <a href="about.html">Read about Joe's Pizza history and family recipes</a>.</p>
+            <p><a href="menu.html">Browse our complete menu with prices and photos</a>.</p>
+            <p><a href="order.html">Order pizza online for delivery or pickup</a>.</p>
+            <p><a href="contact.html">Contact Joe's Pizza for questions or feedback</a>.</p>
+        </div>
+        <p><strong>Screen reader hears:</strong> Each link is unique and descriptive!</p>
+    </div>
+
+    <!--
+    RESTAURANT STAFF TRAINING ANALOGY:
+
+    Bad Link Text = Bad Customer Service
+    ❌ "It's over there" (where?)
+    ❌ "The usual" (I'm new here!)
+    ❌ "You know, that thing" (no, I don't!)
+
+    Good Link Text = Excellent Customer Service
+    ✅ "The restrooms are down the hall, first door on the left"
+    ✅ "Our lunch specials run Monday through Friday, 11am to 3pm"
+    ✅ "We have gluten-free crust available for any pizza"
+
+    Train your links like you'd train restaurant staff:
+    Be specific, be helpful, be clear!
+
+    KEYBOARD SHORTCUT FOR TESTING:
+    - Screen reader users press "Insert + F7" (NVDA) or "VO + U" (VoiceOver) to list all links
+    - This pulls links OUT of context
+    - If your links don't make sense in that list, they're not accessible!
+    -->
+
+</body>
+</html>

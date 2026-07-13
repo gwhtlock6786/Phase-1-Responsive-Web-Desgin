@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proper Heading Hierarchy Example</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 20px auto; padding: 20px; line-height: 1.6; }
+    h1 { color: #2c3e50; border-bottom: 3px solid #3498db; }
+    h2 { color: #34495e; border-bottom: 2px solid #95a5a6; margin-top: 30px; }
+    h3 { color: #7f8c8d; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <!-- HEADING HIERARCHY: Think of headings like a restaurant menu outline -->
+
+  <!-- h1 = Menu Title (ONE per page) -->
+  <h1>Downtown Diner Menu</h1>
+
+  <!-- h2 = Major Sections (Appetizers, Entrees, etc.) -->
+  <h2>Breakfast Menu</h2>
+
+  <!-- h3 = Subsections within Breakfast -->
+  <h3>Pancakes & French Toast</h3>
+  <p><strong>Buttermilk Pancakes</strong> - $8.99 | Three fluffy pancakes with syrup and butter</p>
+  <p><strong>Stuffed French Toast</strong> - $10.99 | Cream cheese filled with berry compote</p>
+
+  <h3>Egg Dishes</h3>
+  <p><strong>Classic Omelet</strong> - $9.99 | Three-egg omelet with choice of fillings</p>
+  <p><strong>Eggs Benedict</strong> - $12.99 | Poached eggs on English muffin with hollandaise</p>
+
+  <!-- h2 = Another Major Section -->
+  <h2>Lunch Menu</h2>
+
+  <h3>Sandwiches</h3>
+  <p><strong>Club Sandwich</strong> - $11.99 | Triple-decker with turkey, bacon, lettuce, tomato</p>
+  <p><strong>Reuben</strong> - $12.99 | Corned beef, sauerkraut, Swiss, thousand island on rye</p>
+
+  <h3>Salads</h3>
+  <p><strong>Caesar Salad</strong> - $9.99 | Romaine, parmesan, croutons, Caesar dressing</p>
+  <p><strong>Cobb Salad</strong> - $13.99 | Mixed greens, chicken, bacon, egg, avocado, blue cheese</p>
+
+  <!-- CORRECT HIERARCHY: h1 → h2 → h3 (descending logically, no skipping) -->
+  <!-- WRONG: h1 → h4 (skipped h2 and h3) -->
+  <!-- WRONG: Multiple h1 tags on one page -->
+  <!-- Rule: ONE h1, then h2 for major sections, h3 for subsections, etc. -->
+</body>
+</html>

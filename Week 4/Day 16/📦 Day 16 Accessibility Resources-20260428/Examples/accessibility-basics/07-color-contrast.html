@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Contrast Examples - Joe's Pizza</title>
+    <style>
+        /*
+        TEACHING NOTE: Color contrast is measured as a ratio.
+        WCAG AA requires:
+        - 4.5:1 for normal text
+        - 3:1 for large text (18pt+ or 14pt+ bold)
+        - 3:1 for UI components and graphics
+
+        Use tools like WebAIM Contrast Checker to test colors.
+        */
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 10px;
+        }
+
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .example-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .example-card h2 {
+            margin-top: 0;
+            font-size: 1.2em;
+        }
+
+        .contrast-sample {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .contrast-info {
+            font-size: 0.9em;
+            margin-top: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-left: 3px solid #6c757d;
+        }
+
+        /* ==========================================
+           BAD EXAMPLES - LOW CONTRAST (FAILS WCAG)
+           ========================================== */
+
+        /* Example 1: Light gray on white - Ratio: 1.5:1 - FAILS */
+        .bad-light-gray {
+            background-color: #ffffff;
+            color: #cccccc;
+        }
+
+        /* Example 2: Yellow on white - Ratio: 1.1:1 - FAILS */
+        .bad-yellow {
+            background-color: #ffffff;
+            color: #ffff00;
+        }
+
+        /* Example 3: Light blue on white - Ratio: 2.3:1 - FAILS */
+        .bad-light-blue {
+            background-color: #ffffff;
+            color: #87ceeb;
+        }
+
+        /* Example 4: Orange on yellow - Ratio: 1.8:1 - FAILS */
+        .bad-orange-yellow {
+            background-color: #ffeb3b;
+            color: #ff9800;
+        }
+
+        /* ==========================================
+           GOOD EXAMPLES - SUFFICIENT CONTRAST (PASSES WCAG)
+           ========================================== */
+
+        /* Example 1: Dark gray on white - Ratio: 10.7:1 - PASSES AAA */
+        .good-dark-gray {
+            background-color: #ffffff;
+            color: #333333;
+        }
+
+        /* Example 2: Navy on white - Ratio: 12.6:1 - PASSES AAA */
+        .good-navy {
+            background-color: #ffffff;
+            color: #003366;
+        }
+
+        /* Example 3: Dark blue on light blue - Ratio: 5.2:1 - PASSES AA */
+        .good-blue-combo {
+            background-color: #e3f2fd;
+            color: #1565c0;
+        }
+
+        /* Example 4: White on red (brand colors) - Ratio: 5.7:1 - PASSES AA */
+        .good-brand-colors {
+            background-color: #c62828;
+            color: #ffffff;
+        }
+
+        /* Example 5: Black on yellow - Ratio: 19.6:1 - PASSES AAA */
+        .good-high-contrast {
+            background-color: #ffeb3b;
+            color: #000000;
+        }
+
+        /* ==========================================
+           BUTTONS WITH DIFFERENT CONTRAST LEVELS
+           ========================================== */
+
+        .button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 5px;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        /* Bad button - low contrast */
+        .button-bad {
+            background-color: #ffcccb;
+            color: #ffffff;
+            /* Ratio: 1.3:1 - FAILS */
+        }
+
+        /* Good button - sufficient contrast */
+        .button-good {
+            background-color: #c62828;
+            color: #ffffff;
+            /* Ratio: 5.7:1 - PASSES AA */
+        }
+
+        /* Button with focus state - important for keyboard users */
+        .button-good:focus {
+            outline: 3px solid #1565c0;
+            outline-offset: 2px;
+        }
+
+        /* ==========================================
+           LINK CONTRAST EXAMPLES
+           ========================================== */
+
+        .text-block {
+            padding: 20px;
+            background: white;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        /* Bad link - low contrast with surrounding text */
+        .bad-link {
+            color: #999999;
+            text-decoration: none;
+            /* Ratio with black text: 2.8:1 - FAILS */
+        }
+
+        /* Good link - sufficient contrast AND underlined */
+        .good-link {
+            color: #1565c0;
+            text-decoration: underline;
+            /* Ratio with black text: 5.2:1 - PASSES AA */
+        }
+
+        .good-link:hover {
+            color: #0d47a1;
+            text-decoration: underline;
+        }
+
+        /* ==========================================
+           FORM ELEMENTS WITH PROPER CONTRAST
+           ========================================== */
+
+        .form-group {
+            margin: 15px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #bdc3c7;
+            border-radius: 4px;
+            font-size: 16px;
+            color: #2c3e50;
+            background-color: #ffffff;
+        }
+
+        /* Focus state with good contrast */
+        input[type="text"]:focus,
+        input[type="email"]:focus {
+            outline: none;
+            border-color: #1565c0;
+            box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.25);
+        }
+
+        /* Placeholder text must also have sufficient contrast */
+        input::placeholder {
+            color: #6c757d;
+            /* Ratio: 4.6:1 - PASSES AA */
+        }
+
+        /* ==========================================
+           TESTING TOOLS REFERENCE
+           ========================================== */
+
+        .tools-section {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 4px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+
+        .tools-section h2 {
+            color: #856404;
+            margin-top: 0;
+        }
+
+        .tool-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tool-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #ffeaa7;
+        }
+
+        .tool-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* ==========================================
+           REAL-WORLD EXAMPLE: Joe's Pizza Menu
+           ========================================== */
+
+        .menu-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+
+        /* Bad menu item - low contrast */
+        .menu-item-bad {
+            background-color: #ffebee;
+            color: #ffcdd2;
+            /* Text on background: 1.8:1 - FAILS */
+        }
+
+        /* Good menu item - sufficient contrast */
+        .menu-item-good {
+            background-color: #ffebee;
+            color: #c62828;
+            /* Text on background: 6.4:1 - PASSES AA */
+        }
+
+        .price {
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        /* ==========================================
+           STATUS MESSAGES WITH PROPER CONTRAST
+           ========================================== */
+
+        .status-message {
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+            border-left: 4px solid;
+        }
+
+        /* Success message - good contrast */
+        .status-success {
+            background-color: #d4edda;
+            color: #155724;
+            border-color: #28a745;
+            /* Text on background: 8.3:1 - PASSES AAA */
+        }
+
+        /* Error message - good contrast */
+        .status-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-color: #dc3545;
+            /* Text on background: 9.7:1 - PASSES AAA */
+        }
+
+        /* Warning message - good contrast */
+        .status-warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border-color: #ffc107;
+            /* Text on background: 7.2:1 - PASSES AAA */
+        }
+
+        /* Info message - good contrast */
+        .status-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border-color: #17a2b8;
+            /* Text on background: 8.9:1 - PASSES AAA */
+        }
+    </style>
+</head>
+<body>
+    <h1>Color Contrast Examples - Joe's Pizza</h1>
+
+    <div class="tools-section">
+        <h2>How to Test Color Contrast</h2>
+        <p><strong>WCAG Requirements:</strong></p>
+        <ul>
+            <li><strong>Level AA (Minimum):</strong> 4.5:1 for normal text, 3:1 for large text</li>
+            <li><strong>Level AAA (Enhanced):</strong> 7:1 for normal text, 4.5:1 for large text</li>
+        </ul>
+        <p><strong>Testing Tools:</strong></p>
+        <ul class="tool-list">
+            <li><strong>WebAIM Contrast Checker:</strong> webaim.org/resources/contrastchecker</li>
+            <li><strong>Chrome DevTools:</strong> Right-click → Inspect → Elements → Color picker shows contrast ratio</li>
+            <li><strong>Lighthouse:</strong> Built into Chrome DevTools (Audits tab)</li>
+            <li><strong>Color Oracle:</strong> Simulates different types of color blindness</li>
+        </ul>
+    </div>
+
+    <h2>Bad Examples (Fail WCAG)</h2>
+    <div class="example-grid">
+        <div class="example-card">
+            <h2>Light Gray on White</h2>
+            <div class="contrast-sample bad-light-gray">
+                This text is very hard to read! Order our Margherita Pizza today!
+            </div>
+            <div class="contrast-info">
+                <strong>❌ FAILS:</strong> Contrast ratio 1.5:1<br>
+                Needs 4.5:1 minimum<br>
+                Colors: #cccccc on #ffffff
+            </div>
+        </div>
+
+        <div class="example-card">
+            <h2>Yellow on White</h2>
+            <div class="contrast-sample bad-yellow">
+                Almost impossible to read! Try our Pepperoni Pizza!
+            </div>
+            <div class="contrast-info">
+                <strong>❌ FAILS:</strong> Contrast ratio 1.1:1<br>
+                Needs 4.5:1 minimum<br>
+                Colors: #ffff00 on #ffffff
+            </div>
+        </div>
+
+        <div class="example-card">
+            <h2>Light Blue on White</h2>
+            <div class="contrast-sample bad-light-blue">
+                Very difficult to read! Check out our daily specials!
+            </div>
+            <div class="contrast-info">
+                <strong>❌ FAILS:</strong> Contrast ratio 2.3:1<br>
+                Needs 4.5:1 minimum<br>
+                Colors: #87ceeb on #ffffff
+            </div>
+        </div>
+
+        <div class="example-card">
+            <h2>Orange on Yellow</h2>
+            <div class="contrast-sample bad-orange-yellow">
+                Bright but unreadable! Hot and fresh pizza delivery!
+            </div>
+            <div class="contrast-info">
+                <strong>❌ FAILS:</strong> Contrast ratio 1.8:1<br>
+                Needs 4.5:1 minimum<br>
+                Colors: #ff9800 on #ffeb3b
+            </div>
+        </div>
+    </div>
+
+    <h2>Good Examples (Pass WCAG AA or AAA)</h2>
+    <div class="example-grid">
+        <div class="example-card">
+            <h2>Dark Gray on White</h2>
+            <div class="contrast-sample good-dark-gray">
+                Easy to read! Order our delicious Margherita Pizza today!
+            </div>
+            <div class="contrast-info">
+                <strong>✅ PASSES AAA:</strong> Contrast ratio 10.7:1<br>
+                Exceeds 7:1 requirement<br>
+                Colors: #333333 on #ffffff
+            </div>
+        </div>
+
+        <div class="example-card">
+            <h2>Navy on White</h2>
+            <div class="contrast-sample good-navy">
+                Very clear! Try our famous Pepperoni Pizza!
+            </div>
+            <div class="contrast-info">
+                <strong>✅ PASSES AAA:</strong> Contrast ratio 12.6:1<br>
+                Exceeds 7:1 requirement<br>
+                Colors: #003366 on #ffffff
+            </div>
+        </div>
+
+        <div class="example-card">
+            <h2>Dark Blue on Light Blue</h2>
+            <div class="contrast-sample good-blue-combo">
+                Readable and styled! Check out our daily specials!
+            </div>
+            <div class="contrast-info">
+                <strong>✅ PASSES AA:</strong> Contrast ratio 5.2:1<br>
+                Exceeds 4.5:1 requirement<br>
+                Colors: #1565c0 on #e3f2fd
+            </div>
+        </div>
+
+        <div class="example-card">
+            <h2>White on Red (Brand Colors)</h2>
+            <div class="contrast-sample good-brand-colors">
+                Joe's Pizza brand colors with proper contrast!
+            </div>
+            <div class="contrast-info">
+                <strong>✅ PASSES AA:</strong> Contrast ratio 5.7:1<br>
+                Exceeds 4.5:1 requirement<br>
+                Colors: #ffffff on #c62828
+            </div>
+        </div>
+
+        <div class="example-card">
+            <h2>Black on Yellow (Maximum Contrast)</h2>
+            <div class="contrast-sample good-high-contrast">
+                Highest readability! Special offer: Buy 2 pizzas, get 1 free!
+            </div>
+            <div class="contrast-info">
+                <strong>✅ PASSES AAA:</strong> Contrast ratio 19.6:1<br>
+                Exceeds 7:1 requirement<br>
+                Colors: #000000 on #ffeb3b
+            </div>
+        </div>
+    </div>
+
+    <h2>Button Contrast Comparison</h2>
+    <div class="example-card">
+        <h2>Call-to-Action Buttons</h2>
+        <p>Compare these two "Order Now" buttons:</p>
+
+        <button class="button button-bad">Order Now (Bad Contrast)</button>
+        <p style="color: #6c757d; font-size: 0.9em;">
+            ❌ Light pink (#ffcccb) on white text - Ratio: 1.3:1 - Users can barely see this button!
+        </p>
+
+        <button class="button button-good">Order Now (Good Contrast)</button>
+        <p style="color: #6c757d; font-size: 0.9em;">
+            ✅ Dark red (#c62828) on white text - Ratio: 5.7:1 - Clear and accessible!<br>
+            Also has visible focus outline for keyboard users.
+        </p>
+    </div>
+
+    <h2>Link Contrast Examples</h2>
+    <div class="text-block">
+        <p>
+            <strong>Bad link example:</strong>
+            Visit our <a href="#" class="bad-link">menu page</a> to see all our pizzas.
+            <!-- This link has low contrast AND no underline - users might not notice it's a link -->
+        </p>
+        <p style="color: #6c757d; font-size: 0.9em;">
+            ❌ Gray link without underline - hard to distinguish from regular text
+        </p>
+
+        <p>
+            <strong>Good link example:</strong>
+            Visit our <a href="#" class="good-link">menu page</a> to see all our pizzas.
+            <!-- This link has good contrast AND is underlined - clearly identifiable -->
+        </p>
+        <p style="color: #6c757d; font-size: 0.9em;">
+            ✅ Blue underlined link - clear contrast and obviously clickable
+        </p>
+    </div>
+
+    <h2>Form Input Contrast</h2>
+    <div class="example-card">
+        <form>
+            <div class="form-group">
+                <label for="customer-name">Your Name:</label>
+                <input
+                    type="text"
+                    id="customer-name"
+                    name="customer-name"
+                    placeholder="Enter your full name"
+                >
+                <!-- Input has dark text (#2c3e50) on white background - 12.6:1 ratio -->
+                <!-- Placeholder has medium gray (#6c757d) - 4.6:1 ratio - still passes AA -->
+            </div>
+
+            <div class="form-group">
+                <label for="customer-email">Email Address:</label>
+                <input
+                    type="email"
+                    id="customer-email"
+                    name="customer-email"
+                    placeholder="your.email@example.com"
+                >
+                <!-- Focus state has blue border (#1565c0) - 3:1 ratio with white - passes for UI components -->
+            </div>
+        </form>
+        <p style="color: #6c757d; font-size: 0.9em; margin-top: 15px;">
+            ✅ Form inputs have:<br>
+            - Dark text on white background (12.6:1)<br>
+            - Placeholder text with 4.6:1 contrast<br>
+            - Visible focus indicator (blue border)<br>
+            - Proper label contrast (dark text)
+        </p>
+    </div>
+
+    <h2>Real-World Example: Joe's Pizza Menu</h2>
+    <div class="menu-section">
+        <h3>Compare These Menu Items</h3>
+
+        <div class="menu-item menu-item-bad">
+            <span>Margherita Pizza (Bad Contrast)</span>
+            <span class="price">$12.99</span>
+        </div>
+        <p style="color: #6c757d; font-size: 0.9em; margin-left: 15px;">
+            ❌ Light red text on light pink background - very hard to read
+        </p>
+
+        <div class="menu-item menu-item-good">
+            <span>Margherita Pizza (Good Contrast)</span>
+            <span class="price">$12.99</span>
+        </div>
+        <p style="color: #6c757d; font-size: 0.9em; margin-left: 15px;">
+            ✅ Dark red text on light pink background - easy to read, maintains brand colors
+        </p>
+    </div>
+
+    <h2>Status Messages with Proper Contrast</h2>
+    <div class="example-card">
+        <div class="status-message status-success">
+            <strong>✓ Success!</strong> Your pizza order has been placed. Estimated delivery: 30 minutes.
+        </div>
+
+        <div class="status-message status-error">
+            <strong>✗ Error!</strong> Payment failed. Please check your credit card information.
+        </div>
+
+        <div class="status-message status-warning">
+            <strong>⚠ Warning!</strong> Our kitchen closes in 15 minutes. Order soon!
+        </div>
+
+        <div class="status-message status-info">
+            <strong>ℹ Info:</strong> Free delivery on orders over $20. Add $5 more to qualify!
+        </div>
+
+        <p style="color: #6c757d; font-size: 0.9em; margin-top: 15px;">
+            ✅ All status messages have:<br>
+            - Text contrast ratios above 7:1 (AAA level)<br>
+            - Color + icon + text (not relying on color alone)<br>
+            - Border for additional visual distinction
+        </p>
+    </div>
+
+    <div class="tools-section">
+        <h2>Key Takeaways for Joe's Pizza Website</h2>
+        <ul>
+            <li><strong>Test Every Color Combination:</strong> Use WebAIM checker for all text/background pairs</li>
+            <li><strong>Don't Rely on Color Alone:</strong> Use icons, underlines, borders for additional meaning</li>
+            <li><strong>Brand Colors Can Be Accessible:</strong> Joe's red (#c62828) on white passes AA!</li>
+            <li><strong>Test With Real Users:</strong> What looks fine to you might be invisible to others</li>
+            <li><strong>Check All States:</strong> Links (normal, hover, visited), buttons (normal, hover, focus), form inputs</li>
+            <li><strong>Mobile Matters:</strong> Low contrast is even harder to read in bright sunlight</li>
+        </ul>
+    </div>
+
+    <!-- TEACHING NOTES FOR INSTRUCTORS:
+
+    1. DEMONSTRATION WORKFLOW:
+       - Open this file in Chrome
+       - Open DevTools (F12) → Elements tab
+       - Click on any colored text
+       - In Styles panel, click the color swatch
+       - Chrome shows contrast ratio in color picker!
+       - Demonstrate green checkmark (pass) vs red X (fail)
+
+    2. COMMON STUDENT QUESTIONS:
+       Q: "Why can't I use my brand's light blue?"
+       A: You can! Just make the text darker or background lighter until ratio hits 4.5:1
+
+       Q: "This looks fine to me, why does it fail?"
+       A: Many people have vision impairments. What's readable for you might be invisible to them.
+
+       Q: "Do I really need to test EVERY color?"
+       A: Yes! Even slight variations can fail. Test everything.
+
+    3. HANDS-ON EXERCISE:
+       - Give students the bad examples
+       - Have them use Chrome DevTools color picker
+       - Ask them to fix each one to pass AA (4.5:1)
+       - Verify with WebAIM checker
+
+    4. REAL-WORLD CONNECTION:
+       - Show lawsuits against major companies for poor contrast
+       - Explain that 1 in 12 men have color vision deficiency
+       - Demonstrate how low contrast fails for older users (presbyopia)
+
+    5. DEBUGGING TIPS:
+       - If ratio is close (like 4.2:1), darken text by one shade
+       - Large text (18pt+) only needs 3:1 - easier to pass
+       - Pure black (#000000) on pure white (#ffffff) = 21:1 (maximum)
+       - Never go below 3:1 for ANY user interface element
+
+    6. PORTFOLIO PROJECT TIP:
+       Students should run Lighthouse audit and fix ALL contrast errors
+       before submitting. This is the easiest accessibility win!
+    -->
+</body>
+</html>

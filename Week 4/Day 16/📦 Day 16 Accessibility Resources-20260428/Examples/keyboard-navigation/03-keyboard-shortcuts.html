@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyboard Shortcuts - Joe's Pizza</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        h1 { color: #2c3e50; border-bottom: 3px solid #e74c3c; padding-bottom: 10px; margin-bottom: 30px; }
+        .example-section { background: white; padding: 25px; margin: 25px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .example-section h2 { margin-top: 0; color: #2c3e50; margin-bottom: 20px; }
+        .button { background-color: #3498db; color: white; border: none; padding: 12px 24px; margin: 10px; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        .button:hover { background-color: #2980b9; }
+        .button:focus { outline: 4px solid #f39c12; outline-offset: 2px; }
+        .button-danger { background-color: #e74c3c; }
+        .button-danger:hover { background-color: #c0392b; }
+        .dialog-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; z-index: 1000; }
+        .dialog-overlay.show { display: flex; }
+        .dialog { background: white; border-radius: 8px; max-width: 500px; width: 90%; padding: 0; }
+        .dialog-header { background: #c62828; color: white; padding: 20px; border-radius: 8px 8px 0 0; }
+        .dialog-body { padding: 25px; }
+        .dialog-footer { padding: 20px; border-top: 1px solid #ddd; display: flex; gap: 10px; justify-content: flex-end; }
+        .code-block { background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 4px; overflow-x: auto; margin: 15px 0; font-family: 'Courier New', monospace; font-size: 0.85em; }
+        .good-code { color: #2ecc71; }
+        .comment { color: #95a5a6; }
+        .info-box { background: #e3f2fd; border-left: 4px solid #2196f3; padding: 15px; margin: 20px 0; }
+        .info-box h3 { margin-top: 0; color: #1565c0; }
+        .instruction-box { background: #d4edda; border: 2px solid #28a745; padding: 15px; margin: 20px 0; font-weight: 600; }
+        .key { display: inline-block; padding: 5px 10px; background: #ecf0f1; border: 2px solid #bdc3c7; border-radius: 4px; font-family: monospace; font-weight: bold; margin: 0 3px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 12px; text-align: left; border: 1px solid #bdc3c7; }
+        th { background-color: #ecf0f1; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Keyboard Shortcuts - Joe's Pizza</h1>
+
+    <div class="info-box">
+        <h3>Essential Keyboard Interactions</h3>
+        <p><strong>All interactive elements must support keyboard:</strong></p>
+        <ul>
+            <li><span class="key">Enter</span> and <span class="key">Space</span> activate buttons</li>
+            <li><span class="key">Escape</span> closes dialogs and menus</li>
+            <li><span class="key">Arrow keys</span> navigate menus and tabs</li>
+            <li><span class="key">Tab</span> / <span class="key">Shift+Tab</span> navigate between elements</li>
+        </ul>
+    </div>
+
+    <div class="example-section">
+        <h2>Example 1: Button Activation (Enter + Space)</h2>
+
+        <div class="instruction-box">
+            🎯 <strong>Try this:</strong> Tab to button, press <span class="key">Enter</span> or <span class="key">Space</span>
+        </div>
+
+        <button class="button" onclick="alert('Button activated!')">
+            Press Enter or Space
+        </button>
+
+        <p style="margin-top: 15px;"><strong>Note:</strong> Real <code>&lt;button&gt;</code> elements support Enter and Space automatically!</p>
+
+        <div class="code-block">
+<span class="good-code">&lt;button onclick="alert('Clicked')"&gt;Click Me&lt;/button&gt;</span>
+<span class="comment">&lt;!-- Enter and Space work automatically! --&gt;</span>
+        </div>
+
+        <p style="margin-top: 20px;"><strong>Custom div "button" needs JavaScript:</strong></p>
+
+        <div class="code-block">
+<span class="good-code">div.addEventListener('keydown', (e) =&gt; {</span>
+<span class="good-code">  if (e.key === 'Enter' || e.key === ' ') {</span>
+<span class="good-code">    e.preventDefault(); // Prevent space from scrolling</span>
+<span class="good-code">    performAction();</span>
+<span class="good-code">  }</span>
+<span class="good-code">});</span>
+        </div>
+    </div>
+
+    <div class="example-section">
+        <h2>Example 2: Dialog with Escape Key</h2>
+
+        <div class="instruction-box">
+            🎯 <strong>Try this:</strong> Open dialog, press <span class="key">Escape</span> to close
+        </div>
+
+        <button class="button" onclick="openDialog()">Open Dialog</button>
+
+        <div class="dialog-overlay" id="example-dialog">
+            <div class="dialog" role="dialog" aria-labelledby="dialog-title" aria-modal="true">
+                <div class="dialog-header">
+                    <h2 id="dialog-title">Confirm Order</h2>
+                </div>
+                <div class="dialog-body">
+                    <p>Are you sure you want to place this order?</p>
+                    <p><strong>Total: $27.98</strong></p>
+                </div>
+                <div class="dialog-footer">
+                    <button class="button" style="background: #95a5a6;" onclick="closeDialog()">Cancel</button>
+                    <button class="button" onclick="confirmOrder()">Confirm</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="code-block">
+<span class="good-code">document.addEventListener('keydown', (e) =&gt; {</span>
+<span class="good-code">  if (e.key === 'Escape') {</span>
+<span class="good-code">    closeDialog();</span>
+<span class="good-code">  }</span>
+<span class="good-code">});</span>
+        </div>
+    </div>
+
+    <div class="example-section">
+        <h2>Example 3: Form Submission (Enter Key)</h2>
+
+        <div class="instruction-box">
+            🎯 <strong>Try this:</strong> Type in field, press <span class="key">Enter</span> to submit
+        </div>
+
+        <form onsubmit="handleSubmit(event)">
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" placeholder="your.email@example.com" style="padding: 10px; width: 300px; margin: 10px 0;">
+            <br>
+            <button type="submit" class="button">Submit (Enter works!)</button>
+        </form>
+
+        <p style="margin-top: 15px;"><strong>Note:</strong> Enter key in input automatically submits form!</p>
+
+        <div class="code-block">
+<span class="good-code">&lt;form onsubmit="handleSubmit(event)"&gt;</span>
+<span class="good-code">  &lt;input type="email"&gt;</span>
+<span class="good-code">  &lt;button type="submit"&gt;Submit&lt;/button&gt;</span>
+<span class="good-code">&lt;/form&gt;</span>
+<span class="comment">&lt;!-- Enter in input submits form automatically --&gt;</span>
+        </div>
+    </div>
+
+    <div class="example-section">
+        <h2>Keyboard Shortcuts Reference</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Key</th>
+                    <th>Element</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="key">Enter</span></td>
+                    <td>Button, Link</td>
+                    <td>Activate</td>
+                </tr>
+                <tr>
+                    <td><span class="key">Space</span></td>
+                    <td>Button, Checkbox</td>
+                    <td>Activate / Toggle</td>
+                </tr>
+                <tr>
+                    <td><span class="key">Escape</span></td>
+                    <td>Dialog, Menu</td>
+                    <td>Close / Cancel</td>
+                </tr>
+                <tr>
+                    <td><span class="key">↑</span> <span class="key">↓</span></td>
+                    <td>Select, Menu</td>
+                    <td>Navigate options</td>
+                </tr>
+                <tr>
+                    <td><span class="key">←</span> <span class="key">→</span></td>
+                    <td>Tabs, Slider</td>
+                    <td>Navigate items</td>
+                </tr>
+                <tr>
+                    <td><span class="key">Tab</span></td>
+                    <td>All interactive</td>
+                    <td>Move to next element</td>
+                </tr>
+                <tr>
+                    <td><span class="key">Shift</span>+<span class="key">Tab</span></td>
+                    <td>All interactive</td>
+                    <td>Move to previous element</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="info-box">
+        <h3>Best Practices</h3>
+        <ul>
+            <li><strong>Use Semantic HTML:</strong> <code>&lt;button&gt;</code> handles Enter/Space automatically</li>
+            <li><strong>Escape Closes Things:</strong> Dialogs, dropdowns, menus should close on Escape</li>
+            <li><strong>Arrow Keys for Navigation:</strong> Tabs, menus, sliders</li>
+            <li><strong>Test Everything:</strong> Can you complete all tasks with keyboard only?</li>
+            <li><strong>Don't Override Browser Shortcuts:</strong> Avoid Ctrl+T, Ctrl+W, etc.</li>
+        </ul>
+    </div>
+
+    <script>
+        function openDialog() {
+            document.getElementById('example-dialog').classList.add('show');
+            document.querySelector('#example-dialog button').focus();
+        }
+
+        function closeDialog() {
+            document.getElementById('example-dialog').classList.remove('show');
+        }
+
+        function confirmOrder() {
+            alert('Order confirmed!');
+            closeDialog();
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('Form submitted! Enter key works!');
+        }
+
+        // Escape key closes dialog
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeDialog();
+            }
+        });
+
+        // Close dialog on background click
+        document.getElementById('example-dialog').addEventListener('click', (e) => {
+            if (e.target.id === 'example-dialog') {
+                closeDialog();
+            }
+        });
+    </script>
+
+    <!-- TEACHING NOTES:
+    1. Have students navigate entire page with keyboard only
+    2. Show that <button> elements work automatically with Enter/Space
+    3. Demonstrate Escape closing dialog
+    4. Test custom div buttons - need manual keyboard handling!
+    5. Emphasize: Use semantic HTML to get keyboard support for free
+    -->
+</body>
+</html>

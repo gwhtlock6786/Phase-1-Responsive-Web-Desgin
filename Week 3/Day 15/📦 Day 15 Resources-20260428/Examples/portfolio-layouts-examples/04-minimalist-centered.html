@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minimalist Centered Portfolio Layout</title>
+  <style>
+    /* ==========================================
+       MINIMALIST CENTERED LAYOUT
+       Confident, clean, lets work speak for itself
+       ========================================== */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      line-height: 1.8;
+      color: #1a1a1a;
+      background: #ffffff;
+    }
+
+    /* WHY SERIF FONT?
+       - Traditional, elegant, professional
+       - Great for text-heavy content
+       - Less common = memorable
+       - Alternative: System fonts like -apple-system */
+
+    /* ==========================================
+       CONTAINER: Narrower than usual
+       ========================================== */
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* WHY 600PX?
+       - Narrower = more focused
+       - Forces brevity and clarity
+       - Creates generous margins
+       - Feels intentional, not cramped */
+
+    /* ==========================================
+       SECTIONS: Generous vertical spacing
+       ========================================== */
+
+    section {
+      padding: 120px 0;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    /* WHY 120PX PADDING?
+       - Lots of breathing room
+       - Separates sections clearly
+       - Minimalist = space as design element
+       - Makes content feel important */
+
+    /* ==========================================
+       TYPOGRAPHY: Large, generous
+       ========================================== */
+
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+      color: #1a1a1a;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 48px;
+      color: #1a1a1a;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #1a1a1a;
+    }
+
+    p {
+      font-size: 1.1rem;
+      color: #4a4a4a;
+      margin-bottom: 24px;
+      line-height: 1.8;
+    }
+
+    /* WHY LARGE FONT SIZES?
+       - Easier to read
+       - Feels confident
+       - Modern minimalist standard
+       - Makes content accessible */
+
+    /* ==========================================
+       HEADER: Centered, simple
+       ========================================== */
+
+    header {
+      text-align: center;
+      padding: 120px 0 80px;
+    }
+
+    .tagline {
+      font-size: 1.2rem;
+      color: #666;
+      font-style: italic;
+    }
+
+    .header-divider {
+      width: 60px;
+      height: 2px;
+      background: #1a1a1a;
+      margin: 40px auto 0;
+    }
+
+    /* ==========================================
+       PROJECTS: Minimal styling
+       ========================================== */
+
+    .project {
+      margin-bottom: 80px;
+    }
+
+    .project:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-meta {
+      font-size: 0.9rem;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 16px;
+      color: #1a1a1a;
+      text-decoration: none;
+      border-bottom: 1px solid #1a1a1a;
+      padding-bottom: 2px;
+      transition: opacity 0.3s ease;
+    }
+
+    .project-link:hover {
+      opacity: 0.6;
+    }
+
+    /* ==========================================
+       SKILLS: Simple list
+       ========================================== */
+
+    .skills-list {
+      list-style: none;
+      text-align: center;
+    }
+
+    .skills-list li {
+      display: inline-block;
+      margin: 0 16px 16px 0;
+      color: #666;
+      font-size: 1rem;
+    }
+
+    .skills-list li::after {
+      content: '•';
+      margin-left: 16px;
+      color: #ccc;
+    }
+
+    .skills-list li:last-child::after {
+      content: '';
+    }
+
+    /* ==========================================
+       CONTACT: Centered, simple
+       ========================================== */
+
+    .contact-info {
+      text-align: center;
+    }
+
+    .contact-info a {
+      color: #1a1a1a;
+      text-decoration: none;
+      border-bottom: 1px solid #1a1a1a;
+      padding-bottom: 2px;
+      transition: opacity 0.3s ease;
+    }
+
+    .contact-info a:hover {
+      opacity: 0.6;
+    }
+
+    /* ==========================================
+       FOOTER: Minimal
+       ========================================== */
+
+    footer {
+      text-align: center;
+      padding: 60px 0;
+      color: #999;
+      font-size: 0.9rem;
+    }
+
+    /* ==========================================
+       SUBTLE ANIMATIONS
+       ========================================== */
+
+    section {
+      opacity: 0;
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    section:nth-child(1) { animation-delay: 0.2s; }
+    section:nth-child(2) { animation-delay: 0.4s; }
+    section:nth-child(3) { animation-delay: 0.6s; }
+    section:nth-child(4) { animation-delay: 0.8s; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================
+       RESPONSIVE DESIGN
+       ========================================== */
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 24px;
+      }
+
+      section {
+        padding: 80px 0;
+      }
+
+      header {
+        padding: 80px 0 60px;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      h2 {
+        font-size: 1.6rem;
+      }
+
+      p {
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      h2 {
+        font-size: 1.4rem;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="container">
+    <header>
+      <h1>Sam Taylor</h1>
+      <p class="tagline">Barista → Developer</p>
+      <div class="header-divider"></div>
+    </header>
+  </div>
+
+  <!-- ABOUT SECTION -->
+  <section>
+    <div class="container">
+      <h2>About</h2>
+      <p>
+        For three years, I worked as a barista at a specialty coffee shop.
+        I learned to stay focused during rush hours, remember regular customers' orders,
+        and solve problems on the spot when equipment broke down.
+      </p>
+      <p>
+        I discovered coding through a curiosity about how apps work. I realized the skills
+        that made me good at coffee service—attention to detail, pattern recognition,
+        and staying calm under pressure—apply directly to development.
+      </p>
+      <p>
+        Now I build web applications with the same care I put into crafting the perfect
+        cappuccino: precision, consistency, and a focus on the end user experience.
+      </p>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section>
+    <div class="container">
+      <h2>Selected Work</h2>
+
+      <article class="project">
+        <div class="project-meta">Full-Stack Application</div>
+        <h3>Coffee Shop Point of Sale</h3>
+        <p>
+          Order management system for specialty coffee shops. Handles custom drink orders,
+          inventory tracking, and employee scheduling. Reduced order errors by 60%.
+        </p>
+        <a href="#" class="project-link">View Project</a>
+      </article>
+
+      <article class="project">
+        <div class="project-meta">Web Application</div>
+        <h3>Recipe Sharing Platform</h3>
+        <p>
+          Community platform where baristas share brewing techniques and recipes.
+          Features user authentication, recipe search, and rating system.
+        </p>
+        <a href="#" class="project-link">View Project</a>
+      </article>
+
+      <article class="project">
+        <div class="project-meta">Responsive Website</div>
+        <h3>Local Roaster Website</h3>
+        <p>
+          Marketing site for local coffee roaster. Includes product catalog, brewing guides,
+          and online ordering. Mobile-first design for customers browsing in-store.
+        </p>
+        <a href="#" class="project-link">View Project</a>
+      </article>
+
+      <article class="project">
+        <div class="project-meta">Utility Tool</div>
+        <h3>Brew Timer Dashboard</h3>
+        <p>
+          Simple timing tool for different coffee brewing methods. Stores user preferences
+          and provides step-by-step instructions for various brew styles.
+        </p>
+        <a href="#" class="project-link">View Project</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section>
+    <div class="container">
+      <h2>Skills</h2>
+      <ul class="skills-list">
+        <li>HTML & CSS</li>
+        <li>JavaScript</li>
+        <li>React</li>
+        <li>Node.js</li>
+        <li>Git</li>
+        <li>Responsive Design</li>
+        <li>Problem Solving</li>
+        <li>User Experience</li>
+        <li>Attention to Detail</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section>
+    <div class="container">
+      <h2>Contact</h2>
+      <div class="contact-info">
+        <p>
+          <a href="mailto:sam.taylor@email.com">sam.taylor@email.com</a>
+        </p>
+        <p>
+          <a href="#">LinkedIn</a> • <a href="#">GitHub</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>© 2024 Sam Taylor</p>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       TEACHING NOTES
+       ==========================================
+
+  WHY THIS LAYOUT WORKS:
+
+  1. MINIMALISM = CONFIDENCE:
+     - "I don't need flashy design to impress"
+     - Content quality speaks for itself
+     - Shows restraint and maturity
+     - Professional and timeless
+
+  2. GENEROUS WHITE SPACE:
+     - 120px between sections = breathing room
+     - max-width: 600px creates wide margins
+     - Single column = maximum focus
+     - Space is design element, not waste
+
+  3. TYPOGRAPHY-DRIVEN DESIGN:
+     - Large font sizes (h1: 3.5rem)
+     - Serif font for sophistication
+     - Line-height: 1.8 for readability
+     - Minimal decoration, maximum clarity
+
+  4. SUBTLE ANIMATIONS:
+     - Sections fade in gradually
+     - Staggered delays (0.2s increments)
+     - Enhances, doesn't distract
+     - Professional polish
+
+  ==========================================
+  WHEN TO USE THIS LAYOUT:
+  ==========================================
+
+  ✅ Writing/editorial portfolios
+  ✅ Confident, established professionals
+  ✅ Quality over quantity (3-5 strong projects)
+  ✅ Traditional industries (law, finance, consulting)
+  ✅ Want to stand out through simplicity
+
+  ❌ Visual designers (need to show visual skills)
+  ❌ Many projects to showcase (gets too long)
+  ❌ Tech-forward roles (may seem too simple)
+  ❌ Need to demonstrate complexity
+
+  ==========================================
+  MINIMALISM PRINCIPLES APPLIED:
+  ==========================================
+
+  1. RESTRAINT:
+     - No gradients, few colors
+     - Black, white, gray only
+     - No icons or decorations
+     - Typography does all the work
+
+  2. HIERARCHY:
+     - Size creates importance
+     - Spacing creates relationships
+     - Borders create sections
+     - Everything intentional
+
+  3. BREATHING ROOM:
+     - 600px max-width (narrow container)
+     - 120px vertical padding
+     - 24px paragraph margins
+     - Space = luxury
+
+  4. TYPOGRAPHY FOCUS:
+     - Georgia serif (elegant)
+     - Large sizes (confident)
+     - Generous line-height (readable)
+     - Careful letter-spacing
+
+  ==========================================
+  MAX-WIDTH: 600PX RATIONALE:
+  ==========================================
+
+  Comparison to other layouts:
+  - Standard: 900-1000px (comfortable)
+  - Wide: 1200px+ (spacious)
+  - Minimalist: 600px (focused) ← THIS ONE
+
+  Why 600px works here:
+  - Forces brevity (can't ramble)
+  - Creates wide margins on desktop
+  - Feels intentional, not accidental
+  - Makes every word count
+  - Professional, editorial feel
+
+  On 1920px monitor:
+  - Content: 600px
+  - Left margin: 660px
+  - Right margin: 660px
+  - Ratio: 31% content, 69% white space
+
+  This ratio says: "I'm confident in my content"
+
+  ==========================================
+  SERIF VS SANS-SERIF:
+  ==========================================
+
+  THIS PORTFOLIO (Serif - Georgia):
+  - Traditional, elegant
+  - Great for text-heavy content
+  - Sophisticated, mature
+  - Stands out (less common)
+  - Good for: Writing, editorial, traditional roles
+
+  MOST PORTFOLIOS (Sans-serif):
+  - Modern, clean
+  - Great for tech/design
+  - Easy screen reading
+  - Standard choice
+  - Good for: Tech, design, startups
+
+  Both are valid—depends on your brand!
+
+  ==========================================
+  COLOR PALETTE: BLACK & WHITE:
+  ==========================================
+
+  ONLY 4 COLORS USED:
+  - #1a1a1a: Almost black (headings, text)
+  - #4a4a4a: Dark gray (body text)
+  - #999: Medium gray (meta info, footer)
+  - #ffffff: Pure white (background)
+
+  Plus subtle borders:
+  - #e5e5e5: Very light gray (section dividers)
+
+  Why this works:
+  - Timeless (never looks dated)
+  - Professional (no trendy colors)
+  - Accessible (high contrast)
+  - Versatile (works everywhere)
+  - Confident (doesn't need color to impress)
+
+  ==========================================
+  ANIMATION PHILOSOPHY:
+  ==========================================
+
+  Subtle fade-in only:
+  - Sections fade in with slight movement
+  - Staggered by 0.2s delays
+  - Total sequence: 1.2 seconds
+  - NO hover effects (minimal interaction)
+  - NO flashy animations
+  - Just smooth, polished entrance
+
+  Why minimal animation:
+  - Matches minimalist aesthetic
+  - Doesn't distract from content
+  - Professional and mature
+  - Shows restraint
+
+  ==========================================
+  CAREER CHANGER STORY: BARISTA → DEV:
+  ==========================================
+
+  Sam's story demonstrates:
+  - Short career (3 years) still valuable
+  - Transferable skills clearly stated
+  - Humble, authentic tone
+  - Projects relate to experience
+
+  Key phrases:
+  - "Attention to detail" (specific skill)
+  - "Pattern recognition" (coding skill)
+  - "Calm under pressure" (soft skill)
+  - "Same care" (consistency metaphor)
+
+  Projects show progression:
+  - Coffee shop POS (directly related)
+  - Recipe platform (community)
+  - Roaster website (client work)
+  - Brew timer (utility tool)
+
+  ==========================================
+  PROJECT PRESENTATION:
+  ==========================================
+
+  MINIMAL PROJECT CARDS:
+  - Meta tag: "Full-Stack Application"
+  - Title: Clear, descriptive
+  - Description: 1-2 sentences maximum
+  - Link: Simple underline, no button
+
+  Why this works:
+  - Quick to scan
+  - Professional brevity
+  - Confident (details on project page)
+  - Lets work speak for itself
+
+  Alternative: Could add tech stack
+  But minimalism says: "Less is more"
+
+  ==========================================
+  ADVANTAGES OF THIS LAYOUT:
+  ==========================================
+
+  ✅ Timeless design (won't look dated)
+  ✅ Professional and sophisticated
+  ✅ Content-focused (projects shine)
+  ✅ Easy to maintain and update
+  ✅ Fast loading (minimal CSS)
+  ✅ Stands out through simplicity
+  ✅ Works well for print/PDF
+  ✅ Accessible and readable
+
+  DISADVANTAGES:
+  ❌ May seem "too simple" for some
+  ❌ Doesn't showcase visual design skills
+  ❌ Not great for visual portfolios
+  ❌ Can feel stark/cold to some viewers
+  ❌ Requires excellent writing
+  ❌ Not trendy or flashy
+
+  ==========================================
+  WHO IS THIS FOR?
+  ==========================================
+
+  PERFECT FOR:
+  - Career changers from non-tech fields
+  - Writers, editors, content creators
+  - Professionals 30+ years old
+  - Quality over quantity portfolios
+  - Traditional or conservative industries
+
+  NOT IDEAL FOR:
+  - Visual designers
+  - Recent college grads (need to show more)
+  - UI/UX focused roles
+  - Tech startups (too formal)
+  - Agencies (need visual impact)
+
+  ==========================================
+  CUSTOMIZATION IDEAS:
+  ==========================================
+
+  Add one accent color:
+  - Links: #2c5aa0 (blue)
+  - Keep everything else black/white
+  - Subtle but adds personality
+
+  Change font:
+  - Sans-serif: 'Inter', 'Helvetica'
+  - Different serif: 'Merriweather', 'Lora'
+  - System font: -apple-system, BlinkMacSystemFont
+
+  Adjust spacing:
+  - More minimal: 150px section padding
+  - Less spacious: 80px section padding
+
+  Wider container:
+  - max-width: 700px (still focused)
+  - max-width: 800px (more standard)
+
+  ==========================================
+  TYPOGRAPHY BEST PRACTICES:
+  ==========================================
+
+  Line length: 600px ≈ 60-70 characters
+  - Optimal: 45-75 characters per line
+  - We're in sweet spot
+
+  Line height: 1.8
+  - Generous (easier to read)
+  - Standard: 1.5-1.6
+  - We're more spacious
+
+  Font sizes:
+  - Body: 1.1rem (larger than usual 1rem)
+  - Headings: Proportionally large
+  - Creates confident, readable text
+
+  ==========================================
+  ACCESSIBILITY FEATURES:
+  ==========================================
+
+  - Semantic HTML throughout
+  - Clear heading hierarchy (h1 → h2 → h3)
+  - High color contrast (WCAG AAA)
+  - Large, readable font sizes
+  - No information conveyed by color alone
+  - Simple, logical structure
+  - Works with screen readers
+  - Keyboard navigation friendly
+
+  ==========================================
+  FINAL THOUGHTS:
+  ==========================================
+
+  Minimalism is NOT about being lazy or simple.
+  It's about being INTENTIONAL with every choice.
+
+  Every element serves a purpose:
+  - Typography: Creates hierarchy
+  - Space: Guides attention
+  - Borders: Organize sections
+  - Animation: Adds polish
+
+  Nothing is accidental. Everything is deliberate.
+
+  This layout says:
+  "I know what's important. I'm confident in my work.
+  I don't need flashy design—my content speaks for itself."
+
+  That's powerful.
+
+  ========================================== -->
+
+</body>
+</html>

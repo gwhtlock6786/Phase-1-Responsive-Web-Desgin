@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Auto-Fit Grid - CSS Grid Example 4</title>
+  <style>
+    /*
+    EXAMPLE 4: RESPONSIVE GRID WITH AUTO-FIT AND MINMAX()
+
+    WHY: Creates responsive grids WITHOUT media queries
+    HOW: Grid automatically adjusts columns based on available space
+    MAGIC: repeat(auto-fit, minmax(minimum, maximum))
+    */
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 2rem;
+      background: #f4f4f4;
+    }
+
+    h1, h2 {
+      color: #2c3e50;
+    }
+
+    .explanation {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      border-left: 4px solid #e67e22;
+    }
+
+    .code-snippet {
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 1rem;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.875rem;
+      margin: 1rem 0;
+      overflow-x: auto;
+    }
+
+    .resize-instructions {
+      background: #fff3cd;
+      border: 2px solid #ffc107;
+      padding: 1rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+    }
+
+    /*
+    THE MAGIC FORMULA FOR RESPONSIVE GRIDS
+    repeat(auto-fit, minmax(minimum-width, maximum-width))
+    */
+    .responsive-grid {
+      display: grid;
+
+      /* THE MAGIC LINE: */
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+      /* Breaking it down:
+         - repeat() = create multiple columns
+         - auto-fit = fit as many columns as possible based on container width
+         - minmax(250px, 1fr) = each column is minimum 250px, maximum 1fr (equal flexible width)
+
+         Result: Grid calculates how many 250px columns fit, then makes them equal width
+
+         Example math:
+         - Container 1200px wide: 1200 ÷ 250 = 4.8 → 4 columns (each ~300px)
+         - Container 800px wide: 800 ÷ 250 = 3.2 → 3 columns (each ~267px)
+         - Container 400px wide: 400 ÷ 250 = 1.6 → 1 column (400px)
+      */
+
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .grid-item {
+      background: #e67e22;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      font-size: 1.25rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    /* DIFFERENT MINIMUM WIDTHS FOR COMPARISON */
+    .tight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* Smaller minimum = more columns */
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .tight-grid .grid-item {
+      background: #16a085;
+      padding: 1.5rem;
+    }
+
+    .loose-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); /* Larger minimum = fewer columns */
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .loose-grid .grid-item {
+      background: #8e44ad;
+      padding: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Responsive Auto-Fit Grid (The Magic Formula)</h1>
+
+  <div class="explanation">
+    <h2>The Problem This Solves:</h2>
+    <p>Normally, to make a grid responsive, you'd write multiple media queries:</p>
+    <div class="code-snippet">
+/* Traditional responsive approach (lots of code): */
+.grid {
+  grid-template-columns: 1fr; /* Mobile: 1 column */
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr 1fr; /* Tablet: 2 columns */
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr 1fr 1fr; /* Desktop: 3 columns */
+  }
+}
+    </div>
+
+    <h2>The Solution - Auto-Fit with Minmax:</h2>
+    <div class="code-snippet">
+/* Modern responsive approach (one line!): */
+.grid {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* That's it! No media queries needed!
+   Grid automatically adjusts based on available space. */
+    </div>
+
+    <h3>How It Works:</h3>
+    <ul>
+      <li><strong>repeat()</strong> - Creates multiple columns automatically</li>
+      <li><strong>auto-fit</strong> - "Fit as many columns as possible into available space"</li>
+      <li><strong>minmax(250px, 1fr)</strong> - "Each column is minimum 250px, maximum 1fr (equal flexible space)"</li>
+    </ul>
+
+    <p><strong>The Grid's Math:</strong></p>
+    <ol>
+      <li>Check container width (e.g., 1000px)</li>
+      <li>Divide by minimum width (1000px ÷ 250px = 4)</li>
+      <li>Create 4 columns</li>
+      <li>Make each column equal width using remaining space (1fr each)</li>
+      <li>If window resizes, recalculate automatically!</li>
+    </ol>
+  </div>
+
+  <div class="resize-instructions">
+    <strong>⚠️ IMPORTANT: Resize your browser window to see the magic!</strong>
+    <p>Watch as the grids below automatically adjust from 1 column (narrow) to 4+ columns (wide) WITHOUT any media queries!</p>
+    <p><strong>Shortcut:</strong> Press Ctrl+Shift+M (or Cmd+Shift+M on Mac) to open Chrome DevTools responsive mode and easily test different screen sizes.</p>
+  </div>
+
+  <!-- STANDARD RESPONSIVE GRID -->
+  <h2>Standard Responsive Grid (min: 250px)</h2>
+  <p>This grid adjusts from 1-4+ columns based on screen width:</p>
+
+  <div class="responsive-grid">
+    <div class="grid-item">1</div>
+    <div class="grid-item">2</div>
+    <div class="grid-item">3</div>
+    <div class="grid-item">4</div>
+    <div class="grid-item">5</div>
+    <div class="grid-item">6</div>
+    <div class="grid-item">7</div>
+    <div class="grid-item">8</div>
+    <div class="grid-item">9</div>
+  </div>
+
+  <div class="code-snippet">
+.responsive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+/* What happens at different screen widths:
+   - 375px (mobile): 1 column (375 ÷ 250 = 1.5 → 1)
+   - 768px (tablet): 3 columns (768 ÷ 250 = 3.07 → 3)
+   - 1200px (desktop): 4 columns (1200 ÷ 250 = 4.8 → 4)
+   - 1920px (wide): 7 columns (1920 ÷ 250 = 7.68 → 7) */
+  </div>
+
+  <!-- TIGHT GRID (MORE COLUMNS) -->
+  <h2>Tight Grid (min: 150px) - More Columns</h2>
+  <p>Smaller minimum = more columns fit on screen:</p>
+
+  <div class="tight-grid">
+    <div class="grid-item">1</div>
+    <div class="grid-item">2</div>
+    <div class="grid-item">3</div>
+    <div class="grid-item">4</div>
+    <div class="grid-item">5</div>
+    <div class="grid-item">6</div>
+    <div class="grid-item">7</div>
+    <div class="grid-item">8</div>
+    <div class="grid-item">9</div>
+  </div>
+
+  <div class="code-snippet">
+.tight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+/* Smaller minimum (150px) allows MORE columns:
+   - 375px mobile: 2 columns (375 ÷ 150 = 2.5 → 2)
+   - 768px tablet: 5 columns (768 ÷ 150 = 5.12 → 5)
+   - 1200px desktop: 8 columns (1200 ÷ 150 = 8) */
+  </div>
+
+  <!-- LOOSE GRID (FEWER COLUMNS) -->
+  <h2>Loose Grid (min: 350px) - Fewer Columns</h2>
+  <p>Larger minimum = fewer columns, more breathing room:</p>
+
+  <div class="loose-grid">
+    <div class="grid-item">1</div>
+    <div class="grid-item">2</div>
+    <div class="grid-item">3</div>
+    <div class="grid-item">4</div>
+    <div class="grid-item">5</div>
+    <div class="grid-item">6</div>
+  </div>
+
+  <div class="code-snippet">
+.loose-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+/* Larger minimum (350px) allows FEWER columns:
+   - 375px mobile: 1 column (375 ÷ 350 = 1.07 → 1)
+   - 768px tablet: 2 columns (768 ÷ 350 = 2.19 → 2)
+   - 1200px desktop: 3 columns (1200 ÷ 350 = 3.43 → 3) */
+  </div>
+
+  <div class="explanation">
+    <h3>Choosing the Right Minimum Width:</h3>
+    <ul>
+      <li><strong>150-200px:</strong> Small items (tags, badges, compact cards)</li>
+      <li><strong>250-300px:</strong> Standard cards (most common - use this!)</li>
+      <li><strong>350-400px:</strong> Large cards with lots of content</li>
+      <li><strong>500px+:</strong> Very large feature cards (usually max 2 columns)</li>
+    </ul>
+
+    <h3>Auto-Fit vs Auto-Fill:</h3>
+    <div class="code-snippet">
+/* auto-fit: Collapse empty columns, stretch items to fill space */
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+/* auto-fill: Keep empty columns, items stay minimum size */
+grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    </div>
+    <p><strong>99% of the time, use auto-fit.</strong> It's what you expect - items grow to fill available space.</p>
+
+    <h3>Real-World Uses:</h3>
+    <ul>
+      <li><strong>Instagram-style photo grids</strong> - repeat(auto-fit, minmax(200px, 1fr))</li>
+      <li><strong>Product catalogs</strong> - repeat(auto-fit, minmax(250px, 1fr))</li>
+      <li><strong>Blog post cards</strong> - repeat(auto-fit, minmax(300px, 1fr))</li>
+      <li><strong>Team member profiles</strong> - repeat(auto-fit, minmax(280px, 1fr))</li>
+    </ul>
+
+    <h3>Pro Tip:</h3>
+    <p>Start with <code>minmax(250px, 1fr)</code> for most projects. It works well for cards, images, and content blocks. Adjust the minimum based on your content size after testing on mobile, tablet, and desktop.</p>
+  </div>
+
+</body>
+</html>

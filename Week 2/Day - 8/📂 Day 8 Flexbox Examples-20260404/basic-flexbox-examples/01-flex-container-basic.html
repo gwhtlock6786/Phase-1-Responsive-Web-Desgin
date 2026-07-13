@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexbox Container Basics - The Foundation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 10px;
+        }
+
+        .explanation {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        /*
+        WITHOUT FLEXBOX: This is how elements normally behave
+        Block elements stack vertically (like paragraphs)
+        */
+        .normal-container {
+            background-color: #ecf0f1;
+            border: 3px solid #95a5a6;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        /*
+        WITH FLEXBOX: Adding "display: flex" changes everything!
+
+        Think of it like organizing plates on a restaurant table:
+        - WITHOUT flexbox = plates stacked in the kitchen (vertical)
+        - WITH flexbox = plates arranged side-by-side on the table (horizontal)
+
+        The CONTAINER (parent) gets "display: flex"
+        The ITEMS (children) automatically arrange in a row
+        */
+        .flex-container {
+            display: flex; /* This ONE property activates flexbox! */
+            background-color: #e8f5e9;
+            border: 3px solid #4caf50;
+            padding: 20px;
+        }
+
+        /*
+        These are the FLEX ITEMS (children)
+        They live INSIDE the flex container
+        Notice we style them the same in both examples
+        BUT they behave differently because of the PARENT's display property
+        */
+        .menu-item {
+            background-color: white;
+            border: 2px solid #e74c3c;
+            padding: 20px;
+            margin: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .menu-item h3 {
+            color: #e74c3c;
+            margin-top: 0;
+        }
+
+        .price {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        .analogy-box {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .key-concept {
+            background-color: #fff;
+            border: 2px solid #9c27b0;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Flexbox Container Basics: The Magic of "display: flex"</h1>
+
+    <div class="explanation">
+        <strong>Today's Learning Goal:</strong> Understand the CONTAINER vs ITEMS model in Flexbox.<br>
+        The PARENT element (container) controls how the CHILDREN elements (items) are arranged.
+    </div>
+
+    <div class="analogy-box">
+        <strong>Restaurant Analogy:</strong><br>
+        Think of a restaurant menu board:
+        <ul>
+            <li><strong>Container = The Menu Board</strong> (decides if items go left-to-right or top-to-bottom)</li>
+            <li><strong>Items = The Menu Cards</strong> (individual dishes that get arranged)</li>
+        </ul>
+        The BOARD controls the layout, not the individual cards!
+    </div>
+
+    <h2>Example 1: WITHOUT Flexbox (Normal Behavior)</h2>
+    <p>By default, block elements (like divs) stack VERTICALLY:</p>
+
+    <!-- Normal container - NO flexbox -->
+    <div class="normal-container">
+        <div class="menu-item">
+            <h3>🍝 Spaghetti Carbonara</h3>
+            <p>Classic Italian pasta with bacon and cream sauce</p>
+            <span class="price">$14.99</span>
+        </div>
+        <div class="menu-item">
+            <h3>🍕 Margherita Pizza</h3>
+            <p>Fresh mozzarella, basil, and tomato sauce</p>
+            <span class="price">$12.99</span>
+        </div>
+        <div class="menu-item">
+            <h3>🥗 Caesar Salad</h3>
+            <p>Crisp romaine with parmesan and croutons</p>
+            <span class="price">$9.99</span>
+        </div>
+    </div>
+
+    <div class="key-concept">
+        <strong>Notice:</strong> The three menu items stack vertically (top to bottom).<br>
+        This is the DEFAULT behavior for block elements. Each takes up the full width available.
+    </div>
+
+    <h2>Example 2: WITH Flexbox (Magical Horizontal Arrangement!)</h2>
+    <p>Adding "display: flex" to the container makes items arrange HORIZONTALLY:</p>
+
+    <!-- Flex container - WITH flexbox -->
+    <div class="flex-container">
+        <div class="menu-item">
+            <h3>🍝 Spaghetti Carbonara</h3>
+            <p>Classic Italian pasta with bacon and cream sauce</p>
+            <span class="price">$14.99</span>
+        </div>
+        <div class="menu-item">
+            <h3>🍕 Margherita Pizza</h3>
+            <p>Fresh mozzarella, basil, and tomato sauce</p>
+            <span class="price">$12.99</span>
+        </div>
+        <div class="menu-item">
+            <h3>🥗 Caesar Salad</h3>
+            <p>Crisp romaine with parmesan and croutons</p>
+            <span class="price">$9.99</span>
+        </div>
+    </div>
+
+    <div class="key-concept">
+        <strong>WOW! What happened?</strong><br>
+        By adding <code>display: flex</code> to the PARENT (container), the CHILDREN (menu items) automatically arranged side-by-side!<br><br>
+        <strong>Key Insight:</strong> Flexbox properties go on the CONTAINER to control the ITEMS inside.
+    </div>
+
+    <div class="analogy-box">
+        <strong>Social Media Analogy:</strong><br>
+        <ul>
+            <li><strong>WITHOUT Flexbox = Instagram Feed</strong> (posts stack vertically, one after another)</li>
+            <li><strong>WITH Flexbox = Instagram Stories Row</strong> (stories arranged horizontally across the top)</li>
+        </ul>
+        The PARENT element decides the layout direction!
+    </div>
+
+    <h2>The Container vs Items Model</h2>
+    <div class="explanation">
+        <strong>Remember This Pattern:</strong>
+        <ol>
+            <li><strong>Identify the CONTAINER</strong> (the parent element that holds the items)</li>
+            <li><strong>Add "display: flex" to the CONTAINER</strong> (not the items!)</li>
+            <li><strong>The ITEMS automatically become flex items</strong> (and arrange horizontally by default)</li>
+        </ol>
+        <br>
+        <strong>CSS Structure:</strong><br>
+        <code>
+        .container {<br>
+        &nbsp;&nbsp;display: flex; /* Applied to PARENT */<br>
+        }<br>
+        <br>
+        .item {<br>
+        &nbsp;&nbsp;/* Items don't need "display: flex" - they respond to the parent */<br>
+        }
+        </code>
+    </div>
+
+    <h2>What You'll Learn Next</h2>
+    <p>Now that you understand the CONTAINER controls the ITEMS, we can learn how to:</p>
+    <ul>
+        <li><strong>File 02:</strong> Space items horizontally (justify-content)</li>
+        <li><strong>File 03:</strong> Align items vertically (align-items)</li>
+        <li><strong>File 04:</strong> Change direction (row vs column)</li>
+        <li><strong>File 05:</strong> Allow items to wrap to multiple lines</li>
+        <li><strong>File 06:</strong> Add spacing between items (gap property)</li>
+    </ul>
+
+    <div class="key-concept">
+        <strong>Today's Big Idea:</strong><br>
+        Flexbox is a PARENT-CHILD relationship.<br>
+        The PARENT (container with "display: flex") controls HOW the CHILDREN (items) are arranged.<br>
+        This is different from other CSS where you style each element individually!
+    </div>
+</body>
+</html>

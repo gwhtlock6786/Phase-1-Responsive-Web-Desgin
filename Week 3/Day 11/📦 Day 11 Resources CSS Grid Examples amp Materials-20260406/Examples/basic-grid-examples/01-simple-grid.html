@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple 3-Column Grid - CSS Grid Example 1</title>
+  <style>
+    /*
+    EXAMPLE 1: SIMPLE 3-COLUMN GRID
+
+    This is the most basic CSS Grid example.
+    WHY: Shows the fundamental Grid properties to create equal columns
+    WHEN TO USE: Photo galleries, product cards, any equal-width items
+    */
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 2rem;
+      background: #f4f4f4;
+    }
+
+    h1 {
+      color: #2c3e50;
+      margin-bottom: 1rem;
+    }
+
+    .explanation {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      border-left: 4px solid #3498db;
+    }
+
+    /*
+    THE GRID CONTAINER
+    Step 1: Activate Grid with display: grid
+    Step 2: Define 3 equal columns with grid-template-columns
+    Step 3: Add spacing with gap
+    */
+    .grid-container {
+      display: grid; /* CRITICAL: Activates Grid layout */
+      grid-template-columns: 1fr 1fr 1fr; /* 3 equal columns using fr (flexible fraction) units */
+      gap: 1rem; /* Space between grid items (replaces margins) */
+    }
+
+    /*
+    GRID ITEMS
+    These are automatically placed in the grid
+    No positioning needed - Grid handles it!
+    */
+    .grid-item {
+      background: #3498db;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      font-size: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .code-snippet {
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 1rem;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.875rem;
+      margin: 1rem 0;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Simple 3-Column Grid</h1>
+
+  <div class="explanation">
+    <h2>How This Works:</h2>
+    <p><strong>display: grid</strong> - Turns the container into a grid</p>
+    <p><strong>grid-template-columns: 1fr 1fr 1fr</strong> - Creates 3 equal columns</p>
+    <p><strong>gap: 1rem</strong> - Adds 1rem of space between items</p>
+    <p><strong>1fr unit</strong> - "Flexible fraction" - each column gets 1 piece of the available space</p>
+
+    <div class="code-snippet">
+.grid-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+}
+    </div>
+
+    <p><strong>Try this:</strong> Open Chrome DevTools (F12), right-click the grid container below, and select "Inspect". Look for the "grid" badge next to the element and click it to see the grid overlay!</p>
+  </div>
+
+  <!-- The Grid Container -->
+  <div class="grid-container">
+    <!-- Grid Items - automatically placed left-to-right, top-to-bottom -->
+    <div class="grid-item">1</div>
+    <div class="grid-item">2</div>
+    <div class="grid-item">3</div>
+    <div class="grid-item">4</div>
+    <div class="grid-item">5</div>
+    <div class="grid-item">6</div>
+  </div>
+
+  <div class="explanation" style="margin-top: 2rem;">
+    <h3>What's Happening:</h3>
+    <ul>
+      <li>Items 1-3 automatically fill the first row (3 columns)</li>
+      <li>Items 4-6 automatically fill the second row</li>
+      <li>Grid creates rows automatically as needed</li>
+      <li>All spacing is handled by the <code>gap</code> property</li>
+    </ul>
+
+    <h3>Key Concept - The fr Unit:</h3>
+    <p><strong>1fr = 1 "flexible fraction"</strong> - Think of it like slicing a pizza:</p>
+    <ul>
+      <li><code>1fr 1fr 1fr</code> = 3 equal slices (each gets 1/3)</li>
+      <li><code>2fr 1fr 1fr</code> = First slice is twice as big (2/4, 1/4, 1/4)</li>
+      <li><code>1fr 2fr</code> = Second slice is twice as big as first (1/3, 2/3)</li>
+    </ul>
+
+    <h3>Real-World Use:</h3>
+    <p>This exact pattern is perfect for:</p>
+    <ul>
+      <li>Instagram-style photo grids</li>
+      <li>Product catalog displays (e-commerce)</li>
+      <li>Team member cards on "About Us" pages</li>
+      <li>Blog post previews in a grid</li>
+    </ul>
+  </div>
+
+</body>
+</html>

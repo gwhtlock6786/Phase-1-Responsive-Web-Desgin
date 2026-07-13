@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heading Hierarchy - Restaurant Menu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            line-height: 1.6;
+        }
+
+        /* Visual hierarchy that matches heading levels */
+        h1 { font-size: 2.5rem; color: #1976d2; border-bottom: 3px solid #1976d2; }
+        h2 { font-size: 2rem; color: #388e3c; border-bottom: 2px solid #388e3c; margin-top: 2rem; }
+        h3 { font-size: 1.5rem; color: #f57c00; margin-top: 1.5rem; }
+        h4 { font-size: 1.25rem; color: #7b1fa2; margin-top: 1rem; }
+        h5 { font-size: 1.1rem; color: #c2185b; margin-top: 0.75rem; }
+        h6 { font-size: 1rem; color: #455a64; margin-top: 0.5rem; }
+
+        .bad-example { background: #ffebee; padding: 1rem; border-left: 4px solid #c62828; margin: 2rem 0; }
+        .good-example { background: #e8f5e9; padding: 1rem; border-left: 4px solid #2e7d32; margin: 2rem 0; }
+        .note { background: #fff3e0; padding: 1rem; border-left: 4px solid #f57c00; margin: 2rem 0; }
+    </style>
+</head>
+<body>
+    <!--
+    WHY HEADING HIERARCHY MATTERS:
+    - Screen readers can navigate by heading level (H key to jump)
+    - Users can get document outline to understand structure
+    - Skipping levels confuses navigation and understanding
+    - Proper hierarchy shows content relationships
+
+    RESTAURANT MENU ANALOGY:
+    Think of headings like a restaurant menu hierarchy:
+    - H1 = Restaurant name (only ONE at top)
+    - H2 = Menu sections (Appetizers, Entrees, Desserts)
+    - H3 = Subsections (Hot Appetizers, Cold Appetizers)
+    - H4 = Specific items (Buffalo Wings)
+    - H5 = Item variations (Mild, Medium, Hot)
+    - H6 = Details (Served with ranch or blue cheese)
+
+    Just like you wouldn't put "Buffalo Wings" before "Appetizers",
+    you shouldn't skip heading levels!
+    -->
+
+    <h1>Joe's Pizza Menu</h1>
+    <p>Welcome to Joe's! Here's our complete menu with authentic New York style pizza.</p>
+
+    <!-- LEVEL 2: Major section -->
+    <h2>Appetizers</h2>
+    <p>Start your meal with one of our delicious appetizers</p>
+
+        <!-- LEVEL 3: Subsection within Appetizers -->
+        <h3>Hot Appetizers</h3>
+
+            <!-- LEVEL 4: Specific item -->
+            <h4>Buffalo Wings</h4>
+            <p>Crispy chicken wings tossed in your choice of sauce</p>
+
+                <!-- LEVEL 5: Variations of the item -->
+                <h5>Sauce Options</h5>
+                <ul>
+                    <li>Mild Buffalo</li>
+                    <li>Medium Buffalo</li>
+                    <li>Hot Buffalo</li>
+                    <li>BBQ</li>
+                </ul>
+
+                <!-- LEVEL 6: Fine details -->
+                <h6>Served With</h6>
+                <p>Celery sticks and your choice of ranch or blue cheese dressing</p>
+
+            <h4>Mozzarella Sticks</h4>
+            <p>Six breaded mozzarella sticks served with marinara sauce</p>
+
+        <h3>Cold Appetizers</h3>
+
+            <h4>Caesar Salad</h4>
+            <p>Crisp romaine lettuce, parmesan cheese, croutons, Caesar dressing</p>
+
+            <h4>Caprese Salad</h4>
+            <p>Fresh mozzarella, tomatoes, basil, balsamic glaze</p>
+
+    <!-- LEVEL 2: Another major section -->
+    <h2>Pizza</h2>
+    <p>Our signature New York style pizzas, available in small (12"), medium (14"), or large (16")</p>
+
+        <h3>Classic Pizzas</h3>
+
+            <h4>Margherita</h4>
+            <p>Tomato sauce, fresh mozzarella, basil</p>
+
+            <h4>Pepperoni</h4>
+            <p>Tomato sauce, mozzarella, premium pepperoni</p>
+
+        <h3>Specialty Pizzas</h3>
+
+            <h4>The Works</h4>
+            <p>Pepperoni, sausage, mushrooms, onions, green peppers</p>
+
+            <h4>White Pizza</h4>
+            <p>Ricotta, mozzarella, garlic, olive oil (no tomato sauce)</p>
+
+    <h2>Beverages</h2>
+
+        <h3>Soft Drinks</h3>
+        <p>Coca-Cola, Sprite, Fanta Orange, Root Beer</p>
+
+        <h3>Specialty Drinks</h3>
+        <p>Italian Soda, Iced Tea, Fresh Lemonade</p>
+
+    <hr>
+
+    <!-- EXAMPLES OF WHAT NOT TO DO -->
+    <div class="bad-example">
+        <h3>❌ BAD EXAMPLE: Skipping Levels</h3>
+        <pre>
+&lt;h1&gt;Menu&lt;/h1&gt;
+&lt;h4&gt;Pizza&lt;/h4&gt;  <!-- Skipped h2 and h3! -->
+&lt;h2&gt;Margherita&lt;/h2&gt;  <!-- Going backwards! -->
+        </pre>
+        <p><strong>Problem:</strong> Screen reader users get confused outline, can't navigate properly</p>
+    </div>
+
+    <div class="bad-example">
+        <h3>❌ BAD EXAMPLE: Using Headings for Style Only</h3>
+        <pre>
+&lt;h3&gt;This text is big&lt;/h3&gt;
+&lt;p&gt;But it's not actually a heading&lt;/p&gt;
+        </pre>
+        <p><strong>Problem:</strong> Screen readers announce fake headings, breaking document outline</p>
+        <p><strong>Solution:</strong> Use CSS for styling, not heading tags: <code>&lt;p class="text-2xl font-bold"&gt;</code></p>
+    </div>
+
+    <div class="good-example">
+        <h3>✅ GOOD EXAMPLE: Proper Hierarchy</h3>
+        <pre>
+&lt;h1&gt;Restaurant Name&lt;/h1&gt;
+  &lt;h2&gt;Appetizers&lt;/h2&gt;
+    &lt;h3&gt;Hot Appetizers&lt;/h3&gt;
+      &lt;h4&gt;Buffalo Wings&lt;/h4&gt;
+  &lt;h2&gt;Pizza&lt;/h2&gt;
+    &lt;h3&gt;Classic Pizzas&lt;/h3&gt;
+      &lt;h4&gt;Margherita&lt;/h4&gt;
+        </pre>
+        <p><strong>Why This Works:</strong> Clear parent-child relationships, no skipped levels, logical flow</p>
+    </div>
+
+    <div class="note">
+        <h3>🔍 HEADING HIERARCHY RULES</h3>
+        <ol>
+            <li><strong>Only ONE h1 per page</strong> - This is the page title/name</li>
+            <li><strong>Don't skip levels</strong> - Go h1 → h2 → h3, not h1 → h3</li>
+            <li><strong>You CAN go backwards</strong> - h4 → h2 is OK (new section at h2 level)</li>
+            <li><strong>Hierarchy shows relationships</strong>:
+                <ul>
+                    <li>h3 under h2 = subsection</li>
+                    <li>Another h2 = sibling section</li>
+                    <li>h4 under h3 = sub-subsection</li>
+                </ul>
+            </li>
+            <li><strong>Use CSS for size</strong> - Don't pick headings based on visual size</li>
+            <li><strong>Describe content</strong> - Headings should summarize what follows</li>
+        </ol>
+    </div>
+
+    <div class="note">
+        <h3>🧪 TESTING YOUR HEADING HIERARCHY</h3>
+        <ol>
+            <li><strong>Chrome DevTools</strong>:
+                <ul>
+                    <li>Right-click page → Inspect</li>
+                    <li>Find Elements panel</li>
+                    <li>Look for h1, h2, h3, etc. tags</li>
+                    <li>Check: Are they in correct order? Any skipped levels?</li>
+                </ul>
+            </li>
+            <li><strong>Screen Reader</strong> (NVDA or VoiceOver):
+                <ul>
+                    <li>Press H key to jump to next heading</li>
+                    <li>Screen reader announces heading level ("Heading level 2: Appetizers")</li>
+                    <li>Check: Does outline make sense? Can you navigate easily?</li>
+                </ul>
+            </li>
+            <li><strong>Lighthouse Audit</strong>:
+                <ul>
+                    <li>Run accessibility audit</li>
+                    <li>Check "Headings don't skip levels" pass/fail</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <!--
+    COMMON STUDENT MISTAKES:
+
+    ❌ Mistake 1: "I need big text, so I'll use h1"
+    Reality: Use CSS for size! <p class="text-4xl font-bold">
+    Headings are for STRUCTURE, not STYLE
+
+    ❌ Mistake 2: "I have 5 major sections, so 5 h1 tags"
+    Reality: Only ONE h1 (page title), then h2 for major sections
+
+    ❌ Mistake 3: "Going h2 → h4 is fine, right?"
+    Reality: NEVER skip levels going down. Always increment by 1
+
+    ❌ Mistake 4: "I'll number my sections so: h3, h4, h5, h6, h7"
+    Reality: h7 doesn't exist! Only h1-h6. And you're probably skipping levels
+
+    ✅ REAL-WORLD EXAMPLE:
+    Imagine explaining your menu structure to a blind customer on the phone:
+    - "We have 4 main sections: Appetizers, Pizza, Pasta, and Beverages" (h2 level)
+    - "Under Appetizers, we have Hot and Cold options" (h3 level)
+    - "Our hot appetizers include Wings and Mozzarella Sticks" (h4 level)
+
+    Your heading structure should match that natural spoken hierarchy!
+    -->
+
+</body>
+</html>

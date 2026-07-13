@@ -1,0 +1,173 @@
+/* ========================================
+   GLOBAL PAGE STYLES
+   Styles applied to the entire website
+======================================== */
+
+body {
+  font-family: Arial, sans-serif; /* Changes the website font */
+
+  margin: 0; /* Removes browser spacing */
+
+  background-color: #f5f5f5; /* Light gray page background */
+
+  color: #333; /* Dark gray text */
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+header {
+  background-color: #b22222; /* Pizza red */
+
+  color: white; /* White text */
+
+  text-align: center; /* Center everything */
+
+  padding: 40px;
+}
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
+nav {
+  display: flex; /* Turns links into Flexbox */
+
+  justify-content: center; /* Centers navigation */
+
+  gap: 30px; /* Space between links */
+
+  margin-top: 20px;
+}
+
+nav a {
+  color: white;
+
+  text-decoration: none;
+
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: gold;
+}
+
+/* ========================================
+   MAIN CONTENT
+======================================== */
+
+main {
+  max-width: 1100px; /* Prevents content from stretching */
+
+  margin: auto; /* Centers page */
+
+  padding: 30px;
+}
+
+/* ========================================
+   SECTIONS
+======================================== */
+
+section {
+  background-color: white;
+
+  padding: 30px;
+
+  margin-bottom: 25px;
+
+  border-radius: 8px;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ========================================
+   MENU FLEXBOX CONTAINER
+======================================== */
+
+.menu-container {
+  display: flex; /* Places cards side-by-side */
+
+  justify-content: center; /* Centers cards */
+
+  gap: 20px; /* Space between cards */
+
+  flex-wrap: wrap; /* Wraps cards on smaller screens */
+}
+
+/* ========================================
+   MENU CARDS
+======================================== */
+
+.menu-card {
+  width: 250px;
+
+  border: 1px solid #ddd;
+
+  border-radius: 8px;
+
+  padding: 20px;
+
+  text-align: center;
+
+  transition: transform 0.3s;
+}
+
+.menu-card:hover {
+  transform: translateY(-5px);
+}
+
+/* ========================================
+   BUSINESS HOURS LIST
+======================================== */
+
+ul {
+  line-height: 2;
+}
+
+/* ========================================
+   MAP
+======================================== */
+
+iframe {
+  width: 100%; /* Makes map responsive */
+
+  height: 350px;
+
+  border: none;
+
+  border-radius: 50px;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+footer {
+  background-color: #222;
+
+  color: white;
+
+  text-align: center;
+
+  padding: 20px;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   Applied on tablets and phones
+======================================== */
+
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column; /* Stack navigation vertically */
+
+    gap: 15px;
+  }
+
+  .menu-container {
+    flex-direction: column; /* Stack menu cards */
+
+    align-items: center;
+  }
+}

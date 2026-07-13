@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella's Italian Restaurant</title>
+    <link rel="stylesheet" href="styles.css">
+    <!--
+        PURPOSE: Complete restaurant website with INTENTIONAL browser compatibility bugs
+        USE: Students test this in Chrome, Firefox, and Safari/Edge to find bugs
+        BUGS INCLUDED:
+        1. Navigation flexbox missing vendor prefixes (Firefox/Safari)
+        2. Hero animation missing vendor prefixes (Safari)
+        3. Button transitions missing vendor prefixes (Safari)
+        4. CSS variables without fallbacks (older browsers)
+        5. Transform property missing prefixes (Safari)
+    -->
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="logo">🍝 Bella's Italian</div>
+        <ul class="nav-menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Authentic Italian Cuisine</h1>
+            <p class="hero-subtitle">Family recipes passed down for generations</p>
+            <button class="btn-primary">View Menu</button>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section class="menu-section">
+        <div class="container">
+            <h2 class="section-title">Today's Specials</h2>
+
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="card-image" style="background-color: #e0e0e0;">
+                        <span style="font-size: 4rem;">🍕</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Margherita Pizza</h3>
+                        <p class="price">$14.99</p>
+                        <p>Fresh mozzarella, tomatoes, basil, extra virgin olive oil</p>
+                        <button class="btn-secondary">Order Now</button>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-image" style="background-color: #e0e0e0;">
+                        <span style="font-size: 4rem;">🍝</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Fettuccine Alfredo</h3>
+                        <p class="price">$16.99</p>
+                        <p>Handmade pasta in creamy parmesan sauce</p>
+                        <button class="btn-secondary">Order Now</button>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-image" style="background-color: #e0e0e0;">
+                        <span style="font-size: 4rem;">🥗</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Caesar Salad</h3>
+                        <p class="price">$9.99</p>
+                        <p>Crisp romaine, parmesan, homemade croutons</p>
+                        <button class="btn-secondary">Order Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section">
+        <div class="container">
+            <h2 class="section-title">Our Story</h2>
+            <div class="about-content">
+                <p>
+                    For over 30 years, Bella's Italian has been serving authentic Italian cuisine
+                    to our community. Our recipes come straight from Naples, passed down through
+                    three generations of the Rossi family.
+                </p>
+                <p>
+                    Every dish is prepared fresh daily using locally-sourced ingredients and
+                    traditional cooking methods. When you dine at Bella's, you're not just
+                    getting a meal – you're experiencing a piece of Italian heritage.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Visit Us</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Location</h3>
+                    <p>123 Main Street</p>
+                    <p>Portland, Oregon 97204</p>
+
+                    <h3 style="margin-top: 2rem;">Hours</h3>
+                    <p>Monday - Friday: 11am - 10pm</p>
+                    <p>Saturday - Sunday: 10am - 11pm</p>
+
+                    <h3 style="margin-top: 2rem;">Contact</h3>
+                    <p>Phone: (503) 555-0123</p>
+                    <p>Email: info@bellasitalian.com</p>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <input type="text" placeholder="Your Name" class="form-input">
+                        <input type="email" placeholder="Your Email" class="form-input">
+                        <textarea placeholder="Your Message" class="form-textarea"></textarea>
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2025 Bella's Italian Restaurant. All rights reserved.</p>
+    </footer>
+</body>
+</html>

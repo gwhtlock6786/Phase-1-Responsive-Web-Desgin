@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missing Vendor Prefixes - Before & After</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .column {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .column h2 {
+            color: #dc3545;
+            margin-bottom: 1rem;
+        }
+
+        .column.fixed h2 {
+            color: #28a745;
+        }
+
+        .example-box {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+        }
+
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 0.9rem;
+        }
+
+        .demo-button-broken {
+            padding: 12px 24px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            /* BROKEN: Missing vendor prefixes */
+            transition: all 0.3s ease;
+        }
+
+        .demo-button-broken:hover {
+            background-color: #0056b3;
+            transform: scale(1.1);
+        }
+
+        .demo-button-fixed {
+            padding: 12px 24px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            /* FIXED: Has all vendor prefixes */
+            -webkit-transition: all 0.3s ease;
+            -moz-transition: all 0.3s ease;
+            -o-transition: all 0.3s ease;
+            transition: all 0.3s ease;
+        }
+
+        .demo-button-fixed:hover {
+            background-color: #218838;
+            -webkit-transform: scale(1.1);
+            -moz-transform: scale(1.1);
+            -ms-transform: scale(1.1);
+            transform: scale(1.1);
+        }
+
+        /* Broken animation */
+        @keyframes slideIn-broken {
+            from {
+                transform: translateX(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .anim-box-broken {
+            background-color: #dc3545;
+            color: white;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 6px;
+            animation: slideIn-broken 1s ease-out;
+        }
+
+        /* Fixed animation */
+        @-webkit-keyframes slideIn-fixed {
+            from {
+                -webkit-transform: translateX(-50px);
+                opacity: 0;
+            }
+            to {
+                -webkit-transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn-fixed {
+            from {
+                transform: translateX(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .anim-box-fixed {
+            background-color: #28a745;
+            color: white;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 6px;
+            -webkit-animation: slideIn-fixed 1s ease-out;
+            animation: slideIn-fixed 1s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <h1>Common Bug: Missing Vendor Prefixes</h1>
+
+    <div class="comparison">
+        <!-- BEFORE (BROKEN) -->
+        <div class="column">
+            <h2>❌ BEFORE (Broken in Safari)</h2>
+
+            <h3>Example 1: Button Transition</h3>
+            <div class="example-box">
+                <button class="demo-button-broken">Hover Me (Broken)</button>
+                <p style="margin-top: 1rem;"><strong>Test:</strong> Hover over this button in Safari. Transition may not work smoothly or at all.</p>
+            </div>
+
+            <h4>Broken Code:</h4>
+            <pre>.button {
+  transition: all 0.3s ease; /* Missing vendor prefixes! */
+}
+
+.button:hover {
+  transform: scale(1.1);      /* Missing vendor prefixes! */
+}</pre>
+
+            <h3>Example 2: Animation</h3>
+            <div class="example-box">
+                <div class="anim-box-broken">
+                    Refresh page - Does this slide in? (May fail in Safari)
+                </div>
+            </div>
+
+            <h4>Broken Code:</h4>
+            <pre>@keyframes slideIn {
+  from {
+    transform: translateX(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.box {
+  animation: slideIn 1s ease-out; /* Missing vendor prefixes! */
+}</pre>
+        </div>
+
+        <!-- AFTER (FIXED) -->
+        <div class="column fixed">
+            <h2>✅ AFTER (Works Everywhere)</h2>
+
+            <h3>Example 1: Button Transition</h3>
+            <div class="example-box">
+                <button class="demo-button-fixed">Hover Me (Fixed)</button>
+                <p style="margin-top: 1rem;"><strong>Test:</strong> This works in ALL browsers including Safari!</p>
+            </div>
+
+            <h4>Fixed Code:</h4>
+            <pre>.button {
+  /* Safari/Chrome */
+  -webkit-transition: all 0.3s ease;
+  /* Firefox */
+  -moz-transition: all 0.3s ease;
+  /* Opera */
+  -o-transition: all 0.3s ease;
+  /* Standard (always last) */
+  transition: all 0.3s ease;
+}
+
+.button:hover {
+  -webkit-transform: scale(1.1);
+  -moz-transform: scale(1.1);
+  -ms-transform: scale(1.1);
+  transform: scale(1.1);
+}</pre>
+
+            <h3>Example 2: Animation</h3>
+            <div class="example-box">
+                <div class="anim-box-fixed">
+                    Refresh page - This slides in everywhere!
+                </div>
+            </div>
+
+            <h4>Fixed Code:</h4>
+            <pre>/* Safari/Chrome keyframes */
+@-webkit-keyframes slideIn {
+  from {
+    -webkit-transform: translateX(-50px);
+    opacity: 0;
+  }
+  to {
+    -webkit-transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Standard keyframes */
+@keyframes slideIn {
+  from {
+    transform: translateX(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.box {
+  -webkit-animation: slideIn 1s ease-out;
+  animation: slideIn 1s ease-out;
+}</pre>
+        </div>
+    </div>
+
+    <div style="background-color: #fff3cd; padding: 2rem; border-radius: 8px; border: 2px solid #ffc107;">
+        <h2 style="color: #856404;">🎓 What You Learned:</h2>
+        <ul style="color: #856404; margin-left: 2rem;">
+            <li>Vendor prefixes are needed for <code>transition</code>, <code>animation</code>, <code>transform</code></li>
+            <li>Always put the standard property LAST (after all vendor prefixes)</li>
+            <li>Keyframe animations need BOTH <code>@-webkit-keyframes</code> and <code>@keyframes</code></li>
+            <li>Test in Safari specifically - it needs <code>-webkit-</code> prefix most often</li>
+        </ul>
+    </div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Article Element Example - Restaurant Review</title>
+  <style>
+    /* Basic styling to make example easier to read */
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    article {
+      border: 2px solid #333;
+      padding: 20px;
+      background-color: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+  <!--
+    ARTICLE ELEMENT EXPLANATION:
+    <article> is a semantic HTML5 element for self-contained content.
+
+    Think of it this way:
+    - Could this content be published alone and make sense? YES = article
+    - A restaurant review stands on its own - you could share it on social media
+    - A blog post, news article, menu item, or review = article
+
+    WHY USE <article> instead of <div>?
+    - Screen readers announce "article" so users know it's complete content
+    - Search engines understand this is important standalone content
+    - Other developers immediately understand the purpose
+    - Professional web development standard
+  -->
+
+  <article>
+    <!--
+      Inside the article, we use proper heading hierarchy
+      h2 because the page h1 would be the site title
+    -->
+    <h2>Joe's Pizza House - A Brooklyn Classic</h2>
+
+    <!-- Meta information about the review -->
+    <p><strong>Reviewed by:</strong> Maria Santos | <strong>Date:</strong> March 15, 2025</p>
+
+    <!-- The review content -->
+    <p>
+      After 40 years in business, Joe's Pizza House remains a neighborhood treasure.
+      Located on Atlantic Avenue, this family-owned pizzeria serves authentic
+      New York-style pizza with a secret sauce recipe passed down through three generations.
+    </p>
+
+    <p>
+      The margherita pizza is their signature dish - thin crust perfectly charred,
+      fresh mozzarella that melts in your mouth, and basil picked from their
+      garden behind the restaurant. At $18 for a large pie, it's affordable
+      for families and worth every penny.
+    </p>
+
+    <p>
+      <strong>Atmosphere:</strong> Casual and welcoming, with red-checkered tablecloths
+      and walls covered in customer photos from decades past.
+    </p>
+
+    <p>
+      <strong>Service:</strong> Friendly and fast. The owner, Maria Joe (Joe's granddaughter),
+      greets every customer by name.
+    </p>
+
+    <p>
+      <strong>Rating:</strong> ⭐⭐⭐⭐⭐ 5/5 stars
+    </p>
+
+    <p>
+      <strong>Bottom Line:</strong> If you want authentic Brooklyn pizza made with
+      love and tradition, Joe's Pizza House is a must-visit.
+    </p>
+  </article>
+
+  <!--
+    STUDENT LEARNING QUESTIONS:
+    1. Could you share JUST this article on social media and would it make sense? YES!
+    2. Does the article have a clear beginning, middle, and end? YES!
+    3. Is this content about ONE specific thing (the restaurant review)? YES!
+
+    That's why <article> is the right choice here.
+
+    COMMON MISTAKE:
+    Students often use <div class="review"> instead of <article>.
+    Divs are GENERIC (no meaning). Articles are SEMANTIC (have meaning).
+    Always choose semantic HTML when possible!
+  -->
+</body>
+</html>

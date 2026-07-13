@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tailwind Typography Utilities</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-8">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-3xl font-bold text-gray-800 mb-8 text-center">Tailwind Typography</h1>
+
+    <!-- Text Size -->
+    <section class="mb-12 bg-white p-6 rounded-lg shadow">
+      <h2 class="text-xl font-semibold text-gray-700 mb-4">Text Sizes (text-*)</h2>
+      <div class="space-y-2">
+        <p class="text-xs">text-xs (12px) - Very small text</p>
+        <p class="text-sm">text-sm (14px) - Small text</p>
+        <p class="text-base">text-base (16px) - Normal/default text</p>
+        <p class="text-lg">text-lg (18px) - Large text</p>
+        <p class="text-xl">text-xl (20px) - Extra large text</p>
+        <p class="text-2xl">text-2xl (24px) - 2x extra large</p>
+        <p class="text-3xl">text-3xl (30px) - 3x extra large</p>
+        <p class="text-4xl">text-4xl (36px) - 4x extra large</p>
+        <p class="text-5xl">text-5xl (48px) - 5x extra large</p>
+      </div>
+    </section>
+
+    <!-- Font Weight -->
+    <section class="mb-12 bg-white p-6 rounded-lg shadow">
+      <h2 class="text-xl font-semibold text-gray-700 mb-4">Font Weight (font-*)</h2>
+      <div class="space-y-2">
+        <p class="font-thin text-lg">font-thin (100) - Very thin</p>
+        <p class="font-light text-lg">font-light (300) - Light</p>
+        <p class="font-normal text-lg">font-normal (400) - Normal/regular</p>
+        <p class="font-medium text-lg">font-medium (500) - Medium</p>
+        <p class="font-semibold text-lg">font-semibold (600) - Semi-bold</p>
+        <p class="font-bold text-lg">font-bold (700) - Bold</p>
+        <p class="font-extrabold text-lg">font-extrabold (800) - Extra bold</p>
+        <p class="font-black text-lg">font-black (900) - Black (heaviest)</p>
+      </div>
+    </section>
+
+    <!-- Text Alignment -->
+    <section class="mb-12 bg-white p-6 rounded-lg shadow">
+      <h2 class="text-xl font-semibold text-gray-700 mb-4">Text Alignment</h2>
+      <div class="space-y-4">
+        <p class="text-left bg-gray-100 p-2">text-left (default)</p>
+        <p class="text-center bg-gray-100 p-2">text-center</p>
+        <p class="text-right bg-gray-100 p-2">text-right</p>
+        <p class="text-justify bg-gray-100 p-2">text-justify - Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      </div>
+    </section>
+
+    <!-- Restaurant Menu Example -->
+    <section class="bg-white p-6 rounded-lg shadow">
+      <h2 class="text-xl font-semibold text-gray-700 mb-6">Restaurant Menu Example</h2>
+
+      <div class="border-b-2 border-gray-200 pb-4 mb-4">
+        <h3 class="text-3xl font-bold text-gray-900 mb-2">Appetizers</h3>
+
+        <div class="mb-4">
+          <div class="flex justify-between items-baseline mb-1">
+            <h4 class="text-xl font-semibold text-gray-800">Buffalo Wings</h4>
+            <span class="text-lg font-bold text-green-600">$12.99</span>
+          </div>
+          <p class="text-base text-gray-600">Crispy chicken wings tossed in spicy buffalo sauce</p>
+        </div>
+
+        <div class="mb-4">
+          <div class="flex justify-between items-baseline mb-1">
+            <h4 class="text-xl font-semibold text-gray-800">Mozzarella Sticks</h4>
+            <span class="text-lg font-bold text-green-600">$9.99</span>
+          </div>
+          <p class="text-base text-gray-600">Golden fried mozzarella with marinara sauce</p>
+        </div>
+      </div>
+
+      <div class="mt-6 p-4 bg-gray-50 rounded">
+        <h4 class="font-semibold text-gray-700 mb-2">Typography Used:</h4>
+        <ul class="text-sm text-gray-600 space-y-1">
+          <li>• Section heading: text-3xl font-bold</li>
+          <li>• Item name: text-xl font-semibold</li>
+          <li>• Price: text-lg font-bold</li>
+          <li>• Description: text-base text-gray-600</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

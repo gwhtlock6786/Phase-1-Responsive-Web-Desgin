@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hero Section Example</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+
+  <!-- ========================================
+       HERO SECTION EXAMPLE
+       Professional introduction section
+       ======================================== -->
+
+  <!-- HERO PATTERN 1: Gradient Background with CTA -->
+  <section class="bg-gradient-to-r from-blue-500 to-purple-600 text-white py-20 px-6 text-center">
+    <!-- Container limits width and centers content -->
+    <div class="max-w-4xl mx-auto">
+
+      <!-- Main heading - large and bold -->
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
+        Hi, I'm Alex Johnson
+      </h1>
+
+      <!-- Subtitle with role/description -->
+      <p class="text-lg md:text-xl lg:text-2xl mb-8">
+        Full-Stack Developer | Problem Solver | Former Restaurant Manager
+      </p>
+
+      <!-- Call-to-action button -->
+      <a href="#projects"
+         class="bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors inline-block">
+        View My Work
+      </a>
+    </div>
+  </section>
+
+  <!-- HERO PATTERN 2: Solid Background with Image -->
+  <section class="bg-gray-900 text-white py-24 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
+
+      <!-- Hero content (text) - left side on desktop, top on mobile -->
+      <div class="flex-1 text-center md:text-left">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">
+          Building the Web, One Line at a Time
+        </h1>
+        <p class="text-xl mb-6">
+          I'm Maria Garcia, a web developer passionate about creating accessible,
+          responsive websites that solve real problems.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+          <a href="#projects" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg transition-colors">
+            See Projects
+          </a>
+          <a href="#contact" class="bg-transparent border-2 border-white hover:bg-white hover:text-gray-900 text-white px-6 py-3 rounded-lg transition-colors">
+            Contact Me
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero image - right side on desktop, bottom on mobile -->
+      <div class="flex-1">
+        <div class="w-64 h-64 md:w-80 md:h-80 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 mx-auto flex items-center justify-center text-8xl">
+          👨‍💻
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HERO PATTERN 3: Minimalist Text-Only -->
+  <section class="bg-white py-32 px-6 text-center">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-4">
+        Jordan Lee
+      </h1>
+      <p class="text-xl md:text-2xl text-gray-600 mb-8">
+        Crafting beautiful, functional web experiences
+      </p>
+      <div class="flex gap-6 justify-center text-gray-600">
+        <a href="#" class="hover:text-blue-500 transition-colors">GitHub</a>
+        <a href="#" class="hover:text-blue-500 transition-colors">LinkedIn</a>
+        <a href="#" class="hover:text-blue-500 transition-colors">Email</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESIGN NOTES:
+
+  Pattern 1 - Gradient + CTA:
+  - Best for: Eye-catching, modern portfolios
+  - Colors: Can change from-[color] to-[color] for different gradients
+  - Button: Rounded-full creates pill shape, hover:bg changes color on hover
+  - Responsive: Text sizes adjust with md: and lg: prefixes
+
+  Pattern 2 - Split Layout:
+  - Best for: Portfolios with photo or illustration
+  - Layout: Uses flexbox (flex flex-col md:flex-row)
+  - Responsive: Stacks vertically on mobile, side-by-side on desktop
+  - Buttons: Two CTAs (primary + secondary action)
+
+  Pattern 3 - Minimalist:
+  - Best for: Clean, professional portfolios
+  - Design: Lots of white space, simple typography
+  - Focus: Name and brief description only
+  - Responsive: Works at all sizes with minimal changes
+
+  CUSTOMIZATION TIPS:
+  - Change py-20 to py-32 for more vertical spacing
+  - Change text colors with text-[color]-[shade]
+  - Change background with bg-[color]-[shade]
+  - Add background images with bg-[url] classes
+  - Experiment with different gradient directions (to-r, to-l, to-b, to-t)
+
+  -->
+
+</body>
+</html>

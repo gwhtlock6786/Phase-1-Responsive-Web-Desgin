@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semantic HTML Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- HEADER: Top of page (branding / title area) -->
+    <header>
+      <p class="label">* HEADER - Top of Page *</p>
+      <h1>Golden Leaf Restaurant</h1>
+      <p>Fine Dining Experience Using Semantic HTML</p>
+    </header>
+
+    <!-- NAV: Navigation links (like table of contents) -->
+    <nav>
+      <p class="label">* NAV - Site Navigation *</p>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#specials">Specials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- MAIN: Primary content (ONLY ONE per page) -->
+    <main>
+      <p class="label">* MAIN - Primary Content Area *</p>
+
+      <!-- SECTION: Thematic grouping -->
+      <section id="menu">
+        <p class="label">* SECTION - Menu Items *</p>
+        <h2>Menu</h2>
+
+        <!-- ARTICLE: self-contained content -->
+        <article>
+          <p class="label">* ARTICLE - Menu Item *</p>
+          <h3>Grilled Salmon</h3>
+          <p>Fresh Atlantic salmon with herbs and lemon butter sauce.</p>
+        </article>
+
+        <article>
+          <p class="label">* ARTICLE - Menu Item *</p>
+          <h3>Herb Steak</h3>
+          <p>Grass-fed steak cooked to perfection with garlic glaze.</p>
+        </article>
+      </section>
+
+      <!-- ASIDE: Related but separate content -->
+      <aside>
+        <p class="label">* ASIDE - Sidebar Content *</p>
+        <h3>Chef’s Specials</h3>
+        <ul>
+          <li>Truffle Pasta</li>
+          <li>Seasonal Soup</li>
+          <li>Gold Leaf Dessert</li>
+        </ul>
+      </aside>
+
+      <!-- SECTION: Another thematic grouping -->
+      <section id="about">
+        <p class="label">* SECTION - About Restaurant *</p>
+        <h2>About Us</h2>
+        <p>
+          We are a fine dining restaurant focused on quality ingredients and
+          modern culinary techniques.
+        </p>
+      </section>
+    </main>
+
+    <!-- FOOTER: Bottom of page info -->
+    <footer>
+      <p class="label">* FOOTER - Bottom Information *</p>
+      <p>Golden Leaf Restaurant © 2026</p>
+      <p>123 Main Street, Culinary City</p>
+    </footer>
+  </body>
+</html>

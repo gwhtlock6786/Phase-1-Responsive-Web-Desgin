@@ -1,0 +1,167 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+/* =========================
+   MOBILE-FIRST NAVIGATION
+========================= */
+
+nav {
+  display: flex;
+  flex-direction: column; /* Vertical on mobile */
+  background-color: #222;
+  padding: 10px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 15px;
+  text-align: center;
+  border-bottom: 1px solid #444;
+  transition: 0.3s;
+}
+
+nav a:last-child {
+  border-bottom: none;
+}
+
+/* HOVER EFFECT */
+
+nav a:hover {
+  background-color: lightblue;
+  color: #222;
+  border-radius: 5px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+  background-color: #0077cc;
+  color: white;
+  text-align: center;
+  padding: 40px;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+main {
+  padding: 30px;
+  max-width: 1200px;
+  margin: auto;
+  background-color: white;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #222;
+  color: white;
+  margin-top: 20px;
+}
+
+/* =========================
+   PROJECT CARD LAYOUT
+========================= */
+
+.projects-container-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 6rem;
+}
+
+.projects-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  padding: 30px;
+}
+
+/* MOBILE: 1 CARD PER ROW */
+
+.project-card,
+.project-card-grid {
+  width: 100%;
+  max-width: 350px;
+  background-color: rgb(170, 163, 163);
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+/* IMAGE SIZE */
+
+.project-card img,
+.project-card-grid img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* HOVER EFFECT */
+
+.project-card:hover,
+.project-card-grid:hover {
+  transform: translateY(-8px);
+}
+
+/* =========================
+   TABLET (768px+)
+========================= */
+
+@media (min-width: 768px) {
+  /* Navigation becomes horizontal */
+  nav {
+    flex-direction: row; /* using this line to orient the navigation links horizontally on larger screens */
+    justify-content: center;
+    align-items: center;
+  }
+
+  nav a {
+    border-bottom: none;
+    border-right: 1px solid #444;
+    padding: 15px 25px;
+  }
+
+  nav a:last-child {
+    border-right: none;
+  }
+
+  /* Two cards per row */
+  .project-card {
+    width: calc(50% - 20px);
+    max-width: 300px;
+  }
+}
+
+/* =========================
+   DESKTOP (1024px+)
+========================= */
+
+@media (min-width: 1024px) {
+  /* Three cards per row */
+  .project-card {
+    width: calc(33.333% - 20px);
+    max-width: 300px;
+  }
+}

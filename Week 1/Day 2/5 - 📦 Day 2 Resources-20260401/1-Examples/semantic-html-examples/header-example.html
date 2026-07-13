@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!--
+  This file demonstrates the HEADER semantic element
+  <header> contains introductory content, logos, navigation
+  Think of it like the top of a restaurant menu or business card
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header Element Example</title>
+</head>
+<body>
+
+    <!--
+      <header> tag: Defines the header/top section of a page or section
+
+      WHY USE <header> instead of just <div>?
+      1. Tells browsers and screen readers "this is header content"
+      2. Makes code more readable for other developers
+      3. Helps search engines understand your page structure
+      4. Improves accessibility for users with disabilities
+
+      This is called SEMANTIC HTML - tags that describe their meaning
+    -->
+
+    <header>
+        <!--
+          Typical header contents:
+          - Business name/logo
+          - Tagline or slogan
+          - Navigation menu
+          - Contact info
+        -->
+
+        <!-- Logo or business name (usually an h1) -->
+        <h1>Sunset Grill & Bar</h1>
+
+        <!-- Tagline or slogan -->
+        <p>Fresh Food, Great Views, Good Times</p>
+
+        <!-- Navigation menu (we'll style this nicely with CSS tomorrow) -->
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="reservations.html">Reservations</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Contact info in header -->
+        <p>Call for reservations: <a href="tel:+15125551234">(512) 555-1234</a></p>
+    </header>
+
+    <!--
+      Everything AFTER the header is the main content
+      (We'll learn about <main> and other semantic tags next)
+    -->
+
+    <h2>Welcome to Sunset Grill</h2>
+    <p>Experience dining with a view of the beautiful Texas Hill Country sunset...</p>
+
+    <!--
+      MULTIPLE HEADERS
+      You can have MORE than one <header> on a page!
+      - One for the whole page (at the top)
+      - Individual headers for articles or sections
+    -->
+
+    <article>
+        <header>
+            <!-- This header is for THIS ARTICLE only -->
+            <h2>Chef's Special: Grilled Salmon</h2>
+            <p>Posted by Chef Maria | March 15, 2024</p>
+        </header>
+
+        <p>This week's special features Atlantic salmon with lemon butter sauce...</p>
+    </article>
+
+    <article>
+        <header>
+            <!-- Another article with its own header -->
+            <h2>Weekend Brunch Returns</h2>
+            <p>Posted by Manager John | March 12, 2024</p>
+        </header>
+
+        <p>We're excited to announce the return of our popular weekend brunch...</p>
+    </article>
+
+    <!--
+      WHAT GOES IN A HEADER:
+      ✅ Logo or site name
+      ✅ Navigation menu
+      ✅ Tagline or description
+      ✅ Search bar
+      ✅ Contact info
+
+      ❌ Main content of the page
+      ❌ Footer information
+      ❌ Sidebars
+    -->
+
+    <!--
+      HEADER vs DIV:
+      Both can look identical on the page, but <header> is better because:
+
+      <div id="header"> ← Just a container, no meaning
+      <header> ← Browser knows this is header content!
+
+      Screen readers announce "header" so users know where they are.
+      Search engines understand your page structure better.
+      Your code is more readable and maintainable.
+    -->
+
+</body>
+</html>

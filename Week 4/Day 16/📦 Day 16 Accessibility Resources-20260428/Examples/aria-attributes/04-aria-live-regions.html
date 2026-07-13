@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARIA Live Regions - Joe's Pizza Cart</title>
+    <style>
+        /*
+        TEACHING NOTE: aria-live tells screen readers to announce dynamic content changes.
+
+        Values:
+        - aria-live="off" → Don't announce (default)
+        - aria-live="polite" → Announce when user is idle (most common)
+        - aria-live="assertive" → Interrupt immediately announce (errors, urgent alerts)
+
+        Common use cases:
+        1. Shopping cart updates
+        2. Form validation messages
+        3. Status notifications
+        4. Loading indicators
+        5. Chat messages
+        6. Search results count
+
+        Screen reader announces content ONLY when it changes!
+        */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        .example-section {
+            background: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .example-section h2 {
+            margin-top: 0;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        /* Shopping cart styling */
+        .cart-container {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .cart-header {
+            background-color: #c62828;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-title {
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .cart-count {
+            background-color: #ffffff;
+            color: #c62828;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .cart-items {
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.3s;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item.flash {
+            background-color: #fff3cd;
+            animation: flashAnimation 1s;
+        }
+
+        @keyframes flashAnimation {
+            0%, 100% { background-color: white; }
+            50% { background-color: #fff3cd; }
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .item-price {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .qty-button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .qty-button:hover {
+            background-color: #2980b9;
+        }
+
+        .qty-button:focus {
+            outline: 3px solid #1565c0;
+            outline-offset: 2px;
+        }
+
+        .qty-display {
+            min-width: 40px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .remove-button {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 15px;
+        }
+
+        .remove-button:hover {
+            background-color: #c0392b;
+        }
+
+        .remove-button:focus {
+            outline: 3px solid #1565c0;
+            outline-offset: 2px;
+        }
+
+        .cart-summary {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-top: 2px solid #ddd;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 1.1em;
+        }
+
+        .summary-row.total {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #c62828;
+            border-top: 2px solid #ddd;
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+
+        /* Status messages */
+        .status-message {
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .status-success {
+            background-color: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .status-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .status-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border-left: 4px solid #17a2b8;
+        }
+
+        /* Live region for announcements */
+        .sr-only {
+            position: absolute;
+            left: -10000px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+
+        /* Form validation example */
+        .form-group {
+            margin: 20px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #bdc3c7;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        input.error {
+            border-color: #e74c3c;
+        }
+
+        input.success {
+            border-color: #27ae60;
+        }
+
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.25);
+        }
+
+        /* Search results */
+        .search-box {
+            margin: 20px 0;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #3498db;
+            border-radius: 4px;
+        }
+
+        .results-container {
+            margin-top: 15px;
+        }
+
+        .result-item {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            background-color: white;
+        }
+
+        .result-name {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .result-price {
+            color: #c62828;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        /* Code block */
+        .code-block {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            line-height: 1.4;
+        }
+
+        .code-block .good-code {
+            color: #2ecc71;
+        }
+
+        .code-block .comment {
+            color: #95a5a6;
+        }
+
+        .info-box {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            color: #1565c0;
+        }
+
+        .warning-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .warning-box h3 {
+            margin-top: 0;
+            color: #856404;
+        }
+
+        .checkout-button {
+            width: 100%;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .checkout-button:hover {
+            background-color: #229954;
+        }
+
+        .checkout-button:focus {
+            outline: 3px solid #1565c0;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <h1>ARIA Live Regions - Joe's Pizza Cart</h1>
+
+    <div class="info-box">
+        <h3>What is aria-live?</h3>
+        <p>
+            <strong>aria-live</strong> tells screen readers to announce dynamic content changes.
+            Without it, screen reader users don't know when content updates!
+        </p>
+        <p><strong>Values:</strong></p>
+        <ul>
+            <li><code>aria-live="off"</code> → Don't announce (default)</li>
+            <li><code>aria-live="polite"</code> → Announce when user is idle (most common)</li>
+            <li><code>aria-live="assertive"</code> → Interrupt and announce immediately (errors only)</li>
+        </ul>
+        <p><strong>Key rule:</strong> Screen readers only announce when content CHANGES, not on page load!</p>
+    </div>
+
+    <!-- EXAMPLE 1: Shopping cart with live updates -->
+    <div class="example-section">
+        <h2>Example 1: Shopping Cart Live Updates</h2>
+
+        <div class="cart-container">
+            <div class="cart-header">
+                <span class="cart-title">🛒 Your Cart</span>
+                <!-- aria-live="polite" announces cart count changes -->
+                <span class="cart-count" aria-live="polite" aria-atomic="true">
+                    <span id="cart-item-count">0</span> items
+                </span>
+            </div>
+
+            <div class="cart-items" id="cart-items-list">
+                <!-- Cart items will be added here dynamically -->
+                <p style="text-align: center; color: #7f8c8d; padding: 40px 20px;">
+                    Your cart is empty. Add some delicious pizzas!
+                </p>
+            </div>
+
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <!-- aria-live="polite" announces price changes -->
+                    <span id="subtotal" aria-live="polite">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax (8%):</span>
+                    <span id="tax" aria-live="polite">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery:</span>
+                    <span id="delivery" aria-live="polite">$3.99</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <!-- aria-live="polite" announces total changes -->
+                    <span id="total" aria-live="polite">$3.99</span>
+                </div>
+                <button class="checkout-button" onclick="checkout()">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen reader only announcements (hidden visually) -->
+        <div class="sr-only" aria-live="polite" aria-atomic="true" id="cart-announcements">
+            <!-- JavaScript will update this with announcements like "Margherita Pizza added to cart" -->
+        </div>
+
+        <!-- Test buttons to add pizzas -->
+        <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="checkout-button" style="width: auto; background-color: #3498db;" onclick="addPizza('Margherita', 12.99)">
+                Add Margherita Pizza
+            </button>
+            <button class="checkout-button" style="width: auto; background-color: #3498db;" onclick="addPizza('Pepperoni', 14.99)">
+                Add Pepperoni Pizza
+            </button>
+            <button class="checkout-button" style="width: auto; background-color: #3498db;" onclick="addPizza('Veggie Supreme', 15.99)">
+                Add Veggie Supreme
+            </button>
+        </div>
+
+        <div class="code-block">
+<span class="comment">&lt;!-- Cart item count with aria-live --&gt;</span>
+<span class="good-code">&lt;span class="cart-count" aria-live="polite" aria-atomic="true"&gt;</span>
+<span class="good-code">  &lt;span id="cart-item-count"&gt;0&lt;/span&gt; items</span>
+<span class="good-code">&lt;/span&gt;</span>
+
+<span class="comment">&lt;!-- Hidden announcements for screen readers --&gt;</span>
+<span class="good-code">&lt;div class="sr-only" aria-live="polite" id="cart-announcements"&gt;</span>
+<span class="good-code">&lt;/div&gt;</span>
+
+<span class="comment">// JavaScript updates announcement</span>
+<span class="good-code">const announcer = document.getElementById('cart-announcements');</span>
+<span class="good-code">announcer.textContent = 'Margherita Pizza added to cart';</span>
+<span class="comment">// Screen reader announces this!</span>
+        </div>
+    </div>
+
+    <!-- EXAMPLE 2: Form validation with live announcements -->
+    <div class="example-section">
+        <h2>Example 2: Form Validation (Live Error Announcements)</h2>
+
+        <form id="contact-form">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="your.email@example.com"
+                >
+                <!-- aria-live="assertive" for immediate error announcement -->
+                <div id="email-error" role="alert" aria-live="assertive" style="display: none;" class="status-error">
+                    <!-- Error message appears here -->
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="555-123-4567"
+                >
+                <div id="phone-error" role="alert" aria-live="assertive" style="display: none;" class="status-error">
+                    <!-- Error message appears here -->
+                </div>
+            </div>
+
+            <!-- Success messages use polite -->
+            <div id="form-success" aria-live="polite" style="display: none;" class="status-success">
+                ✓ Contact information saved successfully!
+            </div>
+        </form>
+
+        <div style="margin-top: 15px;">
+            <button class="checkout-button" style="width: auto; background-color: #3498db;" onclick="validateEmail()">
+                Test Email Validation
+            </button>
+            <button class="checkout-button" style="width: auto; background-color: #3498db;" onclick="validatePhone()">
+                Test Phone Validation
+            </button>
+        </div>
+
+        <div class="code-block">
+<span class="comment">&lt;!-- Error message with aria-live="assertive" --&gt;</span>
+<span class="good-code">&lt;div id="email-error" role="alert" aria-live="assertive"&gt;</span>
+<span class="good-code">&lt;/div&gt;</span>
+<span class="comment">&lt;!-- Immediately interrupts to announce errors --&gt;</span>
+
+<span class="comment">&lt;!-- Success message with aria-live="polite" --&gt;</span>
+<span class="good-code">&lt;div id="form-success" aria-live="polite"&gt;</span>
+<span class="good-code">&lt;/div&gt;</span>
+<span class="comment">&lt;!-- Waits until user is idle to announce --&gt;</span>
+        </div>
+    </div>
+
+    <!-- EXAMPLE 3: Live search results -->
+    <div class="example-section">
+        <h2>Example 3: Live Search Results Count</h2>
+
+        <div class="search-box">
+            <label for="pizza-search">Search Pizzas</label>
+            <input
+                type="search"
+                id="pizza-search"
+                class="search-input"
+                placeholder="Type to search... (try 'pep' or 'veg')"
+                oninput="searchPizzas(this.value)"
+            >
+            <!-- aria-live announces result count changes -->
+            <div id="search-status" aria-live="polite" aria-atomic="true" style="margin-top: 10px; color: #7f8c8d;">
+                Type to search our menu
+            </div>
+        </div>
+
+        <div class="results-container" id="search-results">
+            <!-- Results appear here -->
+        </div>
+
+        <div class="code-block">
+<span class="comment">&lt;!-- Search results count announcement --&gt;</span>
+<span class="good-code">&lt;div id="search-status" aria-live="polite" aria-atomic="true"&gt;</span>
+<span class="good-code">  Found 3 results for "pep"</span>
+<span class="good-code">&lt;/div&gt;</span>
+<span class="comment">&lt;!-- Screen reader announces: "Found 3 results for pep" --&gt;</span>
+        </div>
+    </div>
+
+    <!-- Best practices -->
+    <div class="info-box">
+        <h3>Best Practices for aria-live</h3>
+        <ul>
+            <li><strong>Use "polite" by default:</strong> Let screen reader finish current announcement first</li>
+            <li><strong>Use "assertive" only for errors:</strong> Interrupts user - use sparingly!</li>
+            <li><strong>Combine with aria-atomic="true":</strong> Announces entire region, not just changes</li>
+            <li><strong>Use role="alert" for errors:</strong> Automatically treated as assertive</li>
+            <li><strong>Keep messages brief:</strong> Long announcements are annoying</li>
+            <li><strong>Test with screen readers:</strong> Make sure announcements make sense</li>
+        </ul>
+    </div>
+
+    <div class="warning-box">
+        <h3>⚠️ Common Mistakes</h3>
+        <ul>
+            <li><strong>Adding aria-live after updating content:</strong> Must exist in DOM before changes!</li>
+            <li><strong>Using aria-live="assertive" everywhere:</strong> Interrupts constantly - very annoying</li>
+            <li><strong>Not using aria-atomic:</strong> Might announce only partial content</li>
+            <li><strong>Long-winded announcements:</strong> Keep it concise and relevant</li>
+            <li><strong>Forgetting to clear announcements:</strong> Old messages still in live region</li>
+        </ul>
+    </div>
+
+    <script>
+        // Shopping cart data
+        let cart = [];
+        let cartId = 0;
+
+        // Pizza database for search
+        const pizzaMenu = [
+            { name: 'Margherita Pizza', price: 12.99 },
+            { name: 'Pepperoni Pizza', price: 14.99 },
+            { name: 'Veggie Supreme Pizza', price: 15.99 },
+            { name: 'Meat Lovers Pizza', price: 16.99 },
+            { name: 'Hawaiian Pizza', price: 13.99 },
+            { name: 'BBQ Chicken Pizza', price: 15.99 },
+            { name: 'Supreme Pizza', price: 17.99 },
+            { name: 'White Pizza', price: 14.99 }
+        ];
+
+        function addPizza(name, price) {
+            const id = ++cartId;
+            cart.push({ id, name, price, quantity: 1 });
+            updateCart();
+
+            // Announce to screen readers
+            const announcer = document.getElementById('cart-announcements');
+            announcer.textContent = `${name} added to cart. Total items: ${cart.length}`;
+
+            // Clear announcement after 3 seconds so next one is fresh
+            setTimeout(() => {
+                announcer.textContent = '';
+            }, 3000);
+        }
+
+        function updateQuantity(id, change) {
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeItem(id);
+                } else {
+                    updateCart();
+
+                    // Announce quantity change
+                    const announcer = document.getElementById('cart-announcements');
+                    announcer.textContent = `${item.name} quantity updated to ${item.quantity}`;
+                    setTimeout(() => { announcer.textContent = ''; }, 3000);
+                }
+            }
+        }
+
+        function removeItem(id) {
+            const item = cart.find(i => i.id === id);
+            const itemName = item.name;
+            cart = cart.filter(i => i.id !== id);
+            updateCart();
+
+            // Announce removal
+            const announcer = document.getElementById('cart-announcements');
+            announcer.textContent = `${itemName} removed from cart`;
+            setTimeout(() => { announcer.textContent = ''; }, 3000);
+        }
+
+        function updateCart() {
+            const itemsList = document.getElementById('cart-items-list');
+            const itemCount = document.getElementById('cart-item-count');
+
+            if (cart.length === 0) {
+                itemsList.innerHTML = '<p style="text-align: center; color: #7f8c8d; padding: 40px 20px;">Your cart is empty. Add some delicious pizzas!</p>';
+                itemCount.textContent = '0';
+            } else {
+                itemsList.innerHTML = cart.map(item => `
+                    <div class="cart-item" id="item-${item.id}">
+                        <div class="item-details">
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-price">$${item.price.toFixed(2)} each</div>
+                        </div>
+                        <div class="quantity-controls">
+                            <button class="qty-button" onclick="updateQuantity(${item.id}, -1)" aria-label="Decrease quantity of ${item.name}">−</button>
+                            <span class="qty-display" aria-live="polite">${item.quantity}</span>
+                            <button class="qty-button" onclick="updateQuantity(${item.id}, 1)" aria-label="Increase quantity of ${item.name}">+</button>
+                            <button class="remove-button" onclick="removeItem(${item.id})" aria-label="Remove ${item.name} from cart">Remove</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                itemCount.textContent = cart.length;
+            }
+
+            // Update totals
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tax = subtotal * 0.08;
+            const delivery = subtotal > 0 ? 3.99 : 0;
+            const total = subtotal + tax + delivery;
+
+            document.getElementById('subtotal').textContent = '$' + subtotal.toFixed(2);
+            document.getElementById('tax').textContent = '$' + tax.toFixed(2);
+            document.getElementById('delivery').textContent = '$' + delivery.toFixed(2);
+            document.getElementById('total').textContent = '$' + total.toFixed(2);
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                const announcer = document.getElementById('cart-announcements');
+                announcer.textContent = 'Your cart is empty. Please add items before checking out.';
+                setTimeout(() => { announcer.textContent = ''; }, 3000);
+            } else {
+                const announcer = document.getElementById('cart-announcements');
+                announcer.textContent = 'Proceeding to checkout. Please wait.';
+                alert('Checkout functionality would go here!');
+            }
+        }
+
+        // Form validation examples
+        function validateEmail() {
+            const emailInput = document.getElementById('email');
+            const errorDiv = document.getElementById('email-error');
+            const email = emailInput.value;
+
+            if (!email || !email.includes('@')) {
+                emailInput.classList.add('error');
+                errorDiv.style.display = 'block';
+                errorDiv.textContent = '⚠ Please enter a valid email address';
+                // aria-live="assertive" will announce this immediately!
+            } else {
+                emailInput.classList.remove('error');
+                emailInput.classList.add('success');
+                errorDiv.style.display = 'none';
+            }
+        }
+
+        function validatePhone() {
+            const phoneInput = document.getElementById('phone');
+            const errorDiv = document.getElementById('phone-error');
+            const phone = phoneInput.value;
+
+            if (!phone || phone.length < 10) {
+                phoneInput.classList.add('error');
+                errorDiv.style.display = 'block';
+                errorDiv.textContent = '⚠ Please enter a valid 10-digit phone number';
+                // aria-live="assertive" announces immediately!
+            } else {
+                phoneInput.classList.remove('error');
+                phoneInput.classList.add('success');
+                errorDiv.style.display = 'none';
+            }
+        }
+
+        // Live search functionality
+        function searchPizzas(query) {
+            const resultsDiv = document.getElementById('search-results');
+            const statusDiv = document.getElementById('search-status');
+
+            if (!query) {
+                resultsDiv.innerHTML = '';
+                statusDiv.textContent = 'Type to search our menu';
+                return;
+            }
+
+            const results = pizzaMenu.filter(pizza =>
+                pizza.name.toLowerCase().includes(query.toLowerCase())
+            );
+
+            // Update status (aria-live announces this!)
+            statusDiv.textContent = `Found ${results.length} result${results.length !== 1 ? 's' : ''} for "${query}"`;
+
+            // Show results
+            if (results.length > 0) {
+                resultsDiv.innerHTML = results.map(pizza => `
+                    <div class="result-item">
+                        <div class="result-name">${pizza.name}</div>
+                        <div class="result-price">$${pizza.price.toFixed(2)}</div>
+                    </div>
+                `).join('');
+            } else {
+                resultsDiv.innerHTML = '<p style="color: #7f8c8d; padding: 20px;">No pizzas found matching your search.</p>';
+            }
+        }
+
+        // Initialize empty cart
+        updateCart();
+    </script>
+
+    <!-- TEACHING NOTES FOR INSTRUCTORS:
+
+    1. LIVE DEMONSTRATION:
+       - Turn on NVDA or VoiceOver
+       - Add pizza to cart
+       - Listen for announcement "Margherita Pizza added to cart"
+       - Change quantity
+       - Listen for "quantity updated to 2"
+       - Remove item
+       - Listen for "removed from cart"
+
+    2. KEY CONCEPTS TO EMPHASIZE:
+       - aria-live must exist in DOM BEFORE content changes
+       - "polite" waits for user to be idle
+       - "assertive" interrupts immediately (use sparingly!)
+       - aria-atomic="true" announces entire region
+       - Clear old announcements so new ones are distinct
+
+    3. COMMON STUDENT MISTAKES:
+       - Adding aria-live AFTER updating content (won't work!)
+       - Using assertive everywhere (very annoying to users)
+       - Not clearing old announcements (confusion)
+       - Announcing every keystroke (overwhelming)
+
+    4. HANDS-ON EXERCISE:
+       - Give students a static cart
+       - Have them add aria-live to cart count
+       - Write JavaScript to update cart
+       - Test with screen reader
+       - Verify announcements make sense
+
+    5. REAL-WORLD EXAMPLES:
+       - Amazon cart updates
+       - Twitter new tweet notifications
+       - Facebook message notifications
+       - Form validation errors
+       - All use aria-live!
+
+    6. DEBUGGING TIPS:
+       - Check aria-live exists before JavaScript runs
+       - Verify content actually changes (screen readers only announce changes)
+       - Test with multiple screen readers (NVDA, VoiceOver, JAWS)
+       - Keep announcements brief and useful
+
+    7. PORTFOLIO PROJECT TIP:
+       Any dynamic content must use aria-live:
+       - Shopping cart updates
+       - Form validation
+       - Search results count
+       - Success/error messages
+       - Loading states
+    -->
+</body>
+</html>

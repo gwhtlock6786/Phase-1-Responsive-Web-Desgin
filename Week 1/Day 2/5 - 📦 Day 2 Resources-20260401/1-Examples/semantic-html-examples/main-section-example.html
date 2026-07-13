@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<!--
+  This file demonstrates MAIN and SECTION semantic elements
+  These help organize your page content in a meaningful way
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main and Section Example</title>
+</head>
+<body>
+
+    <!-- Header (learned in previous file) -->
+    <header>
+        <h1>Downtown Coffee Roasters</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!--
+      <main> tag: Contains the PRIMARY content of the page
+      Think of this as the "meat" of your page - the main story
+
+      RULES FOR <main>:
+      1. Only ONE <main> per page
+      2. Should NOT be inside <header>, <footer>, <nav>, <aside>
+      3. Contains content that is unique to THIS page
+      4. Should NOT contain content repeated across pages (like navigation)
+    -->
+
+    <main>
+        <!--
+          WHY USE <main>?
+          - Screen readers can jump directly to main content (skip navigation)
+          - Search engines know this is your most important content
+          - Makes your code structure clear and organized
+        -->
+
+        <h2>Welcome to Downtown Coffee Roasters</h2>
+        <p>We've been roasting artisan coffee beans in small batches since 2010...</p>
+
+        <!--
+          <section> tag: Groups related content together
+          Think of sections like chapters in a book
+          Each section should have its own heading
+
+          WHEN TO USE <section>:
+          - Content that could have its own heading
+          - Related content grouped together
+          - Content that makes sense as a distinct part of the whole
+        -->
+
+        <section>
+            <!--
+              FIRST SECTION: Our Coffee
+              Notice each section has its own h2 heading
+            -->
+            <h2>Our Coffee</h2>
+
+            <p>We source our beans directly from farmers in Colombia, Ethiopia, and Guatemala. Every batch is roasted in-house to bring out unique flavor profiles.</p>
+
+            <h3>Single Origin Selections</h3>
+            <ul>
+                <li>Colombian Supremo - Smooth, chocolatey, medium roast</li>
+                <li>Ethiopian Yirgacheffe - Floral, citrus notes, light roast</li>
+                <li>Guatemalan Antigua - Bold, full-bodied, dark roast</li>
+            </ul>
+        </section>
+
+        <section>
+            <!--
+              SECOND SECTION: Brewing Methods
+              A different topic, so it gets its own section
+            -->
+            <h2>Brewing Methods</h2>
+
+            <p>We offer multiple brewing methods to highlight different characteristics of our beans:</p>
+
+            <!-- Subsections within a section -->
+            <h3>Pour Over</h3>
+            <p>Bright, clean flavors - perfect for single origin coffees. 3-4 minutes brew time.</p>
+
+            <h3>French Press</h3>
+            <p>Rich, full-bodied taste with natural oils. 4 minutes brew time.</p>
+
+            <h3>Espresso</h3>
+            <p>Intense, concentrated flavor. Base for lattes, cappuccinos, and americanos.</p>
+        </section>
+
+        <section>
+            <!--
+              THIRD SECTION: Visit Us
+              Another distinct topic = another section
+            -->
+            <h2>Visit Our Cafe</h2>
+
+            <p>Experience our coffee at our downtown location:</p>
+
+            <p>
+                456 Commerce Street<br>
+                Suite 100<br>
+                Austin, TX 78701
+            </p>
+
+            <h3>Hours</h3>
+            <ul>
+                <li>Monday - Friday: 7am - 7pm</li>
+                <li>Saturday: 8am - 8pm</li>
+                <li>Sunday: 8am - 6pm</li>
+            </ul>
+        </section>
+
+        <!--
+          SECTION vs DIV:
+          <section> = Meaningful grouping with its own heading
+          <div> = Generic container with no special meaning
+
+          If you can't think of a good heading for it, it's probably not a section!
+        -->
+
+    </main>
+
+    <!--
+      WHAT GOES IN <main>:
+      ✅ The primary content of the page
+      ✅ Text, images, videos that are unique to this page
+      ✅ <section> elements organizing content
+      ✅ <article> elements (blog posts, news stories)
+
+      ❌ Navigation menus (use <nav> in <header> instead)
+      ❌ Sidebars (use <aside>)
+      ❌ Footer content (use <footer>)
+      ❌ Content repeated on every page
+    -->
+
+    <!--
+      PAGE STRUCTURE RECAP:
+
+      <header>
+          Site-wide header with logo and navigation
+      </header>
+
+      <main>
+          <section> First topic </section>
+          <section> Second topic </section>
+          <section> Third topic </section>
+      </main>
+
+      <footer>
+          Site-wide footer with copyright, links, etc.
+      </footer>
+    -->
+
+</body>
+</html>

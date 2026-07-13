@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hero Section Patterns - Landing Page Components</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans">
+
+  <!-- COMPONENT GUIDE HEADER -->
+  <header class="bg-gray-900 text-white py-8 px-6">
+    <div class="max-w-6xl mx-auto">
+      <h1 class="text-4xl font-bold mb-2">Hero Section Patterns</h1>
+      <p class="text-xl text-gray-300">5 different hero layouts for service business landing pages</p>
+      <p class="text-sm text-gray-400 mt-4">Scroll down to see all patterns. Each is fully responsive and commented.</p>
+    </div>
+  </header>
+
+  <!-- PATTERN 1: FULL-SCREEN IMAGE HERO WITH CTA -->
+  <!-- Use Case: When you want maximum visual impact -->
+  <section class="hero h-screen flex items-center justify-center bg-gradient-to-br from-blue-900 via-purple-800 to-pink-700 text-white text-center px-6">
+    <div class="max-w-4xl mx-auto">
+      <!-- Pattern Label (remove in production) -->
+      <div class="inline-block bg-black bg-opacity-50 px-4 py-2 rounded-full text-sm mb-6">
+        Pattern 1: Full-Screen Centered Hero
+      </div>
+
+      <!-- Main Headline -->
+      <!-- text-5xl on mobile, text-7xl on medium+ screens -->
+      <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+        Your Amazing Business Name
+      </h1>
+
+      <!-- Tagline/Subheadline -->
+      <p class="text-xl md:text-3xl mb-8 font-light">
+        A compelling tagline that explains what makes you different
+      </p>
+
+      <!-- Supporting Text (optional) -->
+      <p class="text-lg md:text-xl mb-10 text-gray-100">
+        Additional context or key benefit statement
+      </p>
+
+      <!-- Primary Call-to-Action Button -->
+      <!-- White button stands out against dark background -->
+      <a href="#contact" class="bg-white text-purple-900 px-10 py-4 rounded-full text-xl font-bold hover:bg-gray-100 inline-block transition-all transform hover:scale-105">
+        Get Started
+      </a>
+    </div>
+  </section>
+
+  <!-- DIVIDER (Not part of pattern - just for demo visualization) -->
+  <div class="bg-gray-200 py-4 px-6 text-center text-sm text-gray-600">
+    ⬆️ Pattern 1 above | Pattern 2 below ⬇️
+  </div>
+
+  <!-- PATTERN 2: SPLIT HERO (IMAGE LEFT, TEXT RIGHT) -->
+  <!-- Use Case: When you want to show product/service visual alongside message -->
+  <section class="hero min-h-screen flex items-center bg-gradient-to-r from-emerald-600 to-teal-500 text-white px-6 py-20">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+      <!-- Left Column - Visual Element -->
+      <!-- In production, replace this with an actual image -->
+      <div class="order-2 md:order-1">
+        <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-2xl p-12 text-center">
+          <div class="text-9xl mb-4">🎯</div>
+          <p class="text-2xl font-light">Your Product/Service Visual</p>
+        </div>
+      </div>
+
+      <!-- Right Column - Text Content -->
+      <div class="order-1 md:order-2">
+        <!-- Pattern Label -->
+        <div class="inline-block bg-black bg-opacity-30 px-4 py-2 rounded-full text-sm mb-6">
+          Pattern 2: Split Hero (Image + Text)
+        </div>
+
+        <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+          Innovative Solutions for Your Business
+        </h1>
+
+        <p class="text-xl md:text-2xl mb-8 font-light">
+          We help you achieve your goals faster and more efficiently
+        </p>
+
+        <p class="text-lg mb-10 text-emerald-100">
+          Trusted by 1,000+ businesses nationwide
+        </p>
+
+        <!-- CTA Button -->
+        <a href="#services" class="bg-white text-emerald-700 px-10 py-4 rounded-full text-lg font-bold hover:bg-gray-100 inline-block transition-all transform hover:scale-105">
+          Explore Services
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="bg-gray-200 py-4 px-6 text-center text-sm text-gray-600">
+    ⬆️ Pattern 2 above | Pattern 3 below ⬇️
+  </div>
+
+  <!-- PATTERN 3: VIDEO BACKGROUND HERO (Simulated) -->
+  <!-- Use Case: When you want dynamic motion to capture attention -->
+  <!-- Note: In production, add actual <video> tag with autoplay, muted, loop -->
+  <section class="hero h-screen flex items-center justify-center relative overflow-hidden text-white text-center px-6">
+    <!-- Simulated Video Background -->
+    <!-- Replace this div with: <video autoplay muted loop class="absolute inset-0 w-full h-full object-cover"></video> -->
+    <div class="absolute inset-0 bg-gradient-to-br from-orange-600 via-red-600 to-pink-600 animate-pulse"></div>
+
+    <!-- Dark Overlay for Text Readability -->
+    <!-- This ensures text is always readable regardless of video content -->
+    <div class="absolute inset-0 bg-black opacity-50"></div>
+
+    <!-- Content (relative positioning brings it above background) -->
+    <div class="max-w-4xl mx-auto relative z-10">
+      <!-- Pattern Label -->
+      <div class="inline-block bg-black bg-opacity-50 px-4 py-2 rounded-full text-sm mb-6">
+        Pattern 3: Video Background Hero (Simulated)
+      </div>
+
+      <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight drop-shadow-lg">
+        Experience the Difference
+      </h1>
+
+      <p class="text-xl md:text-3xl mb-8 font-light drop-shadow-lg">
+        Dynamic, engaging, unforgettable
+      </p>
+
+      <!-- Button Group (Multiple CTAs) -->
+      <div class="flex flex-col md:flex-row gap-4 justify-center">
+        <a href="#services" class="bg-white text-red-700 px-10 py-4 rounded-full text-xl font-bold hover:bg-gray-100 inline-block transition-all">
+          Learn More
+        </a>
+        <a href="#contact" class="bg-transparent border-2 border-white text-white px-10 py-4 rounded-full text-xl font-bold hover:bg-white hover:text-red-700 inline-block transition-all">
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="bg-gray-200 py-4 px-6 text-center text-sm text-gray-600">
+    ⬆️ Pattern 3 above | Pattern 4 below ⬇️
+  </div>
+
+  <!-- PATTERN 4: GRADIENT OVERLAY HERO WITH BADGES -->
+  <!-- Use Case: When you want to emphasize trust signals and credentials -->
+  <section class="hero h-screen flex items-center justify-center bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-800 text-white text-center px-6">
+    <div class="max-w-4xl mx-auto">
+      <!-- Pattern Label -->
+      <div class="inline-block bg-black bg-opacity-40 px-4 py-2 rounded-full text-sm mb-6">
+        Pattern 4: Hero with Trust Badges
+      </div>
+
+      <!-- Trust Badge -->
+      <div class="inline-block bg-yellow-400 text-yellow-900 px-4 py-2 rounded-full text-sm font-bold mb-4">
+        ⭐ Rated #1 in Customer Satisfaction
+      </div>
+
+      <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+        Professional Services You Can Trust
+      </h1>
+
+      <p class="text-xl md:text-2xl mb-10 font-light">
+        Certified experts • 5-star ratings • Satisfaction guaranteed
+      </p>
+
+      <!-- CTA Button -->
+      <a href="#contact" class="bg-white text-purple-900 px-12 py-4 rounded-full text-xl font-bold hover:bg-gray-100 inline-block transition-all transform hover:scale-105 shadow-2xl">
+        Schedule Consultation
+      </a>
+
+      <!-- Trust Indicators Below CTA -->
+      <div class="mt-12 flex flex-col md:flex-row gap-8 justify-center text-sm">
+        <div class="flex items-center justify-center gap-2">
+          <span class="text-2xl">✓</span>
+          <span>Licensed & Insured</span>
+        </div>
+        <div class="flex items-center justify-center gap-2">
+          <span class="text-2xl">✓</span>
+          <span>15 Years Experience</span>
+        </div>
+        <div class="flex items-center justify-center gap-2">
+          <span class="text-2xl">✓</span>
+          <span>1000+ Happy Clients</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="bg-gray-200 py-4 px-6 text-center text-sm text-gray-600">
+    ⬆️ Pattern 4 above | Pattern 5 below ⬇️
+  </div>
+
+  <!-- PATTERN 5: MINIMAL TEXT-FOCUSED HERO -->
+  <!-- Use Case: When you want elegance and sophistication -->
+  <section class="hero h-screen flex items-center justify-center bg-slate-900 text-white text-center px-6">
+    <div class="max-w-3xl mx-auto">
+      <!-- Pattern Label -->
+      <div class="inline-block bg-slate-700 px-4 py-2 rounded-full text-sm mb-8">
+        Pattern 5: Minimal Text-Focused Hero
+      </div>
+
+      <!-- Small Accent Text -->
+      <p class="text-sm uppercase tracking-widest mb-6 text-gray-400">
+        Established 2015
+      </p>
+
+      <!-- Large, Simple Headline -->
+      <h1 class="text-6xl md:text-8xl font-light mb-8 leading-tight">
+        Elegance<br/>
+        <span class="font-bold">Simplified</span>
+      </h1>
+
+      <!-- Brief Tagline -->
+      <p class="text-xl md:text-2xl mb-12 font-light text-gray-300">
+        Where less is more, and quality speaks for itself
+      </p>
+
+      <!-- Simple CTA -->
+      <a href="#about" class="inline-block border-2 border-white text-white px-12 py-4 rounded-sm text-lg font-light hover:bg-white hover:text-slate-900 transition-all">
+        Discover More
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER NOTES -->
+  <footer class="bg-gray-900 text-white py-12 px-6">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-2xl font-bold mb-4">Implementation Notes</h2>
+
+      <div class="space-y-4 text-gray-300">
+        <p><strong>All patterns are fully responsive:</strong> Test by resizing your browser window or using DevTools device toolbar.</p>
+
+        <p><strong>Key Tailwind classes explained:</strong></p>
+        <ul class="list-disc list-inside space-y-2 ml-4">
+          <li><code class="bg-gray-800 px-2 py-1 rounded">h-screen</code> - Makes section full viewport height (100vh)</li>
+          <li><code class="bg-gray-800 px-2 py-1 rounded">flex items-center justify-center</code> - Centers content vertically and horizontally</li>
+          <li><code class="bg-gray-800 px-2 py-1 rounded">text-5xl md:text-7xl</code> - Responsive text sizing (5xl on mobile, 7xl on medium+ screens)</li>
+          <li><code class="bg-gray-800 px-2 py-1 rounded">bg-gradient-to-br</code> - Diagonal gradient from top-left to bottom-right</li>
+          <li><code class="bg-gray-800 px-2 py-1 rounded">hover:scale-105</code> - Slight zoom effect on hover (requires transform utility)</li>
+        </ul>
+
+        <p><strong>Choosing the right pattern:</strong></p>
+        <ul class="list-disc list-inside space-y-2 ml-4">
+          <li><strong>Pattern 1 (Full-Screen):</strong> Best for maximum impact. Works for any service business.</li>
+          <li><strong>Pattern 2 (Split):</strong> Great when you have a strong visual (product photo, team photo, location).</li>
+          <li><strong>Pattern 3 (Video):</strong> Use for dynamic businesses (gyms, restaurants, events). Requires video file.</li>
+          <li><strong>Pattern 4 (Trust Badges):</strong> Perfect for service businesses where credentials matter (legal, medical, financial).</li>
+          <li><strong>Pattern 5 (Minimal):</strong> Ideal for luxury brands, boutique businesses, or when you want sophistication.</li>
+        </ul>
+
+        <p><strong>Customization tips:</strong></p>
+        <ul class="list-disc list-inside space-y-2 ml-4">
+          <li>Change gradient colors to match your brand: Replace <code class="bg-gray-800 px-2 py-1 rounded">from-blue-900</code> with your color</li>
+          <li>Adjust text sizes for your business name length (longer names = smaller text)</li>
+          <li>Add your logo above the headline if desired</li>
+          <li>Replace emoji icons with actual images or SVG icons</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

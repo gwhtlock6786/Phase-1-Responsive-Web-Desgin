@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semantic HTML Structure - Joe's Pizza</title>
+    <style>
+        /* Basic styling to show structure visually */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Visual indicators showing semantic elements */
+        header { background: #e3f2fd; padding: 1rem; border: 2px solid #1976d2; }
+        nav { background: #fff3e0; padding: 1rem; border: 2px solid #f57c00; }
+        main { background: #f3e5f5; padding: 1rem; border: 2px solid #7b1fa2; }
+        section { background: #e8f5e9; padding: 1rem; margin: 1rem 0; border: 2px solid #388e3c; }
+        article { background: #fff9c4; padding: 1rem; margin: 1rem 0; border: 2px solid #fbc02d; }
+        aside { background: #fce4ec; padding: 1rem; border: 2px solid #c2185b; }
+        footer { background: #eceff1; padding: 1rem; border: 2px solid #455a64; }
+
+        /* Labels to identify elements */
+        header::before { content: "HEADER (site banner)"; font-weight: bold; display: block; color: #1976d2; }
+        nav::before { content: "NAV (navigation)"; font-weight: bold; display: block; color: #f57c00; }
+        main::before { content: "MAIN (primary content)"; font-weight: bold; display: block; color: #7b1fa2; }
+        section::before { content: "SECTION (thematic grouping)"; font-weight: bold; display: block; color: #388e3c; }
+        article::before { content: "ARTICLE (independent content)"; font-weight: bold; display: block; color: #fbc02d; }
+        aside::before { content: "ASIDE (related sidebar)"; font-weight: bold; display: block; color: #c2185b; }
+        footer::before { content: "FOOTER (site footer)"; font-weight: bold; display: block; color: #455a64; }
+    </style>
+</head>
+<body>
+    <!--
+    WHY SEMANTIC HTML MATTERS FOR ACCESSIBILITY:
+    - Screen readers announce element types ("navigation", "main content", "banner")
+    - Users can jump between sections using keyboard shortcuts
+    - Search engines understand page structure better
+    - Code is more readable and maintainable
+
+    RESTAURANT ANALOGY:
+    Think of semantic HTML like organizing a restaurant:
+    - <header> = The restaurant sign and entrance
+    - <nav> = The menu board showing sections
+    - <main> = The dining area where customers eat
+    - <section> = Different dining sections (patio, main room, bar)
+    - <article> = Individual tables/booths
+    - <aside> = Waiting area or specials board
+    - <footer> = Exit, restrooms, payment area
+    -->
+
+    <!-- HEADER: Top banner of the site - restaurant sign and branding -->
+    <header>
+        <h1>Joe's Pizza</h1>
+        <p>Authentic New York Style Since 1995</p>
+    </header>
+
+    <!-- NAV: Main navigation - like a menu board showing sections -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- MAIN: Primary content area - the dining room -->
+    <main>
+        <!-- SECTION: Thematic grouping - menu section -->
+        <section id="menu">
+            <h2>Our Menu</h2>
+            <p>Fresh, authentic New York style pizza made daily</p>
+
+            <!-- ARTICLE: Self-contained content - individual menu item -->
+            <article>
+                <h3>Margherita Pizza</h3>
+                <p>Classic tomato sauce, fresh mozzarella, basil</p>
+                <p><strong>Price:</strong> $12.99</p>
+            </article>
+
+            <article>
+                <h3>Pepperoni Special</h3>
+                <p>Tomato sauce, mozzarella, premium pepperoni</p>
+                <p><strong>Price:</strong> $14.99</p>
+            </article>
+        </section>
+
+        <!-- SECTION: About section -->
+        <section id="about">
+            <h2>About Joe's Pizza</h2>
+            <p>Family-owned since 1995, we bring authentic New York style pizza to the neighborhood. Our secret? Fresh ingredients, traditional recipes, and lots of love.</p>
+        </section>
+
+        <!-- ASIDE: Related but separate content - like a specials board -->
+        <aside>
+            <h3>Today's Special</h3>
+            <p>Large Cheese Pizza + 2 Liter Soda</p>
+            <p><strong>Only $16.99!</strong></p>
+        </aside>
+    </main>
+
+    <!-- FOOTER: Bottom information - exit area with contact info -->
+    <footer>
+        <p>123 Main Street, Brooklyn, NY 11201</p>
+        <p>Phone: (555) 123-4567</p>
+        <p>&copy; 2025 Joe's Pizza. All rights reserved.</p>
+    </footer>
+
+    <!--
+    COMMON MISTAKES TO AVOID:
+
+    ❌ BAD: Using <div> for everything
+    <div class="header">
+        <div class="navigation">
+            <div class="content">
+                <div class="footer">
+
+    ✅ GOOD: Using semantic elements
+    <header>
+        <nav>
+            <main>
+                <footer>
+
+    WHY THIS MATTERS:
+    - Screen readers can't differentiate between generic divs
+    - Keyboard users can't jump to sections
+    - Search engines don't understand page structure
+    - Code is harder to maintain
+
+    WHEN TO USE SEMANTIC HTML:
+    - Use <header> for site/section headers
+    - Use <nav> for navigation menus
+    - Use <main> for primary page content (only ONE per page)
+    - Use <section> for thematic content groups
+    - Use <article> for self-contained content (blog posts, products, menu items)
+    - Use <aside> for tangentially related content (sidebars, callouts)
+    - Use <footer> for site/section footers
+    - Use <div> and <span> ONLY when no semantic element fits
+
+    TESTING:
+    1. Install NVDA screen reader (Windows) or use VoiceOver (Mac)
+    2. Navigate this page with screen reader
+    3. Notice how it announces "banner", "navigation", "main", "complementary"
+    4. Try navigating with keyboard shortcuts (D for landmark, H for heading)
+    -->
+</body>
+</html>

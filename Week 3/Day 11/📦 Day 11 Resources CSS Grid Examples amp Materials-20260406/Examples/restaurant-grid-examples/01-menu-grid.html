@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Menu Grid</title>
+  <style>
+    /*
+    RESTAURANT EXAMPLE: Menu Grid Layout
+    WHY: Shows CSS Grid with service industry context students understand
+    REAL-WORLD: Every restaurant menu website uses grid layouts
+    */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: #f8f5f0;
+      padding: 2rem;
+    }
+
+    .restaurant-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .restaurant-header h1 {
+      font-size: 3rem;
+      color: #2c1810;
+      font-family: 'Georgia', serif;
+      margin-bottom: 0.5rem;
+    }
+
+    .restaurant-header p {
+      color: #8b6f47;
+      font-size: 1.125rem;
+      font-style: italic;
+    }
+
+    .menu-section {
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .menu-section h2 {
+      color: #8b6f47;
+      border-bottom: 2px solid #8b6f47;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+      font-size: 1.75rem;
+    }
+
+    /*
+    MENU ITEMS GRID
+    Using responsive grid for menu items
+    */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .menu-item {
+      border-bottom: 1px solid #e0d5c7;
+      padding-bottom: 1rem;
+    }
+
+    .menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.5rem;
+    }
+
+    .item-name {
+      font-size: 1.125rem;
+      color: #2c1810;
+      font-weight: bold;
+    }
+
+    .item-price {
+      font-size: 1.125rem;
+      color: #8b6f47;
+      font-weight: bold;
+    }
+
+    .item-description {
+      color: #5a4a3a;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      font-style: italic;
+    }
+
+    .item-tags {
+      margin-top: 0.5rem;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      background: #f0e6d6;
+      color: #8b6f47;
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .tag.spicy { background: #ffe5e5; color: #d63031; }
+    .tag.vegetarian { background: #d5f4e6; color: #00b894; }
+    .tag.popular { background: #fff3cd; color: #f39c12; }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .menu-grid {
+        grid-template-columns: 1fr; /* Single column on mobile */
+      }
+
+      .restaurant-header h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="restaurant-header">
+    <h1>The Grid Bistro</h1>
+    <p>Where Every Dish is Perfectly Aligned</p>
+  </header>
+
+  <!-- APPETIZERS SECTION -->
+  <section class="menu-section">
+    <h2>Appetizers</h2>
+
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="item-header">
+          <span class="item-name">Bruschetta</span>
+          <span class="item-price">$8.99</span>
+        </div>
+        <p class="item-description">
+          Toasted bread topped with fresh tomatoes, basil, garlic, and olive oil
+        </p>
+        <div class="item-tags">
+          <span class="tag vegetarian">Vegetarian</span>
+          <span class="tag popular">Popular</span>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-header">
+          <span class="item-name">Spicy Wings</span>
+          <span class="item-price">$12.99</span>
+        </div>
+        <p class="item-description">
+          Crispy chicken wings tossed in our house-made hot sauce with blue cheese
+        </p>
+        <div class="item-tags">
+          <span class="tag spicy">Spicy</span>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-header">
+          <span class="item-name">Caprese Salad</span>
+          <span class="item-price">$10.99</span>
+        </div>
+        <p class="item-description">
+          Fresh mozzarella, tomatoes, and basil drizzled with balsamic glaze
+        </p>
+        <div class="item-tags">
+          <span class="tag vegetarian">Vegetarian</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTREES SECTION -->
+  <section class="menu-section">
+    <h2>Entrees</h2>
+
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="item-header">
+          <span class="item-name">Grilled Salmon</span>
+          <span class="item-price">$22.99</span>
+        </div>
+        <p class="item-description">
+          Atlantic salmon grilled to perfection with lemon butter sauce, served with seasonal vegetables and rice pilaf
+        </p>
+        <div class="item-tags">
+          <span class="tag popular">Popular</span>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-header">
+          <span class="item-name">Ribeye Steak</span>
+          <span class="item-price">$28.99</span>
+        </div>
+        <p class="item-description">
+          12oz ribeye cooked to your liking with garlic mashed potatoes and grilled asparagus
+        </p>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-header">
+          <span class="item-name">Pasta Primavera</span>
+          <span class="item-price">$16.99</span>
+        </div>
+        <p class="item-description">
+          Penne pasta with seasonal vegetables in a light cream sauce, topped with parmesan
+        </p>
+        <div class="item-tags">
+          <span class="tag vegetarian">Vegetarian</span>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-header">
+          <span class="item-name">Spicy Thai Curry</span>
+          <span class="item-price">$18.99</span>
+        </div>
+        <p class="item-description">
+          Red curry with chicken, vegetables, and coconut milk served over jasmine rice
+        </p>
+        <div class="item-tags">
+          <span class="tag spicy">Spicy</span>
+          <span class="tag popular">Popular</span>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-header">
+          <span class="item-name">Margherita Pizza</span>
+          <span class="item-price">$14.99</span>
+        </div>
+        <p class="item-description">
+          Classic pizza with fresh mozzarella, tomatoes, and basil on thin crust
+        </p>
+        <div class="item-tags">
+          <span class="tag vegetarian">Vegetarian</span>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-header">
+          <span class="item-name">BBQ Ribs</span>
+          <span class="item-price">$24.99</span>
+        </div>
+        <p class="item-description">
+          Full rack of slow-cooked ribs with house BBQ sauce, coleslaw, and fries
+        </p>
+        <div class="item-tags">
+          <span class="tag popular">Popular</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESSERTS SECTION -->
+  <section class="menu-section">
+    <h2>Desserts</h2>
+
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="item-header">
+          <span class="item-name">Chocolate Lava Cake</span>
+          <span class="item-price">$8.99</span>
+        </div>
+        <p class="item-description">
+          Warm chocolate cake with molten center, served with vanilla ice cream
+        </p>
+        <div class="item-tags">
+          <span class="tag popular">Popular</span>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-header">
+          <span class="item-name">Tiramisu</span>
+          <span class="item-price">$7.99</span>
+        </div>
+        <p class="item-description">
+          Classic Italian dessert with espresso-soaked ladyfingers and mascarpone
+        </p>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-header">
+          <span class="item-name">Cheesecake</span>
+          <span class="item-price">$7.99</span>
+        </div>
+        <p class="item-description">
+          New York style cheesecake with your choice of strawberry or chocolate sauce
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div style="max-width: 1200px; margin: 0 auto; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+    <h3 style="color: #8b6f47; margin-bottom: 1rem;">Why This Layout Works:</h3>
+    <ul style="color: #5a4a3a; line-height: 1.8;">
+      <li><strong>Responsive Grid:</strong> <code>grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));</code> adapts from 1 to 3 columns based on screen size</li>
+      <li><strong>No Media Queries:</strong> Grid handles mobile/tablet/desktop automatically</li>
+      <li><strong>Consistent Spacing:</strong> <code>gap: 2rem;</code> ensures equal space between all menu items</li>
+      <li><strong>Service Industry Relevance:</strong> Every restaurant menu website uses this exact pattern</li>
+      <li><strong>Easy to Maintain:</strong> Adding/removing menu items is simple - Grid adjusts automatically</li>
+    </ul>
+
+    <h3 style="color: #8b6f47; margin: 2rem 0 1rem;">Try This:</h3>
+    <ol style="color: #5a4a3a; line-height: 1.8;">
+      <li>Resize your browser window - watch menu adapt from 1 to 3 columns</li>
+      <li>Open DevTools (F12) and enable responsive mode (Ctrl+Shift+M)</li>
+      <li>Test at 375px (mobile), 768px (tablet), 1200px (desktop)</li>
+      <li>Add a new menu item - Grid automatically accommodates it</li>
+    </ol>
+  </div>
+
+</body>
+</html>

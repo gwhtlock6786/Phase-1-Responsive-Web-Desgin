@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- ========================================
+         Basic Page Information
+         ======================================== -->
+
+    <!-- Character encoding -->
+    <meta charset="UTF-8" />
+
+    <!-- Makes the page responsive on phones and tablets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Browser tab title -->
+    <title>My Portfolio - John Doe</title>
+
+    <!-- ========================================
+         Tailwind CSS CDN
+         This gives us access to all Tailwind utility classes.
+         Without this script, none of the Tailwind styling will work.
+         ======================================== -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ========================================
+         Optional Tailwind Configuration
+         This extends Tailwind by adding our own animation.
+         pulled form external .js file
+         ======================================== -->
+    <script src="./tailwind-config.js"></script>
+  </head>
+
+  <!-- ========================================
+     Body
+     bg-gray-50 gives the page a light gray background.
+     ======================================== -->
+  <body class="bg-gray-50">
+    <!-- =====================================================
+         HERO SECTION
+         This is the first thing visitors see.
+         A strong hero section should answer:
+         1. Who are you?
+         2. What do you do?
+         3. What should visitors do next?
+         ===================================================== -->
+    <section
+      class="bg-gradient-to-r from-blue-500 to-purple-600 text-white py-20 px-6 text-center animate-fade-in"
+    >
+      <!-- ========================================
+             Container
+             max-w-4xl prevents the content from stretching
+             too wide on large monitors.
+
+             mx-auto centers the container horizontally.
+             ======================================== -->
+      <div class="max-w-4xl mx-auto">
+        <!-- ========================================
+                 Main Heading
+
+                 Responsive Font Sizes:
+                 text-3xl = Mobile
+                 md:text-5xl = Tablets/Desktop
+
+                 font-bold = Bold text
+                 mb-4 = Margin below heading
+                 ======================================== -->
+        <h1 class="text-3xl md:text-5xl font-bold mb-4">
+          Hi, I'm Gershon Whitlock
+        </h1>
+
+        <!-- ========================================
+                 Professional Tagline
+
+                 This briefly explains who you are and
+                 what value you provide.
+
+                 text-lg = Mobile
+                 md:text-xl = Larger screens
+                 ======================================== -->
+        <p class="text-lg md:text-xl mb-8">
+          Aspiring Full-Stack Developer | Problem Solver | Passionate About
+          Building Modern Web Applications
+        </p>
+
+        <!-- ========================================
+                 Call-To-Action Button
+
+                 href="#projects"
+                 jumps to an element with id="projects"
+
+                 inline-block allows padding to work correctly.
+
+                 hover:bg-gray-100 changes the button color
+                 when the mouse hovers over it.
+
+                 transition-colors makes the hover effect smooth.
+                 ======================================== -->
+        <a
+          href="#projects"
+          class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors"
+        >
+          View My Work
+        </a>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         Placeholder Projects Section
+
+         Since our button links to #projects,
+         we need an element with id="projects".
+
+         Later lessons will replace this placeholder with
+         an actual portfolio projects section.
+         ===================================================== -->
+    <section id="projects" class="py-20 px-6">
+      <div class="max-w-5xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-6">My Projects</h2>
+
+        <p class="text-center text-gray-600">
+          Project cards will be added here in the next activity.
+        </p>
+      </div>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARIA Role Attribute - Joe's Pizza</title>
+    <style>
+        /*
+        TEACHING NOTE: The role attribute defines what an element IS.
+
+        Common roles:
+        - role="navigation" → Navigation menu
+        - role="banner" → Site header
+        - role="main" → Main content
+        - role="complementary" → Sidebar
+        - role="contentinfo" → Footer
+        - role="search" → Search form
+        - role="alert" → Important message
+        - role="button" → Makes div act like button (avoid if possible!)
+        - role="dialog" → Modal popup
+        - role="tablist" / "tab" / "tabpanel" → Tab interface
+
+        IMPORTANT: Use HTML5 semantic elements FIRST!
+        <nav> better than <div role="navigation">
+        <main> better than <div role="main">
+        <button> better than <div role="button">
+
+        Only use role when HTML doesn't have the right element!
+        */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #e74c3c;
+            padding: 20px;
+            margin: 0;
+            background: white;
+        }
+
+        .example-section {
+            background: white;
+            padding: 25px;
+            margin: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .example-section h2 {
+            margin-top: 0;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        /* Header with banner role */
+        .site-header {
+            background-color: #c62828;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        /* Navigation with navigation role */
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .main-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .main-nav a:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .main-nav a:focus {
+            outline: 3px solid #ffeb3b;
+            outline-offset: 2px;
+        }
+
+        /* Main content area */
+        .main-content {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 25px;
+        }
+
+        /* Search form */
+        .search-form {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #3498db;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.25);
+        }
+
+        .search-button {
+            margin-top: 10px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .search-button:hover {
+            background-color: #2980b9;
+        }
+
+        .search-button:focus {
+            outline: 3px solid #1565c0;
+            outline-offset: 2px;
+        }
+
+        /* Alert message */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 4px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .alert-warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border-left: 4px solid #ffc107;
+        }
+
+        /* Tab interface */
+        .tab-container {
+            margin: 30px 0;
+        }
+
+        .tab-list {
+            display: flex;
+            gap: 5px;
+            border-bottom: 2px solid #ddd;
+            list-style: none;
+        }
+
+        .tab {
+            background-color: #f8f9fa;
+            border: 2px solid #ddd;
+            border-bottom: none;
+            padding: 12px 24px;
+            cursor: pointer;
+            border-radius: 4px 4px 0 0;
+            transition: background-color 0.3s;
+        }
+
+        .tab:hover {
+            background-color: #e9ecef;
+        }
+
+        .tab:focus {
+            outline: 3px solid #3498db;
+            outline-offset: -3px;
+        }
+
+        .tab[aria-selected="true"] {
+            background-color: white;
+            color: #c62828;
+            font-weight: bold;
+            border-bottom: 2px solid white;
+            margin-bottom: -2px;
+        }
+
+        .tab-panel {
+            padding: 25px;
+            background-color: white;
+            border: 2px solid #ddd;
+            border-top: none;
+            display: none;
+        }
+
+        .tab-panel[aria-hidden="false"] {
+            display: block;
+        }
+
+        /* Dialog (modal) */
+        .dialog-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .dialog-overlay.show {
+            display: flex;
+        }
+
+        .dialog {
+            background-color: white;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow: auto;
+        }
+
+        .dialog-header {
+            background-color: #c62828;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dialog-title {
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .dialog-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+        }
+
+        .dialog-close:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .dialog-close:focus {
+            outline: 3px solid #ffeb3b;
+            outline-offset: 2px;
+        }
+
+        .dialog-body {
+            padding: 25px;
+        }
+
+        .dialog-actions {
+            padding: 20px;
+            border-top: 1px solid #ddd;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        /* Sidebar */
+        .page-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 25px;
+            margin: 25px;
+        }
+
+        .sidebar {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h3 {
+            color: #c62828;
+            margin-top: 0;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin: 10px 0;
+        }
+
+        .sidebar-nav a {
+            color: #2c3e50;
+            text-decoration: none;
+            padding: 8px 12px;
+            display: block;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .sidebar-nav a:hover {
+            background-color: #f8f9fa;
+        }
+
+        .sidebar-nav a:focus {
+            outline: 3px solid #3498db;
+            outline-offset: -3px;
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-section h3 {
+            color: #e74c3c;
+            margin-bottom: 15px;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin: 8px 0;
+        }
+
+        .footer-section a:hover {
+            color: #e74c3c;
+        }
+
+        /* Code blocks */
+        .code-block {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            line-height: 1.4;
+        }
+
+        .code-block .good-code {
+            color: #2ecc71;
+        }
+
+        .code-block .bad-code {
+            color: #e74c3c;
+        }
+
+        .code-block .comment {
+            color: #95a5a6;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-box {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .comparison-box.bad {
+            background-color: #ffebee;
+            border-color: #ef5350;
+        }
+
+        .comparison-box.good {
+            background-color: #e8f5e9;
+            border-color: #66bb6a;
+        }
+
+        .comparison-box h4 {
+            margin-top: 0;
+        }
+
+        .info-box {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            color: #1565c0;
+        }
+
+        .warning-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .warning-box h3 {
+            margin-top: 0;
+            color: #856404;
+        }
+
+        .button {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .button:hover {
+            background-color: #229954;
+        }
+
+        .button:focus {
+            outline: 3px solid #1565c0;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with banner role (HTML5 <header> already has implicit banner role) -->
+    <header class="site-header" role="banner">
+        <div class="logo">🍕 Joe's Pizza</div>
+        <nav class="main-nav" role="navigation">
+            <ul>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#locations">Locations</a></li>
+                <li><a href="#catering">Catering</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main content with main role -->
+    <main class="main-content" role="main">
+        <h1>ARIA Role Attribute - Joe's Pizza</h1>
+
+        <div class="info-box">
+            <h3>What is the role attribute?</h3>
+            <p>
+                The <strong>role</strong> attribute defines what an element IS to assistive technologies.
+                It tells screen readers how to interpret and announce elements.
+            </p>
+            <p><strong>IMPORTANT RULE: Use HTML5 semantic elements FIRST!</strong></p>
+            <ul>
+                <li>✅ Use <code>&lt;nav&gt;</code> instead of <code>&lt;div role="navigation"&gt;</code></li>
+                <li>✅ Use <code>&lt;main&gt;</code> instead of <code>&lt;div role="main"&gt;</code></li>
+                <li>✅ Use <code>&lt;button&gt;</code> instead of <code>&lt;div role="button"&gt;</code></li>
+                <li>✅ Use <code>&lt;header&gt;</code> instead of <code>&lt;div role="banner"&gt;</code></li>
+            </ul>
+            <p><strong>Only use role when:</strong></p>
+            <ul>
+                <li>No HTML element provides the semantic meaning you need</li>
+                <li>You're creating custom widgets (tabs, dialogs, etc.)</li>
+                <li>You need to override default semantics (rare!)</li>
+            </ul>
+        </div>
+
+        <!-- Search form with search role -->
+        <form class="search-form" role="search">
+            <h2>Search Our Menu</h2>
+            <label for="pizza-search" style="display: block; margin-bottom: 8px; font-weight: 600;">
+                Find your favorite pizza:
+            </label>
+            <input
+                type="search"
+                id="pizza-search"
+                class="search-input"
+                placeholder="Pepperoni, Margherita, etc."
+            >
+            <button type="submit" class="search-button">
+                Search
+            </button>
+
+            <div class="code-block" style="margin-top: 20px;">
+<span class="comment">&lt;!-- Search form with role="search" --&gt;</span>
+<span class="good-code">&lt;form class="search-form" role="search"&gt;</span>
+<span class="good-code">  &lt;input type="search" placeholder="Search..."&gt;</span>
+<span class="good-code">  &lt;button type="submit"&gt;Search&lt;/button&gt;</span>
+<span class="good-code">&lt;/form&gt;</span>
+<span class="comment">&lt;!-- Screen reader: "Search region" --&gt;</span>
+            </div>
+        </form>
+
+        <!-- Alert messages with role="alert" -->
+        <div class="example-section">
+            <h2>Example 1: Alert Messages (role="alert")</h2>
+
+            <div class="alert alert-success" role="alert">
+                ✓ Your order has been placed successfully! Estimated delivery: 30 minutes.
+            </div>
+
+            <div class="alert alert-error" role="alert">
+                ✗ Payment failed. Please check your credit card information and try again.
+            </div>
+
+            <div class="alert alert-warning" role="alert">
+                ⚠ Our kitchen closes in 15 minutes. Place your order soon!
+            </div>
+
+            <div class="code-block">
+<span class="comment">&lt;!-- role="alert" is automatically announced --&gt;</span>
+<span class="good-code">&lt;div class="alert" role="alert"&gt;</span>
+<span class="good-code">  ✓ Your order has been placed successfully!</span>
+<span class="good-code">&lt;/div&gt;</span>
+<span class="comment">&lt;!-- Screen reader immediately announces content --&gt;</span>
+<span class="comment">&lt;!-- role="alert" has implicit aria-live="assertive" --&gt;</span>
+            </div>
+
+            <div class="info-box">
+                <p><strong>Note:</strong> <code>role="alert"</code> is automatically treated as <code>aria-live="assertive"</code>.
+                It interrupts the screen reader to announce important messages immediately!</p>
+            </div>
+        </div>
+
+        <!-- Tab interface with tablist, tab, and tabpanel roles -->
+        <div class="example-section">
+            <h2>Example 2: Tab Interface (Requires Multiple Roles)</h2>
+
+            <div class="tab-container">
+                <ul class="tab-list" role="tablist">
+                    <li
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="panel-pizzas"
+                        id="tab-pizzas"
+                        tabindex="0"
+                        class="tab"
+                    >
+                        Pizzas
+                    </li>
+                    <li
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="panel-appetizers"
+                        id="tab-appetizers"
+                        tabindex="-1"
+                        class="tab"
+                    >
+                        Appetizers
+                    </li>
+                    <li
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="panel-desserts"
+                        id="tab-desserts"
+                        tabindex="-1"
+                        class="tab"
+                    >
+                        Desserts
+                    </li>
+                </ul>
+
+                <div
+                    role="tabpanel"
+                    id="panel-pizzas"
+                    aria-labelledby="tab-pizzas"
+                    aria-hidden="false"
+                    class="tab-panel"
+                >
+                    <h3>Our Pizzas</h3>
+                    <p><strong>Margherita</strong> - $12.99 - Fresh mozzarella, tomatoes, basil</p>
+                    <p><strong>Pepperoni</strong> - $14.99 - Classic pepperoni, mozzarella</p>
+                    <p><strong>Veggie Supreme</strong> - $15.99 - Peppers, onions, mushrooms, olives</p>
+                </div>
+
+                <div
+                    role="tabpanel"
+                    id="panel-appetizers"
+                    aria-labelledby="tab-appetizers"
+                    aria-hidden="true"
+                    class="tab-panel"
+                >
+                    <h3>Appetizers</h3>
+                    <p><strong>Garlic Knots</strong> - $5.99 - 6 pieces with marinara</p>
+                    <p><strong>Mozzarella Sticks</strong> - $7.99 - 8 pieces with marinara</p>
+                    <p><strong>Wings</strong> - $9.99 - 10 pieces, choice of sauce</p>
+                </div>
+
+                <div
+                    role="tabpanel"
+                    id="panel-desserts"
+                    aria-labelledby="tab-desserts"
+                    aria-hidden="true"
+                    class="tab-panel"
+                >
+                    <h3>Desserts</h3>
+                    <p><strong>Cannoli</strong> - $4.99 - Traditional Italian pastry</p>
+                    <p><strong>Tiramisu</strong> - $6.99 - Coffee-flavored Italian dessert</p>
+                    <p><strong>Chocolate Lava Cake</strong> - $5.99 - Warm chocolate cake</p>
+                </div>
+            </div>
+
+            <div class="code-block">
+<span class="comment">&lt;!-- Tab interface requires multiple roles --&gt;</span>
+<span class="good-code">&lt;ul role="tablist"&gt;</span>
+<span class="good-code">  &lt;li role="tab" aria-selected="true" aria-controls="panel-1"&gt;</span>
+<span class="good-code">    Pizzas</span>
+<span class="good-code">  &lt;/li&gt;</span>
+<span class="good-code">&lt;/ul&gt;</span>
+
+<span class="good-code">&lt;div role="tabpanel" id="panel-1" aria-labelledby="tab-1"&gt;</span>
+<span class="good-code">  Panel content here</span>
+<span class="good-code">&lt;/div&gt;</span>
+<span class="comment">&lt;!-- Screen reader announces: "Tab list, Pizzas tab, selected" --&gt;</span>
+            </div>
+        </div>
+
+        <!-- Dialog (modal) -->
+        <div class="example-section">
+            <h2>Example 3: Dialog (Modal) with role="dialog"</h2>
+
+            <button class="button" onclick="openDialog()">
+                Open Order Confirmation Dialog
+            </button>
+
+            <div class="code-block">
+<span class="comment">&lt;!-- Dialog overlay --&gt;</span>
+<span class="good-code">&lt;div class="dialog-overlay"&gt;</span>
+<span class="good-code">  &lt;div</span>
+<span class="good-code">    role="dialog"</span>
+<span class="good-code">    aria-labelledby="dialog-title"</span>
+<span class="good-code">    aria-describedby="dialog-description"</span>
+<span class="good-code">    aria-modal="true"</span>
+<span class="good-code">  &gt;</span>
+<span class="good-code">    &lt;h2 id="dialog-title"&gt;Confirm Order&lt;/h2&gt;</span>
+<span class="good-code">    &lt;div id="dialog-description"&gt;Review your order...&lt;/div&gt;</span>
+<span class="good-code">  &lt;/div&gt;</span>
+<span class="good-code">&lt;/div&gt;</span>
+<span class="comment">&lt;!-- Screen reader: "Dialog, Confirm Order" --&gt;</span>
+            </div>
+        </div>
+
+        <!-- Comparison: HTML5 vs role attribute -->
+        <div class="example-section">
+            <h2>When to Use role vs HTML5 Elements</h2>
+
+            <div class="comparison-grid">
+                <div class="comparison-box bad">
+                    <h4>❌ Bad: Unnecessary role</h4>
+                    <div class="code-block">
+<span class="bad-code">&lt;header role="banner"&gt;</span>
+<span class="comment">&lt;!-- &lt;header&gt; already has banner role! --&gt;</span>
+
+<span class="bad-code">&lt;nav role="navigation"&gt;</span>
+<span class="comment">&lt;!-- &lt;nav&gt; already has navigation role! --&gt;</span>
+
+<span class="bad-code">&lt;main role="main"&gt;</span>
+<span class="comment">&lt;!-- &lt;main&gt; already has main role! --&gt;</span>
+
+<span class="bad-code">&lt;footer role="contentinfo"&gt;</span>
+<span class="comment">&lt;!-- &lt;footer&gt; already has contentinfo role! --&gt;</span>
+                    </div>
+                </div>
+
+                <div class="comparison-box good">
+                    <h4>✅ Good: HTML5 semantic elements</h4>
+                    <div class="code-block">
+<span class="good-code">&lt;header&gt;</span>
+<span class="comment">&lt;!-- Implicit role="banner" --&gt;</span>
+
+<span class="good-code">&lt;nav&gt;</span>
+<span class="comment">&lt;!-- Implicit role="navigation" --&gt;</span>
+
+<span class="good-code">&lt;main&gt;</span>
+<span class="comment">&lt;!-- Implicit role="main" --&gt;</span>
+
+<span class="good-code">&lt;footer&gt;</span>
+<span class="comment">&lt;!-- Implicit role="contentinfo" --&gt;</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-box bad">
+                    <h4>❌ Bad: div with button role</h4>
+                    <div class="code-block">
+<span class="bad-code">&lt;div role="button" onclick="submit()"&gt;</span>
+<span class="bad-code">  Submit Order</span>
+<span class="bad-code">&lt;/div&gt;</span>
+<span class="comment">&lt;!-- Needs tabindex, keyboard support, etc. --&gt;</span>
+<span class="comment">&lt;!-- Much more work! --&gt;</span>
+                    </div>
+                </div>
+
+                <div class="comparison-box good">
+                    <h4>✅ Good: Actual button element</h4>
+                    <div class="code-block">
+<span class="good-code">&lt;button onclick="submit()"&gt;</span>
+<span class="good-code">  Submit Order</span>
+<span class="good-code">&lt;/button&gt;</span>
+<span class="comment">&lt;!-- Built-in keyboard support --&gt;</span>
+<span class="comment">&lt;!-- Built-in role="button" --&gt;</span>
+<span class="comment">&lt;!-- Works with screen readers --&gt;</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Common roles reference -->
+        <div class="example-section">
+            <h2>Common ARIA Roles Reference</h2>
+
+            <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+                <thead>
+                    <tr style="background-color: #ecf0f1;">
+                        <th style="padding: 12px; text-align: left; border: 1px solid #bdc3c7;">Role</th>
+                        <th style="padding: 12px; text-align: left; border: 1px solid #bdc3c7;">Purpose</th>
+                        <th style="padding: 12px; text-align: left; border: 1px solid #bdc3c7;">HTML5 Alternative</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;"><code>role="banner"</code></td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">Site header</td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">✅ <code>&lt;header&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;"><code>role="navigation"</code></td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">Navigation menu</td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">✅ <code>&lt;nav&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;"><code>role="main"</code></td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">Main content</td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">✅ <code>&lt;main&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;"><code>role="complementary"</code></td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">Sidebar content</td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">✅ <code>&lt;aside&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;"><code>role="contentinfo"</code></td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">Footer</td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">✅ <code>&lt;footer&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;"><code>role="search"</code></td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">Search form</td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">❌ No HTML5 alternative</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;"><code>role="alert"</code></td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">Important message</td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">❌ No HTML5 alternative</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;"><code>role="dialog"</code></td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">Modal popup</td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">⚠️ <code>&lt;dialog&gt;</code> (limited support)</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;"><code>role="tablist"</code></td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">Tab container</td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">❌ No HTML5 alternative</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;"><code>role="tab"</code></td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">Individual tab</td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">❌ No HTML5 alternative</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Best practices -->
+        <div class="info-box">
+            <h3>Best Practices for role Attribute</h3>
+            <ul>
+                <li><strong>HTML5 First:</strong> Always use semantic HTML elements when available</li>
+                <li><strong>Don't Duplicate:</strong> Don't add role if HTML element already has it</li>
+                <li><strong>Custom Widgets:</strong> Use role for tabs, dialogs, custom controls</li>
+                <li><strong>Keyboard Support:</strong> If using role="button", you must add keyboard handling!</li>
+                <li><strong>Test with Screen Reader:</strong> Verify roles are announced correctly</li>
+                <li><strong>One Main per Page:</strong> Only one <code>role="main"</code> or <code>&lt;main&gt;</code></li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <h3>⚠️ Common Mistakes</h3>
+            <ul>
+                <li><strong>Adding role to HTML5 elements:</strong> <code>&lt;nav role="navigation"&gt;</code> is redundant!</li>
+                <li><strong>Using div with role="button":</strong> Just use <code>&lt;button&gt;</code> instead!</li>
+                <li><strong>Forgetting keyboard support:</strong> role="button" on div doesn't add keyboard functionality</li>
+                <li><strong>Multiple mains:</strong> Only one main landmark per page</li>
+                <li><strong>Wrong role:</strong> Using role="button" on a link - links go places, buttons do things!</li>
+            </ul>
+        </div>
+    </main>
+
+    <!-- Dialog HTML (hidden by default) -->
+    <div class="dialog-overlay" id="order-dialog">
+        <div
+            class="dialog"
+            role="dialog"
+            aria-labelledby="dialog-title"
+            aria-describedby="dialog-description"
+            aria-modal="true"
+        >
+            <div class="dialog-header">
+                <h2 class="dialog-title" id="dialog-title">Confirm Your Order</h2>
+                <button class="dialog-close" onclick="closeDialog()" aria-label="Close dialog">
+                    ✕
+                </button>
+            </div>
+            <div class="dialog-body" id="dialog-description">
+                <p>Your order summary:</p>
+                <ul>
+                    <li>1× Margherita Pizza - $12.99</li>
+                    <li>1× Pepperoni Pizza - $14.99</li>
+                </ul>
+                <p><strong>Total: $27.98</strong></p>
+            </div>
+            <div class="dialog-actions">
+                <button class="button" style="background-color: #95a5a6;" onclick="closeDialog()">
+                    Cancel
+                </button>
+                <button class="button" onclick="confirmOrder()">
+                    Confirm Order
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer with contentinfo role -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Joe's Pizza</h3>
+                <p>Serving authentic New York-style pizza since 1985</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#menu">Menu</a>
+                <a href="#locations">Locations</a>
+                <a href="#catering">Catering</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Phone: (555) 123-4567</p>
+                <p>Email: info@joespizza.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab interface functionality
+        const tabs = document.querySelectorAll('[role="tab"]');
+        const panels = document.querySelectorAll('[role="tabpanel"]');
+
+        tabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => {
+                // Deselect all tabs
+                tabs.forEach(t => {
+                    t.setAttribute('aria-selected', 'false');
+                    t.setAttribute('tabindex', '-1');
+                });
+
+                // Hide all panels
+                panels.forEach(p => {
+                    p.setAttribute('aria-hidden', 'true');
+                });
+
+                // Select clicked tab
+                tab.setAttribute('aria-selected', 'true');
+                tab.setAttribute('tabindex', '0');
+
+                // Show corresponding panel
+                const panelId = tab.getAttribute('aria-controls');
+                document.getElementById(panelId).setAttribute('aria-hidden', 'false');
+            });
+
+            // Keyboard navigation for tabs
+            tab.addEventListener('keydown', (e) => {
+                let newIndex;
+                if (e.key === 'ArrowRight') {
+                    newIndex = (index + 1) % tabs.length;
+                    tabs[newIndex].click();
+                    tabs[newIndex].focus();
+                } else if (e.key === 'ArrowLeft') {
+                    newIndex = (index - 1 + tabs.length) % tabs.length;
+                    tabs[newIndex].click();
+                    tabs[newIndex].focus();
+                }
+            });
+        });
+
+        // Dialog functionality
+        function openDialog() {
+            const dialog = document.getElementById('order-dialog');
+            dialog.classList.add('show');
+            // Focus first button in dialog
+            dialog.querySelector('button').focus();
+        }
+
+        function closeDialog() {
+            const dialog = document.getElementById('order-dialog');
+            dialog.classList.remove('show');
+        }
+
+        function confirmOrder() {
+            alert('Order confirmed! (This is a demo)');
+            closeDialog();
+        }
+
+        // Close dialog on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeDialog();
+            }
+        });
+
+        // Close dialog when clicking outside
+        document.getElementById('order-dialog').addEventListener('click', (e) => {
+            if (e.target.id === 'order-dialog') {
+                closeDialog();
+            }
+        });
+    </script>
+
+    <!-- TEACHING NOTES FOR INSTRUCTORS:
+
+    1. KEY CONCEPTS:
+       - role defines WHAT an element is
+       - HTML5 semantic elements have implicit roles
+       - Only use role when HTML doesn't provide the semantic you need
+       - role="button" on div requires extra work (keyboard support, etc.)
+
+    2. DEMONSTRATION:
+       - Open in browser with screen reader (NVDA/VoiceOver)
+       - Navigate with landmarks (NVDA: D key cycles through landmarks)
+       - Show how screen reader announces "banner", "navigation", "main", etc.
+       - Tab through tabs and show how role="tab" is announced
+
+    3. COMMON STUDENT MISTAKES:
+       - Adding role to HTML5 elements (redundant)
+       - Using <div role="button"> instead of <button>
+       - Forgetting keyboard support for custom roles
+       - Multiple role="main" on one page
+
+    4. HANDS-ON EXERCISE:
+       - Give students a page with all divs
+       - Have them add semantic HTML5 elements
+       - Show that HTML5 elements already have roles
+       - Only add role where HTML5 doesn't provide it
+
+    5. REAL-WORLD CONNECTION:
+       - Inspect Amazon, Facebook, Twitter
+       - Find role="dialog" on modals
+       - Find role="search" on search forms
+       - Show that big sites use HTML5 + role together
+
+    6. PORTFOLIO PROJECT TIP:
+       Students should:
+       - Use <nav>, <main>, <header>, <footer> (not divs with roles)
+       - Only add role for search, alert, dialog, tabs
+       - Run Lighthouse to verify landmarks are correct
+    -->
+</body>
+</html>

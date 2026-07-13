@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alt Text Examples - Good vs Bad</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 20px; line-height: 1.8; }
+    .example { border: 2px solid #ccc; padding: 20px; margin-bottom: 30px; background-color: #f9f9f9; }
+    .bad { border-color: #e74c3c; background-color: #fee; }
+    .good { border-color: #27ae60; background-color: #efe; }
+    h2 { margin-top: 0; }
+    code { background-color: #eee; padding: 2px 6px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <h1>Alt Text Examples for Restaurant Website</h1>
+
+  <!-- BAD EXAMPLES -->
+  <div class="example bad">
+    <h2>❌ BAD Example 1: Generic Alt Text</h2>
+    <!-- NOTE: Imagine placeholders for actual images - we're showing code examples -->
+    <p><code>&lt;img src="pizza.jpg" alt="image"&gt;</code></p>
+    <p><strong>Why this is bad:</strong></p>
+    <ul>
+      <li>Screen reader says: "Image image" - redundant and unhelpful</li>
+      <li>Doesn't describe what's IN the image</li>
+      <li>Person using screen reader has no idea what they're missing</li>
+    </ul>
+  </div>
+
+  <div class="example bad">
+    <h2>❌ BAD Example 2: Empty Alt Text on Important Image</h2>
+    <p><code>&lt;img src="chef.jpg" alt=""&gt;</code></p>
+    <p><strong>Why this is bad:</strong></p>
+    <ul>
+      <li>Empty alt="" tells screen readers to SKIP the image entirely</li>
+      <li>Only use empty alt for DECORATIVE images (borders, spacers)</li>
+      <li>If image adds information, it NEEDS descriptive alt text</li>
+    </ul>
+  </div>
+
+  <div class="example bad">
+    <h2>❌ BAD Example 3: Filename as Alt Text</h2>
+    <p><code>&lt;img src="restaurant-exterior.jpg" alt="IMG_3847.jpg"&gt;</code></p>
+    <p><strong>Why this is bad:</strong></p>
+    <ul>
+      <li>Filenames are meaningless to users</li>
+      <li>"IMG underscore three eight four seven dot jay peg" - not helpful!</li>
+      <li>Alt text should describe content, not technical file details</li>
+    </ul>
+  </div>
+
+  <div class="example bad">
+    <h2>❌ BAD Example 4: "Image of" or "Picture of"</h2>
+    <p><code>&lt;img src="pasta.jpg" alt="Picture of spaghetti carbonara"&gt;</code></p>
+    <p><strong>Why this is bad:</strong></p>
+    <ul>
+      <li>Screen readers ALREADY announce "image" before reading alt text</li>
+      <li>User hears: "Image, picture of spaghetti carbonara" - redundant!</li>
+      <li>Just describe the content directly</li>
+    </ul>
+  </div>
+
+  <!-- GOOD EXAMPLES -->
+  <div class="example good">
+    <h2>✅ GOOD Example 1: Descriptive Menu Item</h2>
+    <p><code>&lt;img src="pizza.jpg" alt="Large pepperoni pizza with melted cheese and fresh basil"&gt;</code></p>
+    <p><strong>Why this is good:</strong></p>
+    <ul>
+      <li>Describes WHAT is in the image (pepperoni pizza)</li>
+      <li>Adds helpful details (large, melted cheese, fresh basil)</li>
+      <li>Under 125 characters (concise but descriptive)</li>
+      <li>Screen reader user knows exactly what the image shows</li>
+    </ul>
+  </div>
+
+  <div class="example good">
+    <h2>✅ GOOD Example 2: Person/Staff Photo</h2>
+    <p><code>&lt;img src="chef.jpg" alt="Chef Maria tossing pizza dough in the kitchen"&gt;</code></p>
+    <p><strong>Why this is good:</strong></p>
+    <ul>
+      <li>Describes WHO is in the photo (Chef Maria)</li>
+      <li>Describes WHAT they're doing (tossing pizza dough)</li>
+      <li>Provides context (in the kitchen)</li>
+      <li>Paints a clear picture for screen reader users</li>
+    </ul>
+  </div>
+
+  <div class="example good">
+    <h3>✅ GOOD Example 3: Logo</h3>
+    <p><code>&lt;img src="logo.png" alt="Joe's Pizza logo"&gt;</code></p>
+    <p><strong>Why this is good:</strong></p>
+    <ul>
+      <li>Simple and clear</li>
+      <li>Describes the purpose (logo) and whose logo it is</li>
+      <li>No need for excessive detail (colors, fonts) for a logo</li>
+    </ul>
+  </div>
+
+  <div class="example good">
+    <h2>✅ GOOD Example 4: Decorative Image (Correct Use of Empty Alt)</h2>
+    <p><code>&lt;img src="decorative-line.png" alt=""&gt;</code></p>
+    <p><strong>Why this is good:</strong></p>
+    <ul>
+      <li>Image is purely decorative (visual separator line)</li>
+      <li>Adds no information - just styling</li>
+      <li>Empty alt="" tells screen readers to skip it (correct!)</li>
+      <li>Reduces noise for screen reader users</li>
+    </ul>
+  </div>
+
+  <!-- ALT TEXT WRITING TIPS -->
+  <div class="example" style="border-color: #3498db; background-color: #ebf5fb;">
+    <h2>💡 Alt Text Writing Tips</h2>
+    <ol>
+      <li><strong>Describe what's important</strong> in the context of your page</li>
+      <li><strong>Be specific</strong> but concise (under 125 characters)</li>
+      <li><strong>Don't say "image of" or "picture of"</strong> (screen readers announce "image" automatically)</li>
+      <li><strong>Empty alt="" ONLY for decorative images</strong> (borders, spacers, purely visual elements)</li>
+      <li><strong>Test your alt text</strong>: Close your eyes and have someone read it - can you visualize the image?</li>
+    </ol>
+
+    <h3>Quick Test for Alt Text:</h3>
+    <p><strong>Question:</strong> If you described this image to someone on the phone who can't see it, what would you say?</p>
+    <p><strong>Answer:</strong> That's your alt text!</p>
+  </div>
+</body>
+</html>

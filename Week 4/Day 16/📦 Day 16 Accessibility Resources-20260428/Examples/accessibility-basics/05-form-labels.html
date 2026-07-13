@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Labels - Joe's Pizza Online Ordering</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        /* TEACHING POINT: Visual styling for sections */
+        .example-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .bad-example {
+            background-color: #ffe6e6;
+            border-color: #ff4444;
+        }
+
+        .good-example {
+            background-color: #e6ffe6;
+            border-color: #44ff44;
+        }
+
+        /* TEACHING POINT: Proper form styling */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+        }
+
+        /* TEACHING POINT: Focus states for accessibility */
+        input:focus, select:focus, textarea:focus {
+            outline: 3px solid #0066cc;
+            outline-offset: 2px;
+            border-color: #0066cc;
+        }
+
+        /* TEACHING POINT: Error styling */
+        .error {
+            border-color: #ff4444;
+        }
+
+        .error-message {
+            color: #ff4444;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* TEACHING POINT: Required field indicator */
+        .required::after {
+            content: " *";
+            color: #ff4444;
+        }
+
+        button {
+            background-color: #0066cc;
+            color: white;
+            padding: 12px 24px;
+            font-size: 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0052a3;
+        }
+
+        button:focus {
+            outline: 3px solid #0066cc;
+            outline-offset: 2px;
+        }
+
+        h2 {
+            color: #c41e3a;
+        }
+
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>Form Labels for Accessibility - Joe's Pizza</h1>
+
+    <p><strong>Teaching Concept:</strong> Every form input must have an associated label that screen readers can announce. This helps users with visual impairments understand what information to enter in each field.</p>
+
+    <p><strong>Restaurant Analogy:</strong> A form without labels is like a restaurant order form with blank spaces and no descriptions - customers don't know what to write where!</p>
+
+    <!-- ===== BAD EXAMPLE 1: No labels at all ===== -->
+    <div class="example-section bad-example">
+        <h2>❌ BAD: No Labels (Inaccessible)</h2>
+        <p><strong>Problem:</strong> Screen readers can't announce what each field is for. Users have no idea what to enter.</p>
+
+        <!-- TEACHING POINT: This is completely inaccessible -->
+        <form>
+            <div class="form-group">
+                <!-- NO LABEL - Screen reader just says "Edit text" -->
+                <input type="text" placeholder="Your name">
+            </div>
+
+            <div class="form-group">
+                <!-- NO LABEL - User has no context -->
+                <input type="email" placeholder="Email address">
+            </div>
+
+            <div class="form-group">
+                <!-- NO LABEL - What phone number? -->
+                <input type="tel" placeholder="Phone">
+            </div>
+
+            <button type="submit">Place Order</button>
+        </form>
+
+        <p><strong>Why this fails:</strong></p>
+        <ul>
+            <li>Screen readers can't identify what each field is for</li>
+            <li>Clicking the text doesn't focus the input</li>
+            <li>No programmatic association between description and input</li>
+            <li>Placeholder text disappears when user types</li>
+        </ul>
+    </div>
+
+    <!-- ===== BAD EXAMPLE 2: Text near input but not a label ===== -->
+    <div class="example-section bad-example">
+        <h2>❌ BAD: Text Without Label Element (Semi-Inaccessible)</h2>
+        <p><strong>Problem:</strong> Text is visible but not programmatically associated with the input.</p>
+
+        <form>
+            <div class="form-group">
+                <!-- TEACHING POINT: This looks like a label but ISN'T connected -->
+                <div>Customer Name</div>
+                <input type="text">
+            </div>
+
+            <div class="form-group">
+                <p>Email Address</p>
+                <input type="email">
+            </div>
+
+            <div class="form-group">
+                <span>Phone Number</span>
+                <input type="tel">
+            </div>
+
+            <button type="submit">Place Order</button>
+        </form>
+
+        <p><strong>Why this fails:</strong></p>
+        <ul>
+            <li>No <code>&lt;label&gt;</code> element = no programmatic association</li>
+            <li>Screen readers can't connect the text to the input</li>
+            <li>Clicking the text doesn't focus the input</li>
+            <li>Fails accessibility audits</li>
+        </ul>
+    </div>
+
+    <!-- ===== GOOD EXAMPLE 1: Labels with for attribute ===== -->
+    <div class="example-section good-example">
+        <h2>✅ GOOD: Proper Labels with for/id Association</h2>
+        <p><strong>Solution:</strong> Use <code>&lt;label for="id"&gt;</code> connected to <code>&lt;input id="id"&gt;</code></p>
+
+        <form>
+            <div class="form-group">
+                <!-- TEACHING POINT: for="name" matches id="name" below -->
+                <label for="name" class="required">Customer Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <!-- TEACHING POINT: Clicking label focuses the input -->
+                <label for="email" class="required">Email Address</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <!-- TEACHING POINT: Label explains what format is expected -->
+                <label for="phone" class="required">Phone Number (555-123-4567)</label>
+                <input type="tel" id="phone" name="phone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="pizzaSize" class="required">Pizza Size</label>
+                <select id="pizzaSize" name="pizzaSize" required>
+                    <option value="">-- Select Size --</option>
+                    <option value="small">Small (10")</option>
+                    <option value="medium">Medium (14")</option>
+                    <option value="large">Large (18")</option>
+                </select>
+            </div>
+
+            <button type="submit">Place Order</button>
+        </form>
+
+        <p><strong>Why this works:</strong></p>
+        <ul>
+            <li>Screen readers announce "Customer Name, edit text, required"</li>
+            <li>Clicking the label focuses the input (better UX)</li>
+            <li><code>for</code> and <code>id</code> create programmatic association</li>
+            <li>Required fields marked with visual asterisk and required attribute</li>
+            <li>Passes all Lighthouse accessibility checks</li>
+        </ul>
+    </div>
+
+    <!-- ===== GOOD EXAMPLE 2: Wrapped labels ===== -->
+    <div class="example-section good-example">
+        <h2>✅ GOOD: Labels Wrapping Inputs (Alternative Method)</h2>
+        <p><strong>Solution:</strong> Wrap the input inside the <code>&lt;label&gt;</code> element.</p>
+
+        <form>
+            <div class="form-group">
+                <!-- TEACHING POINT: Input is inside label - automatic association -->
+                <label class="required">
+                    Delivery Address
+                    <input type="text" name="address" required>
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label class="required">
+                    Apartment/Suite Number
+                    <input type="text" name="apartment">
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label class="required">
+                    Special Instructions
+                    <textarea name="instructions" rows="4"></textarea>
+                </label>
+            </div>
+
+            <button type="submit">Complete Order</button>
+        </form>
+
+        <p><strong>Why this works:</strong></p>
+        <ul>
+            <li>Input nested inside label = implicit association (no id needed)</li>
+            <li>Screen readers automatically connect label text to input</li>
+            <li>Simpler code (no need to create unique IDs)</li>
+            <li>Still fully accessible</li>
+        </ul>
+    </div>
+
+    <!-- ===== GOOD EXAMPLE 3: Error messages with aria-describedby ===== -->
+    <div class="example-section good-example">
+        <h2>✅ GOOD: Labels + Error Messages (Advanced)</h2>
+        <p><strong>Advanced:</strong> Use <code>aria-describedby</code> to connect error messages to inputs.</p>
+
+        <form>
+            <div class="form-group">
+                <label for="customerName" class="required">Customer Name</label>
+                <!-- TEACHING POINT: aria-describedby connects error message -->
+                <input
+                    type="text"
+                    id="customerName"
+                    name="customerName"
+                    class="error"
+                    aria-describedby="nameError"
+                    required>
+                <div id="nameError" class="error-message">
+                    Please enter your full name (first and last name required)
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="customerEmail" class="required">Email Address</label>
+                <input
+                    type="email"
+                    id="customerEmail"
+                    name="customerEmail"
+                    class="error"
+                    aria-describedby="emailError"
+                    required>
+                <div id="emailError" class="error-message">
+                    Please enter a valid email address (example: john@email.com)
+                </div>
+            </div>
+
+            <button type="submit">Submit Order</button>
+        </form>
+
+        <p><strong>Why this works:</strong></p>
+        <ul>
+            <li>Label announces field name</li>
+            <li><code>aria-describedby</code> announces error message</li>
+            <li>Screen reader says: "Customer Name, edit text, required, Please enter your full name..."</li>
+            <li>Users know exactly what's wrong and how to fix it</li>
+        </ul>
+    </div>
+
+    <!-- ===== TEACHING SUMMARY ===== -->
+    <div class="example-section" style="background-color: #e6f3ff; border-color: #0066cc;">
+        <h2>📚 Form Labels Best Practices Summary</h2>
+
+        <h3>Three Ways to Label Inputs:</h3>
+        <ol>
+            <li><strong>Explicit Association:</strong> <code>&lt;label for="id"&gt;</code> + <code>&lt;input id="id"&gt;</code></li>
+            <li><strong>Implicit Association:</strong> <code>&lt;label&gt;Text &lt;input&gt;&lt;/label&gt;</code></li>
+            <li><strong>ARIA Label:</strong> <code>&lt;input aria-label="Text"&gt;</code> (use only when visible label not possible)</li>
+        </ol>
+
+        <h3>Always Include:</h3>
+        <ul>
+            <li>✅ Visual label text (what to enter)</li>
+            <li>✅ Programmatic association (for/id or nesting)</li>
+            <li>✅ Required field indicators (visual * and required attribute)</li>
+            <li>✅ Clear format examples (phone: 555-123-4567)</li>
+            <li>✅ Error messages with aria-describedby</li>
+            <li>✅ Focus states (visible outline)</li>
+        </ul>
+
+        <h3>Test Your Forms:</h3>
+        <ol>
+            <li>Tab through form - can you tell what each field is?</li>
+            <li>Click labels - do inputs receive focus?</li>
+            <li>Use screen reader - are labels announced?</li>
+            <li>Run Lighthouse - do you get 100 accessibility score?</li>
+        </ol>
+
+        <h3>Common Mistakes to Avoid:</h3>
+        <ul>
+            <li>❌ Using placeholder as label (disappears when typing)</li>
+            <li>❌ Text near input without <code>&lt;label&gt;</code> element</li>
+            <li>❌ Multiple inputs sharing same <code>id</code></li>
+            <li>❌ Label with <code>for</code> but no matching <code>id</code></li>
+        </ul>
+    </div>
+
+    <!-- TEACHING NOTES FOR INSTRUCTORS -->
+    <!--
+    INSTRUCTOR NOTES:
+
+    1. DEMONSTRATION:
+       - Show students a form with no labels
+       - Try to use it with eyes closed (or screen reader)
+       - Point out how impossible it is to know what to enter
+
+    2. COMMON STUDENT MISTAKES:
+       - Forgetting the "for" attribute on label
+       - Using placeholder text instead of labels
+       - Not including visible label text
+       - Creating unique IDs that don't match
+
+    3. DEBUGGING TIP:
+       - Inspect element in Chrome DevTools
+       - Look for "Accessibility" tab
+       - Check if "Name" property is set (that's the label)
+
+    4. LIGHTHOUSE CHECK:
+       - Forms without labels fail "Form elements do not have associated labels"
+       - Fix: Add proper <label> elements with for/id association
+
+    5. REAL-WORLD CONNECTION:
+       - Many government forms require accessibility compliance
+       - E-commerce sites need accessible checkout forms (legal requirement)
+       - Forms are #1 place users abandon websites if confusing
+
+    6. TIME ESTIMATE:
+       - Students need 20-30 minutes to add labels to their portfolio contact forms
+       - Common time sink: Creating unique IDs for each label/input pair
+    -->
+</body>
+</html>

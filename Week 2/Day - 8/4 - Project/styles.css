@@ -1,0 +1,171 @@
+/* ========================================
+   GLOBAL PAGE STYLES
+   Applies to the entire website
+======================================== */
+
+body {
+  font-family: Arial, sans-serif; /* Sets the primary font */
+  margin: 0; /* Removes default browser margins */
+  background-color: #f4f4f4; /* Light gray page background */
+  color: #333; /* Dark gray text color */
+  line-height: 1.6; /* Improves readability */
+}
+
+/* Apply consistent sizing calculations */
+* {
+  box-sizing: border-box; /* Includes padding and borders in element width */
+}
+
+/* ========================================
+   FLEXBOX NAVIGATION
+   Main site navigation bar
+======================================== */
+
+nav {
+  display: flex; /* Enables Flexbox */
+  justify-content: space-evenly; /* Even spacing between navigation links */
+  align-items: center; /* Vertically centers navigation items */
+  background-color: #222; /* Dark navigation background */
+  padding: 15px; /* Space inside navigation bar */
+}
+
+/* Navigation Links */
+
+nav a {
+  color: white; /* White link text */
+  text-decoration: none; /* Removes underline */
+  font-weight: bold; /* Makes links bold */
+  padding: 10px 15px; /* Creates larger clickable area */
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease; /* Smooth hover animation */
+}
+
+/* Navigation Hover Effect */
+
+nav a:hover {
+  background-color: lightblue; /* Hover background color */
+  color: #222; /* Hover text color */
+  border-radius: 5px; /* Rounded corners */
+}
+
+/* ========================================
+   HEADER SECTION
+   Top banner area of each page
+======================================== */
+
+header {
+  background-color: #0077cc; /* Blue header background */
+  color: white; /* White text */
+  text-align: center; /* Centers header content */
+  padding: 40px; /* Internal spacing */
+}
+
+/* ========================================
+   MAIN CONTENT AREA
+   Primary content wrapper
+======================================== */
+
+main {
+  max-width: 1200px; /* Prevents content from stretching too wide */
+  margin: 0 auto; /* Centers content container */
+  padding: 30px; /* Internal spacing */
+  background-color: white; /* White content background */
+  text-align: center; /* Centers text content */
+}
+
+/* ========================================
+   PROJECTS PAGE LAYOUT
+   Flexbox card container
+======================================== */
+
+.projects-container {
+  display: flex; /* Enables Flexbox */
+  flex-wrap: wrap; /* Allows cards to wrap onto new rows */
+  justify-content: center; /* Centers cards horizontally */
+  gap: 20px; /* Space between cards */
+  max-width: 1200px; /* Maximum container width */
+  margin: 0 auto; /* Centers container */
+  padding: 30px; /* Internal spacing */
+}
+
+/* ========================================
+   PROJECT CARD STYLING
+   Individual project cards
+======================================== */
+
+.project-card {
+  width: 300px; /* Required assignment card width */
+  background-color: rgb(170, 163, 163); /* Card background color */
+  border: 1px solid #ddd; /* Light border */
+  border-radius: 10px; /* Rounded corners */
+  padding: 20px; /* Internal spacing */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Soft shadow */
+  transition: transform 0.3s ease; /* Smooth hover animation */
+}
+
+/* Project Card Hover Effect */
+
+.project-card:hover {
+  transform: translateY(-8px);
+  background-color: #f0f0f0; /* Raises card when hovered */
+}
+
+/* ========================================
+   PROJECT CARD IMAGES
+   Images displayed inside cards
+======================================== */
+
+.project-card img {
+  width: 100%; /* Fills available card width */
+  height: 200px; /* Fixed image height */
+  object-fit: cover; /* Prevents image distortion */
+  border-radius: 8px; /* Slightly rounded image corners */
+}
+
+/* ========================================
+   CONTACT FORM LAYOUT
+   Centers form on page
+======================================== */
+
+form {
+  max-width: 600px; /* Limits form width */
+  margin: 0 auto; /* Centers form horizontally */
+  text-align: left; /* Keeps labels aligned naturally */
+}
+
+/* ========================================
+   FIELDSET STYLING
+   Groups form elements
+======================================== */
+
+fieldset {
+  padding: 20px; /* Internal spacing */
+  border-radius: 10px; /* Rounded corners */
+}
+
+/* ========================================
+   FORM INPUT ELEMENTS
+   Inputs, dropdowns, and textareas
+======================================== */
+
+input,
+select,
+textarea {
+  width: 100%; /* Uses full available width */
+  padding: 10px; /* Internal spacing */
+  box-sizing: border-box; /* Prevents width overflow */
+}
+
+/* ========================================
+   FOOTER SECTION
+   Bottom area of each page
+======================================== */
+
+footer {
+  text-align: center; /* Centers footer content */
+  padding: 20px; /* Internal spacing */
+  background-color: #222; /* Dark footer background */
+  color: white; /* White text */
+  margin-top: 20px; /* Space above footer */
+}

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skip Navigation Links - Joe's Pizza Restaurant</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* TEACHING POINT: Skip link styling (hidden until focused) */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background-color: #000;
+            color: #fff;
+            padding: 8px 16px;
+            text-decoration: none;
+            font-weight: bold;
+            z-index: 1000;
+            border-radius: 0 0 4px 0;
+        }
+
+        /* TEACHING POINT: Skip link becomes visible when focused */
+        .skip-link:focus {
+            top: 0;
+        }
+
+        header {
+            background-color: #c41e3a;
+            color: white;
+            padding: 20px;
+        }
+
+        nav {
+            background-color: #333;
+            padding: 15px;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+        }
+
+        nav a:hover {
+            background-color: #555;
+        }
+
+        nav a:focus {
+            outline: 3px solid #fff;
+            outline-offset: 2px;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .example-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .bad-example {
+            background-color: #ffe6e6;
+            border-color: #ff4444;
+        }
+
+        .good-example {
+            background-color: #e6ffe6;
+            border-color: #44ff44;
+        }
+
+        h2 {
+            color: #c41e3a;
+        }
+
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* TEACHING POINT: Target for skip link */
+        #main-content:focus {
+            outline: 3px dashed #0066cc;
+            outline-offset: 5px;
+        }
+
+        .demo-header {
+            background-color: #c41e3a;
+            color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .demo-nav {
+            background-color: #333;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .demo-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .demo-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            background-color: #555;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .info-box {
+            background-color: #e6f3ff;
+            border: 2px solid #0066cc;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- TEACHING POINT: Skip link MUST be first focusable element -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <h1>Joe's Pizza Restaurant</h1>
+        <p>Best pizza in town since 1985!</p>
+    </header>
+
+    <nav aria-label="Main navigation">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#specials">Daily Specials</a></li>
+            <li><a href="#catering">Catering</a></li>
+            <li><a href="#locations">Locations</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#careers">Careers</a></li>
+            <li><a href="#rewards">Rewards Program</a></li>
+            <li><a href="#gift-cards">Gift Cards</a></li>
+        </ul>
+    </nav>
+
+    <!-- TEACHING POINT: Main content gets id that skip link targets -->
+    <main id="main-content" tabindex="-1">
+        <div class="info-box">
+            <h2>🎯 Try It Now!</h2>
+            <p><strong>To see the skip link in action:</strong></p>
+            <ol>
+                <li>Click in the browser address bar (or press Ctrl+L / Cmd+L)</li>
+                <li>Press Tab once - you'll see a "Skip to main content" link appear</li>
+                <li>Press Enter to activate it</li>
+                <li>Notice how it jumps past the navigation directly to this content!</li>
+            </ol>
+            <p><strong>Why this matters:</strong> Imagine having to Tab through 10+ navigation links EVERY time you visit a new page. Skip links save keyboard users huge amounts of time!</p>
+        </div>
+
+        <h1>Skip Navigation Links for Accessibility</h1>
+
+        <p><strong>Teaching Concept:</strong> Skip navigation links allow keyboard users to bypass repetitive navigation menus and jump directly to the main content of a page.</p>
+
+        <p><strong>Restaurant Analogy:</strong> A skip link is like a "fast pass" at a theme park - instead of waiting in the long line (tabbing through all nav links), you can skip ahead to the main attraction (the content)!</p>
+
+        <!-- ===== WHY SKIP LINKS MATTER ===== -->
+        <div class="example-section" style="background-color: #fff3cd; border-color: #ffc107;">
+            <h2>🤔 Why Skip Links Matter</h2>
+
+            <p><strong>Problem Without Skip Links:</strong></p>
+            <p>Imagine a keyboard user visiting your restaurant website. They must Tab through EVERY navigation link on EVERY page:</p>
+
+            <ol>
+                <li>Tab → Home</li>
+                <li>Tab → Menu</li>
+                <li>Tab → Daily Specials</li>
+                <li>Tab → Catering</li>
+                <li>Tab → Locations</li>
+                <li>Tab → About Us</li>
+                <li>Tab → Contact</li>
+                <li>Tab → Careers</li>
+                <li>Tab → Rewards Program</li>
+                <li>Tab → Gift Cards</li>
+                <li>Tab → <strong>FINALLY</strong> reaches actual content!</li>
+            </ol>
+
+            <p>That's <strong>10+ Tab presses</strong> just to read the daily specials! Now multiply that by every page they visit. Exhausting!</p>
+
+            <p><strong>Solution With Skip Link:</strong></p>
+            <ol>
+                <li>Tab → "Skip to main content" link</li>
+                <li>Enter → Jump directly to content!</li>
+            </ol>
+
+            <p>Just <strong>2 actions</strong> instead of 10+. Much better!</p>
+        </div>
+
+        <!-- ===== BAD EXAMPLE: No skip link ===== -->
+        <div class="example-section bad-example">
+            <h2>❌ BAD: No Skip Link (Inaccessible)</h2>
+            <p><strong>Problem:</strong> Keyboard users must Tab through entire navigation on every page.</p>
+
+            <div class="demo-header">
+                <h3>Joe's Pizza</h3>
+            </div>
+
+            <div class="demo-nav">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Menu</a></li>
+                    <li><a href="#">Specials</a></li>
+                    <li><a href="#">Catering</a></li>
+                    <li><a href="#">Locations</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Today's Special: Margherita Pizza</h3>
+                <p>Fresh mozzarella, basil, and tomatoes on our homemade crust...</p>
+            </div>
+
+            <p><strong>Why this fails:</strong></p>
+            <ul>
+                <li>No way to skip navigation links</li>
+                <li>Keyboard users waste time on every page</li>
+                <li>Poor user experience for screen reader users</li>
+                <li>Fails WCAG 2.1 Level A requirement (Bypass Blocks)</li>
+            </ul>
+
+            <p><strong>Code:</strong></p>
+            <pre><code>&lt;header&gt;...&lt;/header&gt;
+&lt;nav&gt;...10 navigation links...&lt;/nav&gt;
+&lt;main&gt;...content...&lt;/main&gt;</code></pre>
+        </div>
+
+        <!-- ===== GOOD EXAMPLE: Proper skip link ===== -->
+        <div class="example-section good-example">
+            <h2>✅ GOOD: Skip Link to Main Content</h2>
+            <p><strong>Solution:</strong> Add a skip link as the very first element, hidden until focused.</p>
+
+            <p><strong>HTML Structure:</strong></p>
+            <pre><code>&lt;!-- FIRST element in body --&gt;
+&lt;a href="#main-content" class="skip-link"&gt;Skip to main content&lt;/a&gt;
+
+&lt;header&gt;...&lt;/header&gt;
+&lt;nav&gt;...navigation...&lt;/nav&gt;
+
+&lt;main id="main-content" tabindex="-1"&gt;
+    &lt;!-- Main content starts here --&gt;
+&lt;/main&gt;</code></pre>
+
+            <p><strong>CSS (Hidden until focused):</strong></p>
+            <pre><code>.skip-link {
+    position: absolute;
+    top: -40px;          /* Hidden off-screen */
+    left: 0;
+    background: #000;
+    color: #fff;
+    padding: 8px 16px;
+    z-index: 1000;       /* On top of everything */
+}
+
+.skip-link:focus {
+    top: 0;              /* Visible when focused */
+}</code></pre>
+
+            <p><strong>Why this works:</strong></p>
+            <ul>
+                <li>✅ First Tab press reveals skip link</li>
+                <li>✅ Enter key jumps directly to main content</li>
+                <li>✅ Hidden from visual users (doesn't clutter design)</li>
+                <li>✅ Visible to keyboard users (appears on focus)</li>
+                <li>✅ <code>tabindex="-1"</code> on target allows focus without making content tabbable</li>
+                <li>✅ Passes Lighthouse "Bypass Blocks" check</li>
+            </ul>
+        </div>
+
+        <!-- ===== GOOD EXAMPLE: Multiple skip links ===== -->
+        <div class="example-section good-example">
+            <h2>✅ GOOD: Multiple Skip Links (Advanced)</h2>
+            <p><strong>For complex pages:</strong> Provide skip links to multiple page regions.</p>
+
+            <p><strong>HTML Structure:</strong></p>
+            <pre><code>&lt;!-- Multiple skip links --&gt;
+&lt;nav aria-label="Skip links" class="skip-links"&gt;
+    &lt;a href="#main-content"&gt;Skip to main content&lt;/a&gt;
+    &lt;a href="#navigation"&gt;Skip to navigation&lt;/a&gt;
+    &lt;a href="#search"&gt;Skip to search&lt;/a&gt;
+    &lt;a href="#footer"&gt;Skip to footer&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;header&gt;...&lt;/header&gt;
+&lt;nav id="navigation"&gt;...&lt;/nav&gt;
+&lt;main id="main-content" tabindex="-1"&gt;...&lt;/main&gt;
+&lt;aside id="search"&gt;...&lt;/aside&gt;
+&lt;footer id="footer"&gt;...&lt;/footer&gt;</code></pre>
+
+            <p><strong>When to use multiple skip links:</strong></p>
+            <ul>
+                <li>Long pages with multiple sections</li>
+                <li>E-commerce sites (skip to: products, filters, cart)</li>
+                <li>News sites (skip to: headlines, search, categories)</li>
+                <li>Government websites (often required by law)</li>
+            </ul>
+
+            <p><strong>Best practices:</strong></p>
+            <ul>
+                <li>Keep it simple - most sites need only "Skip to main content"</li>
+                <li>Use clear, descriptive text</li>
+                <li>Make sure targets have matching IDs</li>
+                <li>Add <code>tabindex="-1"</code> to targets for reliable focus</li>
+            </ul>
+        </div>
+
+        <!-- ===== TESTING SECTION ===== -->
+        <div class="example-section" style="background-color: #e6f3ff; border-color: #0066cc;">
+            <h2>🧪 Testing Your Skip Links</h2>
+
+            <h3>Method 1: Keyboard Testing</h3>
+            <ol>
+                <li>Click in address bar (Ctrl+L / Cmd+L)</li>
+                <li>Press Tab - skip link should appear</li>
+                <li>Press Enter - should jump to main content</li>
+                <li>Focus should be visible on content area</li>
+            </ol>
+
+            <h3>Method 2: Screen Reader Testing</h3>
+            <ol>
+                <li>Turn on screen reader (NVDA on Windows, VoiceOver on Mac)</li>
+                <li>Press Tab to first link</li>
+                <li>Screen reader should announce: "Skip to main content, link"</li>
+                <li>Press Enter - should announce main content</li>
+            </ol>
+
+            <h3>Method 3: Lighthouse Audit</h3>
+            <ol>
+                <li>Open Chrome DevTools (F12)</li>
+                <li>Go to Lighthouse tab</li>
+                <li>Run accessibility audit</li>
+                <li>Should pass "Bypass Blocks" check</li>
+            </ol>
+
+            <h3>Common Issues & Fixes:</h3>
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr style="background-color: #f4f4f4;">
+                    <th style="text-align: left; padding: 10px; border: 1px solid #ddd;">Issue</th>
+                    <th style="text-align: left; padding: 10px; border: 1px solid #ddd;">Fix</th>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Skip link doesn't appear</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Check CSS - must be visible on :focus</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Clicking skip link does nothing</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Target ID must match href (href="#main" → id="main")</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Focus not visible after skip</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Add tabindex="-1" to target element</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Skip link not first element</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Move to first line inside &lt;body&gt; tag</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- ===== SUMMARY ===== -->
+        <div class="example-section" style="background-color: #e6f3ff; border-color: #0066cc;">
+            <h2>📚 Skip Navigation Best Practices Summary</h2>
+
+            <h3>Requirements:</h3>
+            <ol>
+                <li><strong>First element:</strong> Skip link must be first focusable element in page</li>
+                <li><strong>Visible on focus:</strong> Must appear when user tabs to it</li>
+                <li><strong>Working href:</strong> Must link to ID of main content</li>
+                <li><strong>Focusable target:</strong> Add <code>tabindex="-1"</code> to target</li>
+                <li><strong>Clear text:</strong> "Skip to main content" is standard</li>
+            </ol>
+
+            <h3>HTML Pattern:</h3>
+            <pre><code>&lt;a href="#main-content" class="skip-link"&gt;Skip to main content&lt;/a&gt;
+...
+&lt;main id="main-content" tabindex="-1"&gt;...&lt;/main&gt;</code></pre>
+
+            <h3>CSS Pattern:</h3>
+            <pre><code>.skip-link {
+    position: absolute;
+    top: -40px;
+}
+.skip-link:focus {
+    top: 0;
+}</code></pre>
+
+            <h3>When to Use:</h3>
+            <ul>
+                <li>✅ Every page with navigation menu (most websites)</li>
+                <li>✅ Pages with 10+ tabbable elements before content</li>
+                <li>✅ Government/educational websites (often required)</li>
+                <li>✅ E-commerce sites (helps shoppers reach products faster)</li>
+            </ul>
+
+            <h3>User Impact:</h3>
+            <p>A simple skip link can save keyboard users <strong>hundreds of Tab presses per day</strong>. It's one of the highest-impact accessibility improvements you can make!</p>
+        </div>
+    </main>
+
+    <!-- TEACHING NOTES FOR INSTRUCTORS -->
+    <!--
+    INSTRUCTOR NOTES:
+
+    1. DEMONSTRATION:
+       - Show this page and Tab to see skip link appear
+       - Press Enter to demonstrate the jump
+       - Count how many Tab presses saved (10 navigation links = 10 Tab presses saved!)
+
+    2. COMMON STUDENT MISTAKES:
+       - Forgetting to make skip link first element
+       - Not including :focus styles (link stays hidden)
+       - Mismatched href and id (link doesn't work)
+       - Forgetting tabindex="-1" on target (focus not visible)
+
+    3. REAL-WORLD EXAMPLE:
+       - Show students a major website without skip link (many don't have them!)
+       - Have them Tab through the navigation - count how many presses
+       - Then show a site WITH skip link (like GitHub, BBC) - much faster!
+
+    4. LIGHTHOUSE CHECK:
+       - Look for "Bypass Blocks" check
+       - If fails: Add skip link as first element
+       - If passes: Skip link is working correctly
+
+    5. WCAG REQUIREMENT:
+       - WCAG 2.1 Level A: Bypass Blocks (2.4.1)
+       - Required for government websites (Section 508)
+       - Best practice for all websites
+
+    6. TIME ESTIMATE:
+       - Adding skip link to portfolio: 10-15 minutes
+       - Testing: 5 minutes
+       - Total: 20 minutes
+    -->
+</body>
+</html>

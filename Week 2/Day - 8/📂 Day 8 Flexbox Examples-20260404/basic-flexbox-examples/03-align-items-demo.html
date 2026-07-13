@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Align-Items: Vertical Alignment Control</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #9c27b0;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #7b1fa2;
+            margin-top: 40px;
+        }
+
+        .explanation {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        /*
+        ALIGN-ITEMS: Controls alignment PERPENDICULAR to the main axis (vertical by default)
+
+        Think of it like adjusting shelves in a restaurant display case:
+        - flex-start = items sit on the TOP shelf
+        - flex-end = items sit on the BOTTOM shelf
+        - center = items centered VERTICALLY in the middle
+        - stretch = items EXPAND to fill the full height
+        - baseline = items align by their text baseline (like letters on lined paper)
+        */
+
+        /* Base flex container - taller so vertical alignment is visible */
+        .flex-container {
+            display: flex;
+            background-color: #ecf0f1;
+            border: 3px dashed #7f8c8d;
+            padding: 20px;
+            margin-bottom: 30px;
+            min-height: 200px; /* TALLER so you can see vertical alignment */
+        }
+
+        /* Menu items with different sizes to show alignment */
+        .menu-item {
+            background-color: white;
+            border: 2px solid #9c27b0;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 0 10px;
+        }
+
+        /* Different heights to make alignment obvious */
+        .small { padding: 10px 20px; }
+        .medium { padding: 20px 25px; }
+        .large { padding: 40px 30px; }
+
+        /* ALIGN-ITEMS VALUE: flex-start */
+        .align-start {
+            align-items: flex-start; /* Items align at TOP */
+        }
+
+        /* ALIGN-ITEMS VALUE: flex-end */
+        .align-end {
+            align-items: flex-end; /* Items align at BOTTOM */
+        }
+
+        /* ALIGN-ITEMS VALUE: center */
+        .align-center {
+            align-items: center; /* Items centered VERTICALLY */
+        }
+
+        /* ALIGN-ITEMS VALUE: stretch (default) */
+        .align-stretch {
+            align-items: stretch; /* Items stretch to FILL height */
+        }
+
+        /* For stretch demo, we need items WITHOUT a set height */
+        .stretch-item {
+            background-color: white;
+            border: 2px solid #9c27b0;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 0 10px;
+            /* NO HEIGHT SET - allows stretching */
+        }
+
+        /* ALIGN-ITEMS VALUE: baseline */
+        .align-baseline {
+            align-items: baseline; /* Items align by text baseline */
+        }
+
+        .analogy-box {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .code-box {
+            background-color: #263238;
+            color: #aed581;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .visual-aid {
+            background-color: #fff;
+            border: 2px solid #ff5722;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .combo-demo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 200px;
+            border-radius: 10px;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Align-Items: Controlling Vertical Alignment</h1>
+
+    <div class="explanation">
+        <strong>What is align-items?</strong><br>
+        It controls how flex items are aligned VERTICALLY (perpendicular to the main axis).<br>
+        You apply it to the CONTAINER (parent), not the items (children).
+    </div>
+
+    <div class="analogy-box">
+        <strong>Restaurant Analogy:</strong><br>
+        Imagine you have 3 dishes of different heights on a long serving tray:
+        <ul>
+            <li><strong>flex-start</strong> = All dishes sit on the TOP of the tray (aligned at top edge)</li>
+            <li><strong>flex-end</strong> = All dishes sit on the BOTTOM of the tray (aligned at bottom edge)</li>
+            <li><strong>center</strong> = All dishes centered VERTICALLY in the middle of the tray</li>
+            <li><strong>stretch</strong> = All dishes EXPAND to fill the full height of the tray</li>
+            <li><strong>baseline</strong> = All dishes align so their labels line up (text alignment)</li>
+        </ul>
+    </div>
+
+    <div class="visual-aid">
+        <strong>Remember the Two-Axis System:</strong><br>
+        <code>justify-content</code> = Horizontal spacing (LEFT to RIGHT) ←→<br>
+        <code>align-items</code> = Vertical alignment (TOP to BOTTOM) ↑↓
+    </div>
+
+    <h2>Value 1: flex-start (Align to Top)</h2>
+    <p>Items align at the TOP of the container:</p>
+    <div class="flex-container align-start">
+        <div class="menu-item small">🍕 Pizza</div>
+        <div class="menu-item medium">🍝 Pasta</div>
+        <div class="menu-item large">🥗 Salad</div>
+    </div>
+    <div class="code-box">
+        .container {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;align-items: flex-start; /* Items hug the top */
+        }
+    </div>
+
+    <h2>Value 2: flex-end (Align to Bottom)</h2>
+    <p>Items align at the BOTTOM of the container:</p>
+    <div class="flex-container align-end">
+        <div class="menu-item small">🍕 Pizza</div>
+        <div class="menu-item medium">🍝 Pasta</div>
+        <div class="menu-item large">🥗 Salad</div>
+    </div>
+    <div class="code-box">
+        .container {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;align-items: flex-end; /* Items hug the bottom */
+        }
+    </div>
+
+    <h2>Value 3: center (MOST COMMON - Perfect Centering!)</h2>
+    <p>Items centered VERTICALLY in the middle:</p>
+    <div class="flex-container align-center">
+        <div class="menu-item small">🍕 Pizza</div>
+        <div class="menu-item medium">🍝 Pasta</div>
+        <div class="menu-item large">🥗 Salad</div>
+    </div>
+    <div class="code-box">
+        .container {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;align-items: center; /* Items centered vertically */
+        }
+    </div>
+    <div class="analogy-box">
+        <strong>Social Media Example:</strong> Navigation bars (like TikTok's bottom nav) use <code>align-items: center</code> to keep icons perfectly centered vertically!
+    </div>
+
+    <h2>Value 4: stretch (Default Behavior)</h2>
+    <p>Items STRETCH to fill the full height of the container:</p>
+    <div class="flex-container align-stretch">
+        <div class="stretch-item">🍕 Pizza</div>
+        <div class="stretch-item">🍝 Pasta</div>
+        <div class="stretch-item">🥗 Salad</div>
+    </div>
+    <div class="code-box">
+        .container {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;align-items: stretch; /* Items expand to full height */
+        }
+    </div>
+    <div class="visual-aid">
+        <strong>Important:</strong> Stretch only works if items DON'T have a fixed height set.<br>
+        If you set <code>height: 100px</code> on the items, they won't stretch.
+    </div>
+
+    <h2>Value 5: baseline (Text Alignment)</h2>
+    <p>Items align by their TEXT BASELINE (like writing on lined paper):</p>
+    <div class="flex-container align-baseline">
+        <div class="menu-item small" style="font-size: 0.8em;">🍕 Pizza</div>
+        <div class="menu-item medium" style="font-size: 1.2em;">🍝 Pasta</div>
+        <div class="menu-item large" style="font-size: 1.5em;">🥗 Salad</div>
+    </div>
+    <div class="code-box">
+        .container {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;align-items: baseline; /* Text lines up */
+        }
+    </div>
+    <div class="visual-aid">
+        <strong>Use Case:</strong> When you have items with different font sizes but want their text to line up (like prices next to product names).
+    </div>
+
+    <h2>The MAGIC Combination: Perfect Centering</h2>
+    <p>Combine justify-content: center AND align-items: center for PERFECT centering:</p>
+    <div class="combo-demo">
+        Perfectly Centered! 🎯
+    </div>
+    <div class="code-box">
+        .hero-section {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;justify-content: center; /* Center HORIZONTALLY */<br>
+        &nbsp;&nbsp;align-items: center; /* Center VERTICALLY */<br>
+        &nbsp;&nbsp;min-height: 200px;<br>
+        }
+    </div>
+    <div class="analogy-box">
+        <strong>This is the Holy Grail of centering!</strong><br>
+        Before flexbox, centering content both horizontally AND vertically was difficult.<br>
+        Now it's just two lines of CSS. This is why developers LOVE flexbox!
+    </div>
+
+    <h2>Real-World Example: Restaurant Navigation Bar</h2>
+    <p>Navigation bars need items centered vertically (regardless of logo/text size):</p>
+    <div style="display: flex; justify-content: space-between; align-items: center; background-color: #2c3e50; color: white; padding: 15px 30px; border-radius: 8px;">
+        <div style="font-size: 2em;">🍝</div>
+        <div style="font-size: 1.5em; font-weight: bold;">Bella's Kitchen</div>
+        <div style="display: flex; gap: 20px; align-items: center;">
+            <span style="font-size: 0.9em;">Home</span>
+            <span style="font-size: 0.9em;">Menu</span>
+            <span style="font-size: 0.9em;">Contact</span>
+            <button style="background-color: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">Order Now</button>
+        </div>
+    </div>
+    <div class="code-box" style="margin-top: 10px;">
+        .navbar {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;justify-content: space-between; /* Logo left, nav right */<br>
+        &nbsp;&nbsp;align-items: center; /* Everything centered vertically */
+        }<br><br>
+        .nav-links {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;gap: 20px;<br>
+        &nbsp;&nbsp;align-items: center; /* Button and links aligned */
+        }
+    </div>
+
+    <h2>Quick Decision Guide: When to Use Each Value</h2>
+    <div class="visual-aid">
+        <strong>flex-start:</strong> Rare. When you specifically want items at the top.<br><br>
+        <strong>flex-end:</strong> Rare. When you specifically want items at the bottom.<br><br>
+        <strong>center:</strong> VERY COMMON. Navigation bars, buttons, cards. Perfect vertical alignment.<br><br>
+        <strong>stretch:</strong> Default. Good for equal-height cards/columns (like Pinterest grid).<br><br>
+        <strong>baseline:</strong> Uncommon. When aligning text of different sizes (prices, labels).
+    </div>
+
+    <h2>Common Beginner Mistakes</h2>
+    <div class="visual-aid">
+        <strong>Mistake 1:</strong> Putting align-items on the ITEMS instead of the CONTAINER<br>
+        ❌ <code>.menu-item { align-items: center; }</code> ← WRONG<br>
+        ✅ <code>.container { align-items: center; }</code> ← CORRECT<br><br>
+
+        <strong>Mistake 2:</strong> Expecting stretch to work when height is set<br>
+        ❌ <code>.item { height: 100px; }</code> + <code>align-items: stretch</code> ← Won't stretch<br>
+        ✅ Don't set height on items, let them stretch naturally<br><br>
+
+        <strong>Mistake 3:</strong> Confusing justify-content and align-items<br>
+        Remember: <code>justify</code> = horizontal ←→, <code>align</code> = vertical ↑↓
+    </div>
+
+    <div class="explanation">
+        <strong>Key Takeaways:</strong>
+        <ul>
+            <li>align-items controls VERTICAL alignment (top-to-bottom)</li>
+            <li>It goes on the CONTAINER, not the items</li>
+            <li>Most common value: <code>center</code> (for navigation bars, buttons, cards)</li>
+            <li>Combine with <code>justify-content: center</code> for perfect centering</li>
+            <li><code>stretch</code> is the default (items fill container height)</li>
+        </ul>
+    </div>
+
+    <div class="analogy-box">
+        <strong>Next Up:</strong> File 04 will show you <code>flex-direction</code> which changes the MAIN AXIS from horizontal to vertical. This flips how justify-content and align-items work!
+    </div>
+</body>
+</html>

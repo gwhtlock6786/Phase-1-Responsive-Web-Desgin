@@ -1,0 +1,25 @@
+/* =========================
+   CONTACT PAGE (TAILWIND HANDLES MOST STYLING)
+   Only keeping optional enhancements not worth repeating in HTML
+========================= */
+
+/* subtle focus improvement */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+  transition: 0.2s ease;
+}
+
+/* optional smooth button feel */
+button {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}

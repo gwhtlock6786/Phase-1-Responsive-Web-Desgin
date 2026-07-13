@@ -1,0 +1,157 @@
+/* ========================================
+   GLOBAL PAGE STYLES
+   Applied to entire website
+======================================== */
+
+body {
+  font-family: Arial, sans-serif; /* Default font */
+  margin: 0; /* Remove browser margin */
+  background-color: #f4f4f4; /* Light gray background */
+  color: #333; /* Dark text color */
+  line-height: 1.6; /* Improve readability */
+}
+
+/* ========================================
+   HEADER
+   Top page banner
+======================================== */
+
+header {
+  background-color: #0077cc; /* Blue background */
+  color: white; /* White text */
+  text-align: center; /* Center content */
+  padding: 40px 20px; /* Internal spacing */
+}
+
+/* ========================================
+   NAVIGATION
+   Flexbox navigation menu
+======================================== */
+
+nav {
+  display: flex; /* Enable Flexbox */
+  justify-content: center; /* Center links horizontally */
+  gap: 20px; /* Space between links */
+  background-color: #222; /* Dark background */
+  padding: 15px; /* Internal spacing */
+}
+
+nav a {
+  color: white; /* Link color */
+  text-decoration: none; /* Remove underline */
+  font-weight: bold; /* Bold text */
+  padding: 8px 12px; /* Clickable area */
+  border-radius: 5px; /* Rounded corners */
+  transition: 0.3s; /* Smooth hover effect */
+}
+
+nav a:hover {
+  background-color: #0077cc; /* Blue hover background */
+}
+
+/* ========================================
+   MAIN CONTENT AREA
+======================================== */
+
+main {
+  max-width: 1200px; /* Prevent excessive width */
+  margin: 0 auto; /* Center page */
+  padding: 30px; /* Internal spacing */
+}
+
+/* ========================================
+   SECTION STYLING
+======================================== */
+
+section {
+  background-color: white; /* White card */
+  padding: 25px; /* Internal spacing */
+  margin-bottom: 30px; /* Space between sections */
+  border-radius: 10px; /* Rounded corners */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+/* ========================================
+   ARTICLE + ASIDE LAYOUT
+   Demonstrates why these tags exist
+======================================== */
+
+.content-layout {
+  display: flex; /* Side-by-side layout */
+  gap: 25px; /* Space between elements */
+  margin-bottom: 30px; /* Space below layout */
+}
+
+/* ========================================
+   ARTICLE
+   Main content area
+======================================== */
+
+article {
+  flex: 3; /* Takes most available width */
+  background-color: white; /* White background */
+  padding: 25px; /* Internal spacing */
+  border-radius: 10px; /* Rounded corners */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Shadow */
+}
+
+/* ========================================
+   ASIDE
+   Supporting information panel
+======================================== */
+
+aside {
+  flex: 1; /* Smaller than article */
+  background-color: #eaf4ff; /* Light blue background */
+  padding: 20px; /* Internal spacing */
+  border-left: 5px solid #0077cc; /* Visual distinction */
+  border-radius: 10px; /* Rounded corners */
+}
+
+/* ========================================
+   TABLE STYLING
+======================================== */
+
+table {
+  width: 100%; /* Full width */
+  border-collapse: collapse; /* Remove spacing */
+}
+
+th,
+td {
+  border: 1px solid #ddd; /* Cell borders */
+  padding: 12px; /* Cell spacing */
+  text-align: left; /* Align text left */
+}
+
+th {
+  background-color: #0077cc; /* Blue header */
+  color: white; /* White text */
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+footer {
+  background-color: #222; /* Dark background */
+  color: white; /* White text */
+  text-align: center; /* Center content */
+  padding: 25px; /* Internal spacing */
+  margin-top: 30px; /* Space above footer */
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   Stacks article and aside on small screens
+======================================== */
+
+@media (max-width: 768px) {
+  .content-layout {
+    flex-direction: column; /* Stack vertically */
+  }
+
+  nav {
+    flex-wrap: wrap; /* Allow links to wrap */
+  }
+}

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Alex Johnson - Get in touch for frontend developer opportunities, freelance projects, or collaboration.">
+    <title>Contact | Alex Johnson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <!-- Navigation -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4" aria-label="Main navigation">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="text-2xl font-bold text-blue-600">AJ</a>
+
+                <ul class="hidden md:flex space-x-8">
+                    <li><a href="index.html" class="text-gray-700 hover:text-blue-600">Home</a></li>
+                    <li><a href="about.html" class="text-gray-700 hover:text-blue-600">About</a></li>
+                    <li><a href="projects.html" class="text-gray-700 hover:text-blue-600">Projects</a></li>
+                    <li><a href="contact.html" class="text-gray-700 hover:text-blue-600 font-medium" aria-current="page">Contact</a></li>
+                </ul>
+
+                <button class="md:hidden p-2 rounded hover:bg-gray-100" aria-label="Open mobile menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 py-16">
+
+        <!-- Page Header -->
+        <section class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Get In Touch</h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                I'd love to hear from you! Whether you have a project, opportunity, or just want to connect.
+            </p>
+        </section>
+
+        <div class="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+
+            <!-- Contact Form -->
+            <section class="bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-2xl font-bold mb-6">Send Me a Message</h2>
+
+                <form class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium mb-2">Your Name *</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent"
+                            placeholder="John Doe">
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-medium mb-2">Email Address *</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent"
+                            placeholder="john@example.com">
+                    </div>
+
+                    <div>
+                        <label for="subject" class="block text-sm font-medium mb-2">Subject *</label>
+                        <select
+                            id="subject"
+                            name="subject"
+                            required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent">
+                            <option value="">Select a subject</option>
+                            <option value="job">Job Opportunity</option>
+                            <option value="freelance">Freelance Project</option>
+                            <option value="collaboration">Collaboration</option>
+                            <option value="mentorship">Mentorship</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-sm font-medium mb-2">Message *</label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="6"
+                            required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent"
+                            placeholder="Tell me about your project or opportunity..."></textarea>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        Send Message
+                    </button>
+
+                    <p class="text-sm text-gray-500 text-center">
+                        * Required fields | I'll respond within 24 hours
+                    </p>
+                </form>
+            </section>
+
+            <!-- Contact Information -->
+            <section>
+                <!-- Direct Contact -->
+                <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+                    <h2 class="text-2xl font-bold mb-6">Contact Information</h2>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="text-2xl mr-4">📧</div>
+                            <div>
+                                <h3 class="font-bold mb-1">Email</h3>
+                                <a href="mailto:alex.johnson@email.com" class="text-blue-600 hover:text-blue-700">
+                                    alex.johnson@email.com
+                                </a>
+                                <p class="text-sm text-gray-600 mt-1">Best way to reach me - I respond within 24 hours</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="text-2xl mr-4">💼</div>
+                            <div>
+                                <h3 class="font-bold mb-1">LinkedIn</h3>
+                                <a href="https://linkedin.com/in/alexjohnson" class="text-blue-600 hover:text-blue-700" target="_blank" rel="noopener noreferrer">
+                                    linkedin.com/in/alexjohnson
+                                </a>
+                                <p class="text-sm text-gray-600 mt-1">Connect with me professionally</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="text-2xl mr-4">🐙</div>
+                            <div>
+                                <h3 class="font-bold mb-1">GitHub</h3>
+                                <a href="https://github.com/alexjohnson" class="text-blue-600 hover:text-blue-700" target="_blank" rel="noopener noreferrer">
+                                    github.com/alexjohnson
+                                </a>
+                                <p class="text-sm text-gray-600 mt-1">Check out my code and projects</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="text-2xl mr-4">📍</div>
+                            <div>
+                                <h3 class="font-bold mb-1">Location</h3>
+                                <p class="text-gray-700">Portland, Oregon</p>
+                                <p class="text-sm text-gray-600 mt-1">Open to remote work and relocation</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Availability -->
+                <div class="bg-blue-50 rounded-lg p-6 mb-8">
+                    <h3 class="font-bold text-lg mb-3">Current Availability</h3>
+                    <p class="text-gray-700 mb-4">
+                        I'm currently completing the Persevere Full-Stack Development Program (graduating in 5 months) and actively seeking:
+                    </p>
+                    <ul class="space-y-2 text-gray-700">
+                        <li>✓ Entry-level Frontend Developer positions</li>
+                        <li>✓ Freelance small business websites</li>
+                        <li>✓ Collaboration on open-source projects</li>
+                        <li>✓ Mentorship opportunities</li>
+                    </ul>
+                </div>
+
+                <!-- Response Time -->
+                <div class="bg-green-50 rounded-lg p-6">
+                    <h3 class="font-bold text-lg mb-3">Response Time</h3>
+                    <div class="space-y-2 text-gray-700">
+                        <p><strong>Email:</strong> Within 24 hours (usually same day)</p>
+                        <p><strong>LinkedIn:</strong> Within 48 hours</p>
+                        <p><strong>GitHub:</strong> Check daily for issues/PRs</p>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-4">
+                        I check messages daily and prioritize timely responses. If you need urgent communication, email is best.
+                    </p>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- FAQ Section -->
+        <section class="max-w-4xl mx-auto mt-16">
+            <h2 class="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
+
+            <div class="space-y-6">
+                <details class="bg-white rounded-lg shadow-lg p-6">
+                    <summary class="font-bold text-lg cursor-pointer">Are you available for freelance work?</summary>
+                    <p class="mt-4 text-gray-700">
+                        Yes! I'm available for small business websites, landing pages, and frontend projects. I'm particularly interested in projects for restaurants, retail shops, and service businesses where my industry background adds value.
+                    </p>
+                </details>
+
+                <details class="bg-white rounded-lg shadow-lg p-6">
+                    <summary class="font-bold text-lg cursor-pointer">What are your rates?</summary>
+                    <p class="mt-4 text-gray-700">
+                        As a developer in training, my rates are competitive and negotiable based on project scope. For simple websites, I charge $500-1500. For more complex projects, I provide custom quotes. I'm also open to discounts for nonprofits and small local businesses.
+                    </p>
+                </details>
+
+                <details class="bg-white rounded-lg shadow-lg p-6">
+                    <summary class="font-bold text-lg cursor-pointer">When will you be available for full-time work?</summary>
+                    <p class="mt-4 text-gray-700">
+                        I graduate from the Persevere program in 5 months and will be available immediately for full-time positions. However, I'm open to part-time or contract work while completing the program.
+                    </p>
+                </details>
+
+                <details class="bg-white rounded-lg shadow-lg p-6">
+                    <summary class="font-bold text-lg cursor-pointer">Do you work remotely?</summary>
+                    <p class="mt-4 text-gray-700">
+                        Yes, I'm fully set up for remote work with reliable internet, professional workspace, and collaborative tools. I'm also open to hybrid or in-office positions in the Portland metro area.
+                    </p>
+                </details>
+
+                <details class="bg-white rounded-lg shadow-lg p-6">
+                    <summary class="font-bold text-lg cursor-pointer">Can you help with an existing website?</summary>
+                    <p class="mt-4 text-gray-700">
+                        Yes, I can help with updates, bug fixes, and improvements to existing HTML/CSS websites. As I progress in the program (JavaScript, React, backend), I'll be able to work on more complex existing projects.
+                    </p>
+                </details>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="bg-blue-600 text-white rounded-lg p-12 text-center mt-16">
+            <h2 class="text-3xl font-bold mb-4">Let's Build Something Great Together</h2>
+            <p class="text-xl mb-6">
+                Whether you need a website, have a job opportunity, or just want to connect, I'd love to hear from you.
+            </p>
+            <p class="text-lg">
+                📧 <a href="mailto:alex.johnson@email.com" class="underline hover:text-gray-200">alex.johnson@email.com</a>
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-8 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-white font-bold mb-4">Alex Johnson</h3>
+                    <p class="text-sm">Web Developer in Training | Persevere Full-Stack Program</p>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html" class="hover:text-white">Home</a></li>
+                        <li><a href="about.html" class="hover:text-white">About</a></li>
+                        <li><a href="projects.html" class="hover:text-white">Projects</a></li>
+                        <li><a href="contact.html" class="hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4">Connect</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="mailto:alex.johnson@email.com" class="hover:text-white">Email</a></li>
+                        <li><a href="https://github.com/alexjohnson" class="hover:text-white" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                        <li><a href="https://linkedin.com/in/alexjohnson" class="hover:text-white" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm">
+                <p>&copy; 2025 Alex Johnson. Built with HTML, CSS, and Tailwind CSS.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Two-Column Split Portfolio Layout</title>
+  <style>
+    /* ==========================================
+       TWO-COLUMN SPLIT LAYOUT
+       Modern, professional, popular in 2024-2025
+       ========================================== */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    /* ==========================================
+       MAIN GRID LAYOUT: Two columns
+       ========================================== */
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: 30% 70%;
+      min-height: 100vh;
+    }
+
+    /* WHY 30/70 SPLIT?
+       - 30%: Wide enough for name + navigation
+       - 70%: Ample space for content
+       - Alternatives: 25/75 (narrower sidebar), 35/65 (wider sidebar) */
+
+    /* ==========================================
+       LEFT SIDEBAR: Fixed position
+       ========================================== */
+
+    .sidebar {
+      background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+      color: white;
+      padding: 60px 40px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* POSITION: STICKY explained:
+       - Scrolls normally until it reaches top of viewport
+       - Then "sticks" in place while content scrolls
+       - Creates fixed sidebar effect
+       - Better than position: fixed (more flexible) */
+
+    .sidebar-header {
+      margin-bottom: 48px;
+    }
+
+    .sidebar h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .sidebar .tagline {
+      color: #95a5a6;
+      font-size: 1rem;
+    }
+
+    /* Navigation */
+    .sidebar nav {
+      flex-grow: 1;
+    }
+
+    .sidebar nav ul {
+      list-style: none;
+    }
+
+    .sidebar nav li {
+      margin: 24px 0;
+    }
+
+    .sidebar nav a {
+      color: #bdc3c7;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 500;
+      display: block;
+      padding: 12px 0;
+      border-left: 3px solid transparent;
+      padding-left: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar nav a:hover,
+    .sidebar nav a.active {
+      color: white;
+      border-left-color: #3498db;
+      padding-left: 24px;
+    }
+
+    /* Social Links */
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 32px;
+      border-top: 1px solid #7f8c8d;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 16px;
+      font-size: 1.5rem;
+    }
+
+    .social-links a {
+      color: #95a5a6;
+      transition: color 0.3s ease;
+    }
+
+    .social-links a:hover {
+      color: #3498db;
+    }
+
+    /* ==========================================
+       RIGHT CONTENT AREA: Scrollable
+       ========================================== */
+
+    .content {
+      background: #f8f9fa;
+      padding: 60px 80px;
+    }
+
+    /* WHY 80PX PADDING?
+       - Generous white space
+       - Balances 70% width
+       - Prevents content from touching edges
+       - Professional spacing */
+
+    section {
+      max-width: 800px;
+      margin-bottom: 80px;
+      background: white;
+      padding: 48px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    section h2 {
+      color: #2c3e50;
+      font-size: 2.2rem;
+      margin-bottom: 32px;
+      position: relative;
+      padding-bottom: 16px;
+    }
+
+    section h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: #3498db;
+      border-radius: 2px;
+    }
+
+    /* ==========================================
+       ABOUT SECTION
+       ========================================== */
+
+    .about-photo {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      margin: 0 auto 32px;
+    }
+
+    .about-content p {
+      color: #555;
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+    }
+
+    /* ==========================================
+       PROJECTS SECTION
+       ========================================== */
+
+    .project {
+      margin-bottom: 32px;
+      padding-bottom: 32px;
+      border-bottom: 2px solid #ecf0f1;
+    }
+
+    .project:last-child {
+      border-bottom: none;
+    }
+
+    .project h3 {
+      color: #2c3e50;
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    .project p {
+      color: #666;
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tech-tag {
+      background: #e3f2fd;
+      color: #1976d2;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* ==========================================
+       SKILLS SECTION
+       ========================================== */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .skill-category h3 {
+      color: #2c3e50;
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .skill-category ul {
+      list-style: none;
+    }
+
+    .skill-category li {
+      color: #666;
+      padding: 8px 0;
+      padding-left: 24px;
+      position: relative;
+    }
+
+    .skill-category li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: #3498db;
+      font-weight: bold;
+    }
+
+    /* ==========================================
+       CONTACT SECTION
+       ========================================== */
+
+    .contact-info {
+      font-size: 1.1rem;
+      line-height: 2;
+    }
+
+    .contact-info a {
+      color: #3498db;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+
+    /* ==========================================
+       RESPONSIVE DESIGN
+       ========================================== */
+
+    @media (max-width: 1024px) {
+      .portfolio-grid {
+        grid-template-columns: 35% 65%;
+      }
+
+      .content {
+        padding: 60px 40px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      /* COLLAPSE TO SINGLE COLUMN ON MOBILE */
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+        padding: 40px 24px;
+      }
+
+      .sidebar h1 {
+        font-size: 1.6rem;
+      }
+
+      .sidebar nav li {
+        margin: 16px 0;
+      }
+
+      .content {
+        padding: 40px 24px;
+      }
+
+      section {
+        padding: 32px 24px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="portfolio-grid">
+
+    <!-- LEFT SIDEBAR: Fixed navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>Alex Chen</h1>
+        <p class="tagline">Event Coordinator → Developer</p>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#about" class="active">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="social-links">
+          <a href="#" title="GitHub">💻</a>
+          <a href="#" title="LinkedIn">💼</a>
+          <a href="#" title="Email">📧</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT CONTENT: Scrollable sections -->
+    <main class="content">
+
+      <!-- ABOUT SECTION -->
+      <section id="about">
+        <h2>About Me</h2>
+        <div class="about-photo">👨‍💻</div>
+        <div class="about-content">
+          <p>
+            For six years, I coordinated events at a luxury hotel—managing everything from
+            intimate dinners to 500-person conferences. I learned to stay organized under pressure,
+            communicate with diverse stakeholders, and execute flawlessly.
+          </p>
+          <p>
+            When I discovered web development, I realized event coordination and software development
+            share the same core skills: breaking complex projects into manageable tasks, coordinating
+            multiple moving parts, and delivering on deadline.
+          </p>
+          <p>
+            Now I build web applications for the hospitality industry, combining my event management
+            experience with technical skills to solve real problems.
+          </p>
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION -->
+      <section id="projects">
+        <h2>Projects</h2>
+
+        <div class="project">
+          <h3>Event Planning Dashboard</h3>
+          <p>
+            Complete event management system for hotels and venues. Features guest list management,
+            seating chart generator, vendor coordination, and timeline tracking. Reduced planning
+            time by 40%.
+          </p>
+          <div class="tech-stack">
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">PostgreSQL</span>
+            <span class="tech-tag">WebSockets</span>
+          </div>
+        </div>
+
+        <div class="project">
+          <h3>Restaurant Reservation System</h3>
+          <p>
+            Online reservation platform with table management, waitlist automation, and customer
+            communication. Integrates with existing POS systems. Increased bookings by 25%.
+          </p>
+          <div class="tech-stack">
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">Express</span>
+            <span class="tech-tag">MongoDB</span>
+          </div>
+        </div>
+
+        <div class="project">
+          <h3>Hotel Staff Scheduler</h3>
+          <p>
+            Employee scheduling application for hospitality teams. Handles shift swaps, vacation
+            requests, and coverage alerts. Mobile-responsive for on-the-go management.
+          </p>
+          <div class="tech-stack">
+            <span class="tech-tag">HTML5</span>
+            <span class="tech-tag">CSS3</span>
+            <span class="tech-tag">JavaScript</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SKILLS SECTION -->
+      <section id="skills">
+        <h2>Skills</h2>
+
+        <div class="skills-grid">
+          <div class="skill-category">
+            <h3>💻 Technical Skills</h3>
+            <ul>
+              <li>HTML5 & CSS3</li>
+              <li>JavaScript (ES6+)</li>
+              <li>React & React Router</li>
+              <li>Node.js & Express</li>
+              <li>Git & GitHub</li>
+              <li>Responsive Design</li>
+            </ul>
+          </div>
+
+          <div class="skill-category">
+            <h3>🤝 Soft Skills</h3>
+            <ul>
+              <li>Project Management</li>
+              <li>Client Communication</li>
+              <li>Team Coordination</li>
+              <li>Problem Solving</li>
+              <li>Time Management</li>
+              <li>Attention to Detail</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section id="contact">
+        <h2>Get In Touch</h2>
+        <div class="contact-info">
+          <p>📧 Email: <a href="mailto:alex.chen@email.com">alex.chen@email.com</a></p>
+          <p>💼 LinkedIn: <a href="#">linkedin.com/in/alexchen</a></p>
+          <p>💻 GitHub: <a href="#">github.com/alexchen</a></p>
+          <p>📍 Location: San Francisco, CA</p>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ==========================================
+       TEACHING NOTES
+       ==========================================
+
+  WHY THIS LAYOUT WORKS:
+
+  1. SPLIT-SCREEN = MODERN & PROFESSIONAL:
+     - Popular design pattern in 2024-2025
+     - Clear visual hierarchy
+     - Navigation always visible
+     - Feels like a "real" web app
+
+  2. STICKY SIDEBAR BENEFITS:
+     - Navigation always accessible
+     - No scrolling back to top
+     - Professional user experience
+     - Shows technical competence
+
+  3. 30/70 SPLIT RATIONALE:
+     - Sidebar wide enough for content
+     - Main area gets most space (where projects live)
+     - Creates visual interest
+     - Better than 50/50 (too balanced = boring)
+
+  4. MOBILE-RESPONSIVE COLLAPSE:
+     - Sidebar becomes top section on mobile
+     - Single column on small screens
+     - Content maintains readability
+     - No horizontal scrolling
+
+  ==========================================
+  WHEN TO USE THIS LAYOUT:
+  ==========================================
+
+  ✅ Modern, professional portfolios
+  ✅ 4+ sections of content
+  ✅ Want to showcase design skills
+  ✅ Tech-forward industries
+  ✅ Portfolios with lots of projects
+
+  ❌ Very simple portfolios (overbuilt)
+  ❌ Print-focused resumes (too web-specific)
+  ❌ Minimal content (feels empty)
+  ❌ Traditional/conservative industries
+
+  ==========================================
+  POSITION: STICKY EXPLAINED:
+  ==========================================
+
+  How it works:
+  1. Sidebar scrolls normally at first
+  2. When it reaches top of viewport → "sticks"
+  3. Stays fixed while content scrolls
+  4. Only works if parent is taller than viewport
+
+  Why better than position: fixed:
+  - Fixed: Element removed from document flow
+  - Sticky: Respects document flow
+  - Sticky: Works with responsive layouts better
+  - Sticky: More predictable behavior
+
+  Browser support:
+  ✅ All modern browsers (2020+)
+  ✅ Chrome, Firefox, Safari, Edge
+
+  ==========================================
+  GRID-TEMPLATE-COLUMNS: 30% 70%
+  ==========================================
+
+  CSS Grid creates two columns:
+  - First column: 30% of viewport width
+  - Second column: 70% of viewport width
+  - Together: Always 100% of screen
+
+  Alternative approaches:
+  - 25% 75% (narrower sidebar)
+  - 35% 65% (wider sidebar)
+  - 300px 1fr (fixed pixel sidebar, flexible content)
+  - 1fr 2fr (ratio-based, 1 part vs 2 parts)
+
+  We chose percentages because:
+  - Responsive by default
+  - Works at all screen sizes
+  - Easy to understand
+  - Professional standard
+
+  ==========================================
+  RESPONSIVE BREAKPOINTS:
+  ==========================================
+
+  1024px: Adjust column widths (35/65)
+  - Tablets in landscape
+  - Smaller laptops
+  - Content still side-by-side
+
+  768px: COLLAPSE to single column
+  - Tablets in portrait
+  - All mobile devices
+  - Sidebar becomes header
+  - Content flows below
+
+  Why 768px for collapse:
+  - Industry standard breakpoint
+  - iPad portrait width
+  - Most tablets/phones below this
+  - Content needs full width at this size
+
+  ==========================================
+  SERVICE INDUSTRY CAREER STORY:
+  ==========================================
+
+  Alex's story demonstrates:
+  - Event coordination → Project management
+  - Stakeholder communication → Client relations
+  - Multi-tasking → Juggling multiple projects
+  - Deadline-driven → Development sprints
+
+  Projects align with experience:
+  - Event Planning Dashboard (directly related)
+  - Restaurant Reservations (hospitality industry)
+  - Staff Scheduler (hotel operations)
+
+  Shows: "I'm not abandoning my experience,
+  I'm building on it with new skills"
+
+  ==========================================
+  DESIGN DECISIONS:
+  ==========================================
+
+  Dark sidebar:
+  - Creates strong contrast
+  - Makes content area "pop"
+  - Feels modern and professional
+  - Alternative: Light sidebar with border
+
+  Gradient background (sidebar):
+  - Adds visual interest
+  - Subtle depth
+  - Keeps it professional (not flashy)
+
+  White content cards:
+  - Clean, readable
+  - Stands out from gray background
+  - Creates "layers" feeling
+  - Professional standard
+
+  ==========================================
+  NAVIGATION HOVER EFFECT:
+  ==========================================
+
+  Three things change on hover:
+  1. Color: #bdc3c7 → white (more visible)
+  2. Border-left: transparent → #3498db (visual indicator)
+  3. Padding-left: 16px → 24px (slides right)
+
+  Together creates:
+  - Clear feedback to user
+  - Smooth, professional animation
+  - Obvious which link will be clicked
+  - Modern interaction pattern
+
+  ==========================================
+  ADVANTAGES OF THIS LAYOUT:
+  ==========================================
+
+  ✅ Modern, professional appearance
+  ✅ Always-visible navigation
+  ✅ Showcases CSS Grid skills
+  ✅ Great for 4+ projects
+  ✅ Stands out from basic portfolios
+  ✅ Mobile-responsive with media queries
+
+  DISADVANTAGES:
+  ❌ More complex than single-column
+  ❌ Requires understanding of Grid + Sticky
+  ❌ More CSS to write and maintain
+  ❌ Sidebar can feel empty with little content
+  ❌ Not ideal for print/PDF resume
+
+  ==========================================
+  CUSTOMIZATION IDEAS:
+  ==========================================
+
+  Change split ratio:
+  grid-template-columns: 25% 75%; /* narrower sidebar */
+  grid-template-columns: 35% 65%; /* wider sidebar */
+
+  Switch sides:
+  grid-template-columns: 70% 30%; /* content left, nav right */
+
+  Fixed-width sidebar:
+  grid-template-columns: 280px 1fr; /* sidebar always 280px */
+
+  Light sidebar theme:
+  .sidebar {
+    background: white;
+    color: #2c3e50;
+    border-right: 1px solid #e0e0e0;
+  }
+
+  ==========================================
+  ACCESSIBILITY NOTES:
+  ==========================================
+
+  - Semantic HTML (aside for sidebar, main for content)
+  - Clear heading hierarchy
+  - Focus states on navigation links
+  - Color contrast meets WCAG AA
+  - Works with keyboard navigation
+  - Screen reader friendly structure
+
+  ========================================== -->
+
+</body>
+</html>

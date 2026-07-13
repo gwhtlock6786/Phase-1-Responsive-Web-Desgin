@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navigation - Vertical to Horizontal</title>
+    <style>
+        /*
+        RESPONSIVE NAVIGATION PATTERN
+
+        MOBILE: Vertical stacked links (easier to tap)
+        DESKTOP: Horizontal navigation bar (uses space efficiently)
+
+        ANALOGY: Instagram navigation
+        - Phone: Bottom nav bar with icons stacked
+        - Desktop: Top nav bar with links side-by-side
+        */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        /* Header container */
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem;
+        }
+
+        .restaurant-name {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* ==========================================
+           📱 MOBILE NAVIGATION (Default)
+           Vertical stacking, full-width links
+           ========================================== */
+
+        .nav {
+            list-style: none;
+            /* Flexbox column = vertical stacking */
+            display: flex;
+            flex-direction: column;
+            gap: 0; /* No gap because we're using borders */
+        }
+
+        .nav li {
+            /* Each link takes full width on mobile */
+            width: 100%;
+        }
+
+        .nav a {
+            /* Make the entire area clickable */
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 1rem;
+            text-align: center;
+            background-color: #34495e;
+            border-bottom: 1px solid #2c3e50;
+            /* Smooth transition when hovering */
+            transition: background-color 0.3s ease;
+        }
+
+        .nav a:hover {
+            background-color: #3498db;
+        }
+
+        /* Active/current page indicator */
+        .nav a.active {
+            background-color: #3498db;
+            font-weight: bold;
+        }
+
+        /* Last link shouldn't have bottom border */
+        .nav li:last-child a {
+            border-bottom: none;
+        }
+
+        /* Main content */
+        .content {
+            padding: 2rem;
+        }
+
+        .content h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .info-box {
+            background-color: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+        }
+
+        /* ==========================================
+           💻 TABLET/DESKTOP (768px+)
+           Horizontal navigation bar
+           ========================================== */
+        @media (min-width: 768px) {
+            .restaurant-name {
+                font-size: 2rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .nav {
+                /* Flexbox row = horizontal layout */
+                flex-direction: row;
+                justify-content: center; /* Center the nav items */
+                gap: 0;
+            }
+
+            .nav li {
+                /* Auto width - only as wide as content */
+                width: auto;
+            }
+
+            .nav a {
+                /* Horizontal spacing instead of vertical */
+                padding: 1rem 2rem;
+                border-bottom: none; /* Remove bottom border */
+                border-right: 1px solid #2c3e50; /* Add right border */
+            }
+
+            /* Last link has no right border */
+            .nav li:last-child a {
+                border-right: none;
+            }
+
+            /* Underline effect on hover (desktop only) */
+            .nav a:hover {
+                border-bottom: 3px solid #3498db;
+            }
+
+            .nav a.active {
+                border-bottom: 3px solid #3498db;
+            }
+        }
+
+        /* Visual indicator of current view */
+        .view-indicator {
+            background-color: #e74c3c;
+            color: white;
+            padding: 0.5rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        @media (min-width: 768px) {
+            .view-indicator {
+                background-color: #2ecc71;
+            }
+            .view-indicator::before {
+                content: "💻 DESKTOP VIEW - ";
+            }
+        }
+
+        @media (max-width: 767px) {
+            .view-indicator::before {
+                content: "📱 MOBILE VIEW - ";
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="view-indicator">
+        Resize browser to see navigation change!
+    </div>
+
+    <header class="header">
+        <div class="restaurant-name">🦞 Coastal Seafood Bistro</div>
+
+        <!-- Navigation -->
+        <ul class="nav">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#reservations">Reservations</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </header>
+
+    <main class="content">
+        <h2>Responsive Navigation: Vertical → Horizontal</h2>
+
+        <div class="info-box">
+            <h3 style="color: #2c3e50; margin-bottom: 0.5rem;">📱 Mobile View (< 768px)</h3>
+            <ul style="margin-left: 2rem; margin-top: 0.5rem; line-height: 1.8;">
+                <li>Navigation links stack vertically</li>
+                <li>Full-width links for easy tapping</li>
+                <li>Border between each link for separation</li>
+                <li>Perfect for one-handed phone use!</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3 style="color: #2c3e50; margin-bottom: 0.5rem;">💻 Desktop View (≥ 768px)</h3>
+            <ul style="margin-left: 2rem; margin-top: 0.5rem; line-height: 1.8;">
+                <li>Navigation links arrange horizontally</li>
+                <li>Centered in the header</li>
+                <li>Underline appears on hover/active</li>
+                <li>Space-efficient horizontal layout!</li>
+            </ul>
+        </div>
+
+        <h2 style="margin-top: 2rem;">How It Works</h2>
+
+        <div style="background-color: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+            <h3 style="color: #3498db; margin-bottom: 1rem;">The CSS Magic ✨</h3>
+
+            <div style="background-color: #f8f9fa; padding: 1rem; border-radius: 5px; margin-bottom: 1rem;">
+                <h4 style="margin-bottom: 0.5rem;">Mobile (Default):</h4>
+                <pre style="background-color: #2c3e50; color: #2ecc71; padding: 1rem; border-radius: 5px; overflow-x: auto;"><code>.nav {
+  display: flex;
+  flex-direction: column; /* Vertical stacking */
+}
+
+.nav a {
+  display: block;
+  padding: 1rem;
+  border-bottom: 1px solid #2c3e50;
+}</code></pre>
+            </div>
+
+            <div style="background-color: #f8f9fa; padding: 1rem; border-radius: 5px;">
+                <h4 style="margin-bottom: 0.5rem;">Desktop (768px+):</h4>
+                <pre style="background-color: #2c3e50; color: #2ecc71; padding: 1rem; border-radius: 5px; overflow-x: auto;"><code>@media (min-width: 768px) {
+  .nav {
+    flex-direction: row; /* Horizontal layout */
+    justify-content: center;
+  }
+
+  .nav a {
+    padding: 1rem 2rem;
+    border-bottom: none;
+    border-right: 1px solid #2c3e50;
+  }
+}</code></pre>
+            </div>
+        </div>
+
+        <h2 style="margin-top: 2rem;">Why This Pattern?</h2>
+
+        <div style="display: grid; gap: 1rem; grid-template-columns: 1fr;">
+            <div style="background-color: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                <h3 style="color: #e74c3c;">📱 Mobile: Vertical is Better</h3>
+                <p style="margin-top: 0.5rem; line-height: 1.6;">Thumbs move up and down naturally on phones. Full-width links are easier to tap accurately. No need to zoom or aim precisely.</p>
+            </div>
+
+            <div style="background-color: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                <h3 style="color: #2ecc71;">💻 Desktop: Horizontal is Better</h3>
+                <p style="margin-top: 0.5rem; line-height: 1.6;">Desktop has wide screens. Horizontal nav uses space efficiently and is familiar (like Netflix, Amazon, etc.). Keeps important content "above the fold".</p>
+            </div>
+        </div>
+
+        <div style="background-color: #fff3cd; border: 3px solid #ffc107; padding: 1.5rem; border-radius: 8px; margin-top: 2rem;">
+            <h3 style="color: #856404; margin-bottom: 1rem;">🎓 Student Exercise</h3>
+            <p style="margin-bottom: 1rem; line-height: 1.6;">
+                <strong>Task:</strong> Modify this navigation to add these features:
+            </p>
+            <ol style="margin-left: 2rem; line-height: 1.8;">
+                <li>Add a new navigation link for "Gallery"</li>
+                <li>Change the hover color to a different color (try #e74c3c)</li>
+                <li>On desktop, make the navigation aligned to the right instead of centered<br>
+                    <em>Hint: Change <code>justify-content: center</code> to <code>justify-content: flex-end</code></em>
+                </li>
+            </ol>
+        </div>
+    </main>
+
+    <!--
+    KEY LEARNING POINTS:
+
+    1. FLEXBOX DIRECTION:
+       - flex-direction: column (mobile) = vertical stacking
+       - flex-direction: row (desktop) = horizontal layout
+
+    2. SPACING CHANGES:
+       - Mobile: padding: 1rem (square, full-width)
+       - Desktop: padding: 1rem 2rem (wider horizontal spacing)
+
+    3. BORDERS:
+       - Mobile: border-bottom (separate vertical items)
+       - Desktop: border-right (separate horizontal items)
+
+    4. WIDTH:
+       - Mobile: width: 100% (full-width links)
+       - Desktop: width: auto (only as wide as needed)
+
+    REAL-WORLD EXAMPLES:
+    - McDonald's app: vertical mobile nav, horizontal desktop nav
+    - Starbucks: same pattern
+    - Most restaurant websites follow this!
+    -->
+</body>
+</html>

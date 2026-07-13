@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tab Order and Tabindex - Joe's Pizza</title>
+    <style>
+        /*
+        TEACHING NOTE: Tab order determines how keyboard users navigate your page.
+
+        Rules:
+        1. Natural tab order follows DOM order (top to bottom, left to right)
+        2. tabindex="0" makes non-interactive elements keyboard accessible
+        3. tabindex="-1" removes from tab order (but allows programmatic focus)
+        4. tabindex="1+" creates custom order (AVOID - confusing for users!)
+
+        Best practice: Let natural DOM order handle tab navigation!
+        */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        .example-section {
+            background: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .example-section h2 {
+            margin-top: 0;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .visual-tab-demo {
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            background-color: #f8f9fa;
+        }
+
+        .button {
+            background-color: #3498db;
+            color: white;
+            border: 2px solid #2980b9;
+            padding: 12px 24px;
+            margin: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .button:hover {
+            background-color: #2980b9;
+        }
+
+        .button:focus {
+            outline: 4px solid #f39c12;
+            outline-offset: 2px;
+            background-color: #1565c0;
+        }
+
+        .link {
+            color: #3498db;
+            text-decoration: underline;
+            cursor: pointer;
+            padding: 5px;
+            display: inline-block;
+        }
+
+        .link:focus {
+            outline: 3px solid #f39c12;
+            outline-offset: 2px;
+            background-color: #e3f2fd;
+            border-radius: 2px;
+        }
+
+        .custom-control {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: inline-block;
+            margin: 10px;
+        }
+
+        .custom-control:focus {
+            outline: 4px solid #f39c12;
+            outline-offset: 2px;
+            background-color: #d5dbdb;
+        }
+
+        /* Visual indicators for tab demo */
+        .tab-number {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: #e74c3c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .demo-box {
+            position: relative;
+            display: inline-block;
+            margin: 15px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-box {
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .comparison-box.bad {
+            background-color: #ffebee;
+            border-color: #ef5350;
+        }
+
+        .comparison-box.good {
+            background-color: #e8f5e9;
+            border-color: #66bb6a;
+        }
+
+        .comparison-box h3 {
+            margin-top: 0;
+        }
+
+        /* Form styling */
+        .form-group {
+            margin: 20px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #bdc3c7;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.25);
+        }
+
+        /* Skip links */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background-color: #2c3e50;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 0 0 4px 0;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Code blocks */
+        .code-block {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            line-height: 1.4;
+        }
+
+        .code-block .good-code {
+            color: #2ecc71;
+        }
+
+        .code-block .bad-code {
+            color: #e74c3c;
+        }
+
+        .code-block .comment {
+            color: #95a5a6;
+        }
+
+        .info-box {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            color: #1565c0;
+        }
+
+        .warning-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .warning-box h3 {
+            margin-top: 0;
+            color: #856404;
+        }
+
+        .instruction-box {
+            background-color: #d4edda;
+            border: 2px solid #28a745;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip link for accessibility (appears on Tab) -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <h1>Tab Order and Tabindex - Joe's Pizza</h1>
+
+    <div class="info-box">
+        <h3>What is Tab Order?</h3>
+        <p>
+            <strong>Tab order</strong> is the sequence that keyboard users navigate through interactive elements
+            when they press the Tab key.
+        </p>
+        <p><strong>Default behavior:</strong></p>
+        <ul>
+            <li>Tab order follows DOM order (top to bottom in HTML)</li>
+            <li>Links, buttons, form inputs are naturally keyboard accessible</li>
+            <li>Press Tab to move forward, Shift+Tab to move backward</li>
+        </ul>
+        <p><strong>tabindex values:</strong></p>
+        <ul>
+            <li><code>tabindex="0"</code> → Add to natural tab order</li>
+            <li><code>tabindex="-1"</code> → Remove from tab order (but focusable with JavaScript)</li>
+            <li><code>tabindex="1+"</code> → Custom order (AVOID - confusing!)</li>
+        </ul>
+    </div>
+
+    <main id="main-content">
+        <!-- EXAMPLE 1: Natural tab order -->
+        <div class="example-section">
+            <h2>Example 1: Natural Tab Order (Best Practice)</h2>
+
+            <div class="instruction-box">
+                🎯 <strong>Try this:</strong> Click in this box, then press Tab repeatedly to see the natural order.
+                Focus indicators (orange outline) show where you are!
+            </div>
+
+            <div class="visual-tab-demo">
+                <p><strong>Press Tab to navigate through these elements:</strong></p>
+
+                <div class="demo-box">
+                    <span class="tab-number">1</span>
+                    <a href="#" class="link" onclick="return false;">First Link</a>
+                </div>
+
+                <div class="demo-box">
+                    <span class="tab-number">2</span>
+                    <button class="button">First Button</button>
+                </div>
+
+                <div class="demo-box">
+                    <span class="tab-number">3</span>
+                    <a href="#" class="link" onclick="return false;">Second Link</a>
+                </div>
+
+                <div class="demo-box">
+                    <span class="tab-number">4</span>
+                    <button class="button">Second Button</button>
+                </div>
+
+                <div class="demo-box">
+                    <span class="tab-number">5</span>
+                    <button class="button">Third Button</button>
+                </div>
+            </div>
+
+            <div class="code-block">
+<span class="comment">&lt;!-- Natural tab order follows HTML order --&gt;</span>
+<span class="good-code">&lt;a href="#"&gt;First Link&lt;/a&gt;</span>
+<span class="good-code">&lt;button&gt;First Button&lt;/button&gt;</span>
+<span class="good-code">&lt;a href="#"&gt;Second Link&lt;/a&gt;</span>
+<span class="good-code">&lt;button&gt;Second Button&lt;/button&gt;</span>
+<span class="comment">&lt;!-- Tab order: 1 → 2 → 3 → 4 (predictable!) --&gt;</span>
+            </div>
+        </div>
+
+        <!-- EXAMPLE 2: Form tab order -->
+        <div class="example-section">
+            <h2>Example 2: Form Tab Order (Pizza Order Form)</h2>
+
+            <div class="instruction-box">
+                🎯 <strong>Try this:</strong> Click on the name field, then press Tab to move through the form.
+            </div>
+
+            <form>
+                <div class="form-group">
+                    <label for="customer-name">Full Name</label>
+                    <input type="text" id="customer-name" placeholder="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label for="customer-email">Email Address</label>
+                    <input type="email" id="customer-email" placeholder="john@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="pizza-size">Pizza Size</label>
+                    <select id="pizza-size">
+                        <option>Small (10")</option>
+                        <option>Medium (12")</option>
+                        <option>Large (14")</option>
+                        <option>Extra Large (16")</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="delivery-address">Delivery Address</label>
+                    <input type="text" id="delivery-address" placeholder="123 Main St">
+                </div>
+
+                <button type="submit" class="button">Place Order</button>
+                <button type="button" class="button" style="background-color: #95a5a6;">Cancel</button>
+            </form>
+
+            <div class="code-block">
+<span class="comment">&lt;!-- Forms follow natural tab order --&gt;</span>
+<span class="good-code">&lt;input type="text" id="name"&gt;</span>
+<span class="good-code">&lt;input type="email" id="email"&gt;</span>
+<span class="good-code">&lt;select id="size"&gt;...&lt;/select&gt;</span>
+<span class="good-code">&lt;input type="text" id="address"&gt;</span>
+<span class="good-code">&lt;button type="submit"&gt;Submit&lt;/button&gt;</span>
+<span class="comment">&lt;!-- Tab order matches visual order --&gt;</span>
+            </div>
+        </div>
+
+        <!-- EXAMPLE 3: tabindex="0" to make div focusable -->
+        <div class="example-section">
+            <h2>Example 3: Using tabindex="0" for Custom Controls</h2>
+
+            <p>Sometimes you need to make non-interactive elements keyboard accessible:</p>
+
+            <div class="comparison-grid">
+                <div class="comparison-box bad">
+                    <h3>❌ Bad: Div with onClick (Not Keyboard Accessible)</h3>
+                    <div
+                        class="custom-control"
+                        onclick="alert('Clicked!')"
+                        style="cursor: pointer;"
+                    >
+                        Click me (try pressing Tab - you can't reach me!)
+                    </div>
+
+                    <div class="code-block">
+<span class="bad-code">&lt;div onclick="alert('Clicked!')"&gt;</span>
+<span class="bad-code">  Click me</span>
+<span class="bad-code">&lt;/div&gt;</span>
+<span class="comment">&lt;!-- Keyboard users can't focus or activate this! --&gt;</span>
+                    </div>
+                </div>
+
+                <div class="comparison-box good">
+                    <h3>✅ Good: Div with tabindex="0" and Keyboard Support</h3>
+                    <div
+                        class="custom-control"
+                        tabindex="0"
+                        role="button"
+                        onclick="alert('Clicked!')"
+                        onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); alert('Clicked!'); }"
+                    >
+                        Click me (keyboard accessible!)
+                    </div>
+
+                    <div class="code-block">
+<span class="good-code">&lt;div</span>
+<span class="good-code">  tabindex="0"</span>
+<span class="good-code">  role="button"</span>
+<span class="good-code">  onclick="alert('Clicked!')"</span>
+<span class="good-code">  onkeydown="handleKeyPress(event)"</span>
+<span class="good-code">&gt;</span>
+<span class="good-code">  Click me</span>
+<span class="good-code">&lt;/div&gt;</span>
+<span class="comment">&lt;!-- Now keyboard accessible! But just use &lt;button&gt; instead! --&gt;</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h3>⚠️ Important</h3>
+                <p>
+                    If you're using tabindex="0" on a div with click behavior,
+                    you should probably just use a <code>&lt;button&gt;</code> instead!
+                    Buttons have built-in keyboard support.
+                </p>
+            </div>
+        </div>
+
+        <!-- EXAMPLE 4: tabindex="-1" for programmatic focus -->
+        <div class="example-section">
+            <h2>Example 4: Using tabindex="-1" for Programmatic Focus</h2>
+
+            <p>
+                <code>tabindex="-1"</code> removes element from tab order but allows JavaScript to focus it.
+                Useful for skip links, error messages, and dialogs.
+            </p>
+
+            <button class="button" onclick="focusErrorMessage()">
+                Trigger Error (focuses error message)
+            </button>
+
+            <!-- Error message not in tab order, but can be focused programmatically -->
+            <div
+                id="error-message"
+                tabindex="-1"
+                style="display: none; background-color: #f8d7da; color: #721c24; padding: 15px; margin-top: 15px; border-radius: 4px; border-left: 4px solid #dc3545;"
+            >
+                ⚠️ <strong>Error:</strong> Please fill out all required fields
+            </div>
+
+            <div class="code-block">
+<span class="comment">&lt;!-- Error message with tabindex="-1" --&gt;</span>
+<span class="good-code">&lt;div id="error-message" tabindex="-1"&gt;</span>
+<span class="good-code">  Error: Please fill out all fields</span>
+<span class="good-code">&lt;/div&gt;</span>
+
+<span class="comment">// JavaScript focuses error programmatically</span>
+<span class="good-code">const error = document.getElementById('error-message');</span>
+<span class="good-code">error.style.display = 'block';</span>
+<span class="good-code">error.focus();</span>
+<span class="comment">// Screen reader announces error immediately!</span>
+            </div>
+        </div>
+
+        <!-- EXAMPLE 5: BAD - positive tabindex (confusing!) -->
+        <div class="example-section">
+            <h2>Example 5: Why You Should AVOID Positive tabindex Values</h2>
+
+            <div class="comparison-grid">
+                <div class="comparison-box bad">
+                    <h3>❌ Bad: Confusing Custom Tab Order</h3>
+                    <p>Visual order: Link 1 → Button 1 → Link 2</p>
+                    <p>Tab order: Button 1 → Link 1 → Link 2 😕</p>
+
+                    <div style="margin: 15px 0;">
+                        <a href="#" class="link" tabindex="2" onclick="return false;">Link 1</a><br>
+                        <button class="button" tabindex="1">Button 1</button><br>
+                        <a href="#" class="link" tabindex="3" onclick="return false;">Link 2</a>
+                    </div>
+
+                    <div class="code-block">
+<span class="bad-code">&lt;a href="#" tabindex="2"&gt;Link 1&lt;/a&gt;</span>
+<span class="bad-code">&lt;button tabindex="1"&gt;Button 1&lt;/button&gt;</span>
+<span class="bad-code">&lt;a href="#" tabindex="3"&gt;Link 2&lt;/a&gt;</span>
+<span class="comment">&lt;!-- Tab order: 1 → 2 → 3 (doesn't match visual order!) --&gt;</span>
+                    </div>
+                </div>
+
+                <div class="comparison-box good">
+                    <h3>✅ Good: Natural Tab Order</h3>
+                    <p>Visual order: Link 1 → Button 1 → Link 2</p>
+                    <p>Tab order: Link 1 → Button 1 → Link 2 ✅</p>
+
+                    <div style="margin: 15px 0;">
+                        <a href="#" class="link" onclick="return false;">Link 1</a><br>
+                        <button class="button">Button 1</button><br>
+                        <a href="#" class="link" onclick="return false;">Link 2</a>
+                    </div>
+
+                    <div class="code-block">
+<span class="good-code">&lt;a href="#"&gt;Link 1&lt;/a&gt;</span>
+<span class="good-code">&lt;button&gt;Button 1&lt;/button&gt;</span>
+<span class="good-code">&lt;a href="#"&gt;Link 2&lt;/a&gt;</span>
+<span class="comment">&lt;!-- Tab order matches visual order! --&gt;</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Best practices -->
+        <div class="info-box">
+            <h3>Tab Order Best Practices</h3>
+            <ul>
+                <li><strong>Let DOM Order Handle It:</strong> Arrange HTML elements in logical order</li>
+                <li><strong>Use tabindex="0" Sparingly:</strong> Only for custom controls that need focus</li>
+                <li><strong>Use tabindex="-1" for Programmatic Focus:</strong> Error messages, dialogs, skip targets</li>
+                <li><strong>NEVER Use Positive tabindex:</strong> It's confusing and breaks expectations</li>
+                <li><strong>Test with Keyboard:</strong> Can you reach everything with Tab key?</li>
+                <li><strong>Visible Focus Indicators:</strong> Users must see where focus is!</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <h3>⚠️ Common Mistakes</h3>
+            <ul>
+                <li><strong>Using positive tabindex (1, 2, 3...):</strong> Confuses users - DON'T DO THIS!</li>
+                <li><strong>CSS order different from DOM order:</strong> Visual order should match tab order</li>
+                <li><strong>Forgetting form labels:</strong> Clicking label should focus input</li>
+                <li><strong>No visible focus indicator:</strong> Users can't see where they are</li>
+                <li><strong>tabindex on everything:</strong> Only interactive elements need it</li>
+            </ul>
+        </div>
+
+        <!-- Quick reference table -->
+        <div class="example-section">
+            <h2>Quick Reference: tabindex Values</h2>
+
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background-color: #ecf0f1;">
+                        <th style="padding: 12px; text-align: left; border: 1px solid #bdc3c7;">tabindex Value</th>
+                        <th style="padding: 12px; text-align: left; border: 1px solid #bdc3c7;">Behavior</th>
+                        <th style="padding: 12px; text-align: left; border: 1px solid #bdc3c7;">Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">No tabindex</td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">Natural tab order for links, buttons, inputs</td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">✅ Most elements (default)</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;"><code>tabindex="0"</code></td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">Add to natural tab order</td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">✅ Custom controls (rare)</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;"><code>tabindex="-1"</code></td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">Remove from tab order, but focusable via JS</td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">✅ Skip link targets, error messages</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;"><code>tabindex="1+"</code></td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">Custom tab order (higher = later)</td>
+                        <td style="padding: 10px; border: 1px solid #bdc3c7;">❌ AVOID - confusing to users!</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        // Example: Focusing error message programmatically
+        function focusErrorMessage() {
+            const errorMsg = document.getElementById('error-message');
+            errorMsg.style.display = 'block';
+            // Focus the error message (tabindex="-1" allows this)
+            errorMsg.focus();
+
+            // Hide after 5 seconds
+            setTimeout(() => {
+                errorMsg.style.display = 'none';
+            }, 5000);
+        }
+
+        // Log tab navigation for demonstration
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Tab') {
+                console.log('Tab pressed. Currently focused:', document.activeElement);
+            }
+        });
+    </script>
+
+    <!-- TEACHING NOTES FOR INSTRUCTORS:
+
+    1. LIVE DEMONSTRATION:
+       - Have students press Tab key repeatedly
+       - Show how focus moves through elements in order
+       - Point out visible focus indicators (orange outline)
+       - Try Shift+Tab to go backwards
+
+    2. COMMON STUDENT QUESTIONS:
+       Q: "Why can't I Tab to my div?"
+       A: Only interactive elements (links, buttons, inputs) are in tab order by default.
+          Add tabindex="0" if needed, but consider using <button> instead!
+
+       Q: "What's the difference between tabindex="0" and tabindex="1"?"
+       A: "0" adds to natural order, "1+" creates custom order (avoid!).
+
+       Q: "When should I use tabindex="-1"?"
+       A: When you want JavaScript to focus something, but users shouldn't Tab to it.
+          Examples: skip link targets, error messages.
+
+    3. HANDS-ON EXERCISE:
+       - Give students a page with elements in wrong visual order
+       - Ask: "Should we use tabindex to fix this?"
+       - Answer: NO! Fix the HTML order instead!
+       - Have them reorder DOM elements to match visual order
+
+    4. KEYBOARD TESTING:
+       - Unplug your mouse!
+       - Navigate entire page with just keyboard
+       - If you can't reach something, fix it
+       - If tab order is confusing, fix DOM order
+
+    5. REAL-WORLD CONNECTION:
+       - Show how Gmail, Facebook, Twitter handle tab order
+       - Inspect skip links on government websites
+       - Demonstrate screen reader navigating by Tab
+
+    6. PORTFOLIO PROJECT TIP:
+       Students should:
+       - Never use positive tabindex values
+       - Let natural DOM order handle tab navigation
+       - Test entire site with keyboard only
+       - Ensure all interactive elements are reachable
+       - Run Lighthouse to check keyboard accessibility
+    -->
+</body>
+</html>

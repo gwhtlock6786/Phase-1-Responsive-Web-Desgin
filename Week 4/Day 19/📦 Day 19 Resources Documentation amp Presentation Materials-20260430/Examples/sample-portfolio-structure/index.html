@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Alex Johnson - Web Developer Portfolio. Showcasing projects and skills from the Persevere Full-Stack Development Program.">
+    <meta name="author" content="Alex Johnson">
+    <title>Alex Johnson | Web Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <!-- Navigation -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4" aria-label="Main navigation">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="text-2xl font-bold text-blue-600">AJ</a>
+
+                <ul class="hidden md:flex space-x-8">
+                    <li><a href="index.html" class="text-gray-700 hover:text-blue-600 font-medium" aria-current="page">Home</a></li>
+                    <li><a href="about.html" class="text-gray-700 hover:text-blue-600">About</a></li>
+                    <li><a href="projects.html" class="text-gray-700 hover:text-blue-600">Projects</a></li>
+                    <li><a href="contact.html" class="text-gray-700 hover:text-blue-600">Contact</a></li>
+                </ul>
+
+                <!-- Mobile Menu Button (JavaScript needed for functionality) -->
+                <button class="md:hidden p-2 rounded hover:bg-gray-100" aria-label="Open mobile menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="container mx-auto px-4 py-16 md:py-24">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
+                        Hi, I'm <span class="text-blue-600">Alex Johnson</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-gray-600 mb-6">
+                        Web Developer | Career Changer | Problem Solver
+                    </p>
+                    <p class="text-lg text-gray-700 mb-8">
+                        I'm transitioning into tech from hospitality management, bringing a unique perspective to web development. Currently mastering HTML, CSS, and JavaScript through the Persevere Full-Stack Development Program.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="projects.html" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 text-center">
+                            View My Work
+                        </a>
+                        <a href="contact.html" class="border-2 border-blue-600 text-blue-600 px-6 py-3 rounded-lg font-medium hover:bg-blue-50 text-center">
+                            Get In Touch
+                        </a>
+                    </div>
+                </div>
+
+                <div class="flex justify-center">
+                    <img src="assets/images/profile-photo.jpg" alt="Alex Johnson profile photo" class="rounded-lg shadow-xl max-w-md w-full">
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Highlight -->
+        <section class="bg-white py-16">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12">Technical Skills</h2>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="text-center p-6 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow">
+                        <div class="text-4xl mb-4">🌐</div>
+                        <h3 class="font-bold mb-2">HTML5</h3>
+                        <p class="text-gray-600 text-sm">Semantic markup, accessibility, forms</p>
+                    </div>
+                    <div class="text-center p-6 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow">
+                        <div class="text-4xl mb-4">🎨</div>
+                        <h3 class="font-bold mb-2">CSS3</h3>
+                        <p class="text-gray-600 text-sm">Flexbox, Grid, responsive design</p>
+                    </div>
+                    <div class="text-center p-6 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow">
+                        <div class="text-4xl mb-4">💨</div>
+                        <h3 class="font-bold mb-2">Tailwind CSS</h3>
+                        <p class="text-gray-600 text-sm">Utility-first styling, rapid development</p>
+                    </div>
+                    <div class="text-center p-6 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow">
+                        <div class="text-4xl mb-4">🔧</div>
+                        <h3 class="font-bold mb-2">Git & GitHub</h3>
+                        <p class="text-gray-600 text-sm">Version control, collaboration</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects -->
+        <section class="container mx-auto px-4 py-16">
+            <h2 class="text-3xl font-bold text-center mb-12">Featured Projects</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Project Card 1 -->
+                <article class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <img src="assets/images/project-restaurant.png" alt="Bella Vista Restaurant website screenshot" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Bella Vista Restaurant</h3>
+                        <p class="text-gray-600 mb-4">Responsive restaurant website with menu, gallery, and contact information. Mobile-first design approach.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">HTML</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">CSS</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Tailwind</span>
+                        </div>
+                        <a href="projects.html" class="text-blue-600 font-medium hover:text-blue-700">View Project →</a>
+                    </div>
+                </article>
+
+                <!-- Project Card 2 -->
+                <article class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <img src="assets/images/project-retail.png" alt="Urban Threads boutique website screenshot" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Urban Threads Boutique</h3>
+                        <p class="text-gray-600 mb-4">Modern e-commerce frontend with product gallery, category navigation, and responsive grid layout.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">HTML</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">CSS</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Tailwind</span>
+                        </div>
+                        <a href="projects.html" class="text-blue-600 font-medium hover:text-blue-700">View Project →</a>
+                    </div>
+                </article>
+
+                <!-- Project Card 3 -->
+                <article class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <img src="assets/images/project-portfolio.png" alt="Portfolio website screenshot" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Professional Portfolio</h3>
+                        <p class="text-gray-600 mb-4">Personal portfolio showcasing projects and skills. Accessible, responsive, and optimized for performance.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">HTML</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">CSS</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Tailwind</span>
+                        </div>
+                        <a href="projects.html" class="text-blue-600 font-medium hover:text-blue-700">View Project →</a>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="projects.html" class="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg font-medium hover:bg-blue-700">
+                    View All Projects
+                </a>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="bg-blue-600 text-white py-16">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Let's Work Together</h2>
+                <p class="text-xl mb-8 max-w-2xl mx-auto">
+                    I'm actively seeking entry-level frontend developer positions and freelance opportunities. Let's connect!
+                </p>
+                <a href="contact.html" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-lg font-medium hover:bg-gray-100">
+                    Get In Touch
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-white font-bold mb-4">Alex Johnson</h3>
+                    <p class="text-sm">Web Developer in Training | Persevere Full-Stack Program</p>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html" class="hover:text-white">Home</a></li>
+                        <li><a href="about.html" class="hover:text-white">About</a></li>
+                        <li><a href="projects.html" class="hover:text-white">Projects</a></li>
+                        <li><a href="contact.html" class="hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4">Connect</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="mailto:alex.johnson@email.com" class="hover:text-white">Email</a></li>
+                        <li><a href="https://github.com/alexjohnson" class="hover:text-white" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                        <li><a href="https://linkedin.com/in/alexjohnson" class="hover:text-white" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm">
+                <p>&copy; 2025 Alex Johnson. Built with HTML, CSS, and Tailwind CSS.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

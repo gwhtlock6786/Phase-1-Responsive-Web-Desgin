@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flex-Wrap: Allowing Items to Wrap to Multiple Lines</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #00bcd4;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #0097a7;
+            margin-top: 40px;
+        }
+
+        .explanation {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        /*
+        FLEX-WRAP: Controls whether items wrap to multiple lines or stay on one line
+
+        Think of it like organizing plates on restaurant tables:
+        - nowrap = Force all plates on ONE table (even if they overflow) 📏
+        - wrap = Let plates move to a second table row if needed 📦📦
+        - wrap-reverse = Same as wrap but rows stack bottom-to-top ↑
+
+        This is CRUCIAL for responsive design!
+        */
+
+        /* Base flex container */
+        .flex-container {
+            display: flex;
+            background-color: #ecf0f1;
+            border: 3px dashed #7f8c8d;
+            padding: 20px;
+            margin-bottom: 30px;
+            max-width: 600px; /* Fixed width to force wrapping behavior */
+        }
+
+        /* Menu items - fixed width to demonstrate wrapping */
+        .menu-item {
+            background-color: white;
+            border: 2px solid #00bcd4;
+            padding: 20px;
+            margin: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            font-weight: bold;
+            color: #2c3e50;
+            width: 150px; /* Fixed width forces wrapping on narrow screens */
+            text-align: center;
+        }
+
+        /* FLEX-WRAP: nowrap (default) */
+        .wrap-nowrap {
+            flex-wrap: nowrap; /* Items stay on ONE line (may overflow) */
+        }
+
+        /* FLEX-WRAP: wrap */
+        .wrap-yes {
+            flex-wrap: wrap; /* Items wrap to multiple lines if needed */
+        }
+
+        /* FLEX-WRAP: wrap-reverse */
+        .wrap-reverse {
+            flex-wrap: wrap-reverse; /* Items wrap but rows stack bottom-to-top */
+        }
+
+        .analogy-box {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .code-box {
+            background-color: #263238;
+            color: #aed581;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .visual-aid {
+            background-color: #fff;
+            border: 2px solid #ff9800;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .warning-box {
+            background-color: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .responsive-demo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .card {
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            padding: 20px;
+            width: 150px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <h1>Flex-Wrap: Wrapping Items to Multiple Lines</h1>
+
+    <div class="explanation">
+        <strong>What is flex-wrap?</strong><br>
+        It controls whether flex items stay on ONE line or can wrap to MULTIPLE lines.<br>
+        This is ESSENTIAL for responsive design (making layouts work on different screen sizes).
+    </div>
+
+    <div class="analogy-box">
+        <strong>Restaurant Analogy:</strong><br>
+        Imagine you have 6 dinner plates to arrange on tables:
+        <ul>
+            <li><strong>nowrap</strong> = Force ALL 6 plates on ONE table (they might fall off the edges!)</li>
+            <li><strong>wrap</strong> = If plates don't fit on one table, start a second row of tables</li>
+            <li><strong>wrap-reverse</strong> = Same wrapping, but bottom row appears first (plates stack upward)</li>
+        </ul>
+    </div>
+
+    <div class="visual-aid">
+        <strong>Why This Matters:</strong><br>
+        On a wide screen (desktop), you might fit 4 cards in a row.<br>
+        On a narrow screen (phone), you might only fit 1 card.<br>
+        <code>flex-wrap: wrap</code> lets cards automatically move to the next row!
+    </div>
+
+    <h2>Value 1: nowrap (Default - Can Cause Overflow!)</h2>
+    <p>Items forced to stay on ONE line (may shrink or overflow):</p>
+    <div class="flex-container wrap-nowrap">
+        <div class="menu-item">🍕 Pizza</div>
+        <div class="menu-item">🍝 Pasta</div>
+        <div class="menu-item">🥗 Salad</div>
+        <div class="menu-item">🍰 Dessert</div>
+        <div class="menu-item">☕ Coffee</div>
+    </div>
+    <div class="code-box">
+        .container {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;flex-wrap: nowrap; /* Default - all items on one line */
+        }
+    </div>
+    <div class="warning-box">
+        <strong>Problem with nowrap:</strong><br>
+        On narrow screens, items get SQUISHED or OVERFLOW the container!<br>
+        This breaks your layout on mobile devices. That's why we use <code>wrap</code> instead.
+    </div>
+
+    <h2>Value 2: wrap (RECOMMENDED for Responsive Design)</h2>
+    <p>Items wrap to MULTIPLE LINES when they don't fit:</p>
+    <div class="flex-container wrap-yes">
+        <div class="menu-item">🍕 Pizza</div>
+        <div class="menu-item">🍝 Pasta</div>
+        <div class="menu-item">🥗 Salad</div>
+        <div class="menu-item">🍰 Dessert</div>
+        <div class="menu-item">☕ Coffee</div>
+        <div class="menu-item">🍷 Wine</div>
+    </div>
+    <div class="code-box">
+        .container {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;flex-wrap: wrap; /* Items wrap to next line if needed */
+        }
+    </div>
+    <div class="analogy-box">
+        <strong>Social Media Example:</strong> Instagram's photo grid uses <code>flex-wrap: wrap</code>!<br>
+        On desktop, you see 3 photos per row.<br>
+        On mobile, you see 3 smaller photos per row (they wrap automatically).
+    </div>
+
+    <h2>Value 3: wrap-reverse (Rare - Rows Stack Upward)</h2>
+    <p>Items wrap to multiple lines, but NEW ROWS appear ABOVE (bottom-to-top):</p>
+    <div class="flex-container wrap-reverse">
+        <div class="menu-item">🍕 Pizza</div>
+        <div class="menu-item">🍝 Pasta</div>
+        <div class="menu-item">🥗 Salad</div>
+        <div class="menu-item">🍰 Dessert</div>
+        <div class="menu-item">☕ Coffee</div>
+        <div class="menu-item">🍷 Wine</div>
+    </div>
+    <div class="code-box">
+        .container {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;flex-wrap: wrap-reverse; /* Rows stack bottom-to-top */
+        }
+    </div>
+    <div class="visual-aid">
+        <strong>Notice:</strong> The SECOND ROW appears ABOVE the first row!<br>
+        This is rarely used, but can be useful for certain design effects (like priority lists).
+    </div>
+
+    <h2>Real-World Example: Restaurant Menu Card Grid</h2>
+    <p>This is how you'd build a responsive menu that works on ALL screen sizes:</p>
+    <div class="responsive-demo">
+        <div class="card">
+            <div style="font-size: 3em;">🍕</div>
+            <strong>Pizza</strong>
+            <p style="color: #27ae60; font-size: 1.2em;">$12.99</p>
+            <button style="background-color: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">Order</button>
+        </div>
+        <div class="card">
+            <div style="font-size: 3em;">🍝</div>
+            <strong>Pasta</strong>
+            <p style="color: #27ae60; font-size: 1.2em;">$14.99</p>
+            <button style="background-color: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">Order</button>
+        </div>
+        <div class="card">
+            <div style="font-size: 3em;">🥗</div>
+            <strong>Salad</strong>
+            <p style="color: #27ae60; font-size: 1.2em;">$9.99</p>
+            <button style="background-color: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">Order</button>
+        </div>
+        <div class="card">
+            <div style="font-size: 3em;">🍰</div>
+            <strong>Dessert</strong>
+            <p style="color: #27ae60; font-size: 1.2em;">$7.99</p>
+            <button style="background-color: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">Order</button>
+        </div>
+        <div class="card">
+            <div style="font-size: 3em;">☕</div>
+            <strong>Coffee</strong>
+            <p style="color: #27ae60; font-size: 1.2em;">$4.99</p>
+            <button style="background-color: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">Order</button>
+        </div>
+        <div class="card">
+            <div style="font-size: 3em;">🍷</div>
+            <strong>Wine</strong>
+            <p style="color: #27ae60; font-size: 1.2em;">$8.99</p>
+            <button style="background-color: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">Order</button>
+        </div>
+    </div>
+    <div class="code-box">
+        .menu-grid {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;flex-wrap: wrap; /* Cards wrap to multiple rows */<br>
+        &nbsp;&nbsp;gap: 15px; /* Space between cards */<br>
+        }<br><br>
+        .card {<br>
+        &nbsp;&nbsp;width: 150px; /* Fixed card width */<br>
+        &nbsp;&nbsp;/* Cards automatically wrap when container is narrow */
+        }
+    </div>
+    <div class="visual-aid">
+        <strong>Try resizing your browser window!</strong><br>
+        The cards will automatically rearrange to fit the available space.<br>
+        This is the POWER of <code>flex-wrap: wrap</code> for responsive design!
+    </div>
+
+    <h2>Combining Wrap with Justify-Content</h2>
+    <p>You can use <code>justify-content</code> with wrapping to control spacing on EACH ROW:</p>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; background-color: #ecf0f1; border: 3px dashed #7f8c8d; padding: 20px; max-width: 600px; margin-bottom: 20px;">
+        <div class="menu-item">🍕 Pizza</div>
+        <div class="menu-item">🍝 Pasta</div>
+        <div class="menu-item">🥗 Salad</div>
+        <div class="menu-item">🍰 Dessert</div>
+        <div class="menu-item">☕ Coffee</div>
+    </div>
+    <div class="code-box">
+        .container {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;flex-wrap: wrap; /* Allow wrapping */<br>
+        &nbsp;&nbsp;justify-content: space-between; /* Spread items on EACH row */
+        }
+    </div>
+    <div class="visual-aid">
+        <strong>Notice:</strong> Items on EACH ROW are spaced with <code>justify-content</code>.<br>
+        First row: 3 items spread with space-between.<br>
+        Second row: 2 items spread with space-between.
+    </div>
+
+    <h2>Common Wrapping Patterns</h2>
+    <div class="visual-aid">
+        <strong>Photo Gallery Grid:</strong><br>
+        <code>flex-wrap: wrap</code> + <code>gap: 10px</code><br>
+        Photos wrap to multiple rows on narrow screens.<br><br>
+
+        <strong>Product Cards (E-commerce):</strong><br>
+        <code>flex-wrap: wrap</code> + <code>justify-content: space-between</code><br>
+        Products spread evenly on each row.<br><br>
+
+        <strong>Navigation Buttons (Mobile):</strong><br>
+        <code>flex-wrap: wrap</code> + <code>flex-direction: column</code> on mobile<br>
+        Buttons stack vertically on small screens.<br><br>
+
+        <strong>Tag Clouds/Labels:</strong><br>
+        <code>flex-wrap: wrap</code> + <code>gap: 5px</code><br>
+        Tags wrap naturally like words in a paragraph.
+    </div>
+
+    <h2>Common Mistakes to Avoid</h2>
+    <div class="warning-box">
+        <strong>Mistake 1: Forgetting flex-wrap</strong><br>
+        ❌ Items overflow or get squished on narrow screens<br>
+        ✅ Add <code>flex-wrap: wrap</code> for responsive layouts<br><br>
+
+        <strong>Mistake 2: Not setting item width</strong><br>
+        ❌ Items stretch to fill the entire row (no wrapping happens)<br>
+        ✅ Set <code>width</code> or <code>min-width</code> on items so they know when to wrap<br><br>
+
+        <strong>Mistake 3: Using nowrap for card grids</strong><br>
+        ❌ Cards forced on one line = broken mobile layout<br>
+        ✅ Always use <code>wrap</code> for multi-item responsive layouts
+    </div>
+
+    <h2>Testing Responsive Wrapping</h2>
+    <div class="analogy-box">
+        <strong>How to Test:</strong><br>
+        1. Open your page in a browser<br>
+        2. Press <kbd>F12</kbd> to open Developer Tools<br>
+        3. Click the "Device Toolbar" icon (looks like a phone/tablet)<br>
+        4. Resize the viewport to see how items wrap!<br><br>
+        <strong>What to Look For:</strong><br>
+        - Items should wrap to multiple rows on narrow screens<br>
+        - No horizontal scrolling (unless intentional)<br>
+        - Spacing looks good on ALL screen sizes
+    </div>
+
+    <div class="explanation">
+        <strong>Key Takeaways:</strong>
+        <ul>
+            <li>flex-wrap controls whether items stay on one line or wrap to multiple lines</li>
+            <li><code>nowrap</code> = default (items stay on one line, can overflow)</li>
+            <li><code>wrap</code> = ESSENTIAL for responsive design (items wrap when needed)</li>
+            <li>Always use <code>wrap</code> for card grids, photo galleries, product listings</li>
+            <li>Combine with <code>gap</code> for consistent spacing between wrapped items</li>
+        </ul>
+    </div>
+
+    <div class="analogy-box">
+        <strong>Next Up:</strong> File 06 will show you the <code>gap</code> property which makes spacing between flex items SO much easier (no more margin math!).
+    </div>
+</body>
+</html>

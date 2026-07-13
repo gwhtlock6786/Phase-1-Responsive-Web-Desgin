@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nav Element Example - Restaurant Site Navigation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    nav {
+      background-color: #8b4513;
+      padding: 15px;
+      border: 3px solid #d2691e;
+    }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 20px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 10px 15px;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+    }
+    nav a:hover {
+      background-color: #a0522d;
+    }
+    .content {
+      padding: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <!--
+    NAV ELEMENT EXPLANATION:
+    <nav> is a semantic HTML5 element specifically for navigation links.
+
+    Think of it this way:
+    - Table of Contents in a restaurant menu = <nav>
+    - Links to different pages on your website = <nav>
+    - Main menu at top of page = <nav>
+
+    WHY USE <nav> instead of <div>?
+    - Screen readers announce "navigation" and let users skip to or past it
+    - Search engines know these are important site navigation links
+    - Makes purpose crystal clear to anyone reading your code
+    - Professional web development standard
+
+    IMPORTANT: Only use <nav> for MAJOR navigation blocks.
+    Don't use it for every single link on the page!
+  -->
+
+  <!--
+    Main navigation for the restaurant website
+    This appears at the top of every page
+  -->
+  <nav aria-label="Main navigation">
+    <!--
+      ARIA-LABEL EXPLAINED:
+      If you have multiple <nav> elements on a page (main nav + footer nav),
+      use aria-label to distinguish them for screen reader users.
+
+      Screen reader reads: "Main navigation region with 5 links"
+    -->
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="locations.html">Locations</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="content">
+    <h1>Welcome to Bella Italia Restaurant</h1>
+    <p>Authentic Italian cuisine in the heart of Brooklyn since 1992.</p>
+
+    <!--
+      Example of a SECONDARY navigation (maybe in footer)
+      Notice the different aria-label to distinguish it
+    -->
+    <nav aria-label="Footer navigation">
+      <h2>Quick Links</h2>
+      <ul style="list-style: none; padding: 0;">
+        <li><a href="privacy.html" style="color: #007bff;">Privacy Policy</a></li>
+        <li><a href="terms.html" style="color: #007bff;">Terms of Service</a></li>
+        <li><a href="careers.html" style="color: #007bff;">Careers</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!--
+    STUDENT LEARNING QUESTIONS:
+    1. Why is <nav> better than <div class="menu">? (Semantic meaning for screen readers)
+    2. When would you use aria-label? (When you have multiple nav elements)
+    3. Should EVERY link be in a <nav>? (NO - only major navigation areas!)
+
+    RESTAURANT ANALOGY:
+    <nav> is like the big menu board at a fast-food restaurant:
+    - Shows main categories (Burgers, Chicken, Sides, Drinks)
+    - Helps customers navigate quickly
+    - Always visible and easy to find
+
+    Random links in content (like "read more") are NOT navigation - just regular links!
+
+    COMMON MISTAKES:
+    ❌ Wrapping every single link in <nav> (too much!)
+    ❌ Using <div class="navigation"> instead of <nav> (not semantic)
+    ❌ Forgetting aria-label when you have multiple <nav> elements
+    ❌ Using <nav> for pagination links (not major navigation)
+
+    BEST PRACTICES:
+    ✅ Use <nav> for main site menu
+    ✅ Use <nav> for footer links (if significant navigation)
+    ✅ Use <nav> for breadcrumb navigation
+    ✅ Add aria-label when multiple <nav> elements exist
+    ✅ Put links in a <ul> list inside <nav> (semantic structure)
+  -->
+</body>
+</html>

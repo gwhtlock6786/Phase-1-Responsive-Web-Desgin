@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid Gap - CSS Grid Example 3</title>
+  <style>
+    /*
+    EXAMPLE 3: GRID GAP PROPERTY
+
+    WHY: Gap provides consistent spacing between grid items without margins
+    WHEN TO USE: Always! Gap is cleaner than using margins on grid items
+    BENEFIT: One property controls all spacing - easier to maintain
+    */
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 2rem;
+      background: #f4f4f4;
+    }
+
+    h1, h2 {
+      color: #2c3e50;
+    }
+
+    .explanation {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      border-left: 4px solid #9b59b6;
+    }
+
+    .code-snippet {
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 1rem;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.875rem;
+      margin: 1rem 0;
+      overflow-x: auto;
+    }
+
+    .grid-item {
+      background: #9b59b6;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      font-size: 1.25rem;
+      border-radius: 4px;
+    }
+
+    /* NO GAP EXAMPLE */
+    .no-gap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      /* No gap property - items touch each other */
+      margin-bottom: 3rem;
+    }
+
+    /* SMALL GAP EXAMPLE */
+    .small-gap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem; /* Small spacing (8px) */
+      margin-bottom: 3rem;
+    }
+
+    /* NORMAL GAP EXAMPLE */
+    .normal-gap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem; /* Normal spacing (16px) - most common */
+      margin-bottom: 3rem;
+    }
+
+    /* LARGE GAP EXAMPLE */
+    .large-gap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem; /* Large spacing (32px) */
+      margin-bottom: 3rem;
+    }
+
+    /* DIFFERENT ROW AND COLUMN GAPS */
+    .custom-gap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      /* Old syntax (still works): */
+      /* row-gap: 2rem; */
+      /* column-gap: 0.5rem; */
+
+      /* Modern syntax (preferred): */
+      gap: 2rem 0.5rem; /* first value = row gap, second = column gap */
+      margin-bottom: 3rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Understanding Grid Gap</h1>
+
+  <div class="explanation">
+    <h2>What is Gap?</h2>
+    <p>The <code>gap</code> property adds space BETWEEN grid items (like gutters). It's cleaner than using margins because:</p>
+    <ul>
+      <li>One property controls all spacing (no need to calculate margins)</li>
+      <li>Gap only appears BETWEEN items (not on outer edges)</li>
+      <li>Works consistently across all grid items</li>
+      <li>Easier to change spacing site-wide</li>
+    </ul>
+
+    <h3>Syntax:</h3>
+    <div class="code-snippet">
+/* Same gap for rows and columns */
+gap: 1rem;
+
+/* Different gaps for rows and columns */
+gap: 2rem 1rem; /* row-gap column-gap */
+
+/* Old syntax (still valid): */
+row-gap: 2rem;
+column-gap: 1rem;
+    </div>
+
+    <h3>Common Gap Values:</h3>
+    <ul>
+      <li><code>gap: 0.5rem;</code> (8px) - Tight spacing for compact layouts</li>
+      <li><code>gap: 1rem;</code> (16px) - Normal spacing (most common)</li>
+      <li><code>gap: 1.5rem;</code> (24px) - Comfortable spacing</li>
+      <li><code>gap: 2rem;</code> (32px) - Loose spacing for breathing room</li>
+    </ul>
+  </div>
+
+  <!-- NO GAP EXAMPLE -->
+  <h2>No Gap (gap: 0) - Items Touch</h2>
+  <div class="no-gap">
+    <div class="grid-item">1</div>
+    <div class="grid-item">2</div>
+    <div class="grid-item">3</div>
+    <div class="grid-item">4</div>
+    <div class="grid-item">5</div>
+    <div class="grid-item">6</div>
+  </div>
+
+  <div class="code-snippet">
+.no-gap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  /* No gap property */
+}
+  </div>
+
+  <!-- SMALL GAP EXAMPLE -->
+  <h2>Small Gap (gap: 0.5rem / 8px)</h2>
+  <div class="small-gap">
+    <div class="grid-item">1</div>
+    <div class="grid-item">2</div>
+    <div class="grid-item">3</div>
+    <div class="grid-item">4</div>
+    <div class="grid-item">5</div>
+    <div class="grid-item">6</div>
+  </div>
+
+  <div class="code-snippet">
+.small-gap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem; /* Tight spacing */
+}
+  </div>
+
+  <!-- NORMAL GAP EXAMPLE -->
+  <h2>Normal Gap (gap: 1rem / 16px) - Most Common</h2>
+  <div class="normal-gap">
+    <div class="grid-item">1</div>
+    <div class="grid-item">2</div>
+    <div class="grid-item">3</div>
+    <div class="grid-item">4</div>
+    <div class="grid-item">5</div>
+    <div class="grid-item">6</div>
+  </div>
+
+  <div class="code-snippet">
+.normal-gap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem; /* Standard spacing - use this most often */
+}
+  </div>
+
+  <!-- LARGE GAP EXAMPLE -->
+  <h2>Large Gap (gap: 2rem / 32px)</h2>
+  <div class="large-gap">
+    <div class="grid-item">1</div>
+    <div class="grid-item">2</div>
+    <div class="grid-item">3</div>
+    <div class="grid-item">4</div>
+    <div class="grid-item">5</div>
+    <div class="grid-item">6</div>
+  </div>
+
+  <div class="code-snippet">
+.large-gap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem; /* Lots of breathing room */
+}
+  </div>
+
+  <!-- CUSTOM ROW/COLUMN GAPS -->
+  <h2>Different Row and Column Gaps</h2>
+  <p>Rows have 2rem gap, columns have 0.5rem gap:</p>
+  <div class="custom-gap">
+    <div class="grid-item">1</div>
+    <div class="grid-item">2</div>
+    <div class="grid-item">3</div>
+    <div class="grid-item">4</div>
+    <div class="grid-item">5</div>
+    <div class="grid-item">6</div>
+  </div>
+
+  <div class="code-snippet">
+.custom-gap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem 0.5rem; /* row-gap column-gap */
+}
+  </div>
+
+  <div class="explanation">
+    <h3>Gap vs Margin - Why Gap is Better:</h3>
+
+    <p><strong>❌ Using Margins (the old way):</strong></p>
+    <div class="code-snippet">
+.grid-item {
+  margin: 0.5rem; /* Adds margin on ALL sides, including outer edges */
+}
+/* Problems:
+   - Creates unwanted spacing on container edges
+   - Need to use negative margins on container
+   - Harder to calculate exact spacing
+   - More CSS to write */
+    </div>
+
+    <p><strong>✅ Using Gap (the modern way):</strong></p>
+    <div class="code-snippet">
+.grid-container {
+  gap: 1rem; /* Only appears BETWEEN items */
+}
+/* Benefits:
+   - One property controls all spacing
+   - No spacing on outer edges
+   - Easier to change globally
+   - Cleaner, simpler CSS */
+    </div>
+
+    <h3>Real-World Usage:</h3>
+    <ul>
+      <li><strong>Photo galleries:</strong> gap: 1rem for comfortable spacing</li>
+      <li><strong>Product cards:</strong> gap: 2rem for clear separation</li>
+      <li><strong>Dashboard widgets:</strong> gap: 1.5rem for balanced layout</li>
+      <li><strong>Form layouts:</strong> gap: 0.5rem for compact forms</li>
+    </ul>
+
+    <h3>Try This:</h3>
+    <p>Open DevTools, inspect any grid above, and change the gap value in the Styles panel. Watch the spacing adjust instantly!</p>
+  </div>
+
+</body>
+</html>

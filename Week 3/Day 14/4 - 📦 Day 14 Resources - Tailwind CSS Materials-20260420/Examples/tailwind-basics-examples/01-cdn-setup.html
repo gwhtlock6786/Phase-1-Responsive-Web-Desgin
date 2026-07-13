@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tailwind CDN Setup Example</title>
+
+  <!--
+    TAILWIND CSS CDN SETUP
+    =====================
+    This single script tag gives you access to all Tailwind utility classes.
+    Add it to your <head> section and you're ready to use Tailwind!
+
+    For Tier 2 (offline): If internet is not available, your instructor
+    will provide a local path like: <script src="/docs/tailwind/tailwind.min.js"></script>
+  -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+
+  <!--
+    EXAMPLE 1: Simple Text Styling
+    This heading uses Tailwind utility classes:
+    - text-4xl = Extra large text (36px)
+    - font-bold = Bold font weight
+    - text-blue-600 = Blue text color (shade 600)
+    - text-center = Center aligned text
+    - mb-6 = Margin bottom (24px spacing)
+  -->
+  <h1 class="text-4xl font-bold text-blue-600 text-center mb-6">
+    Tailwind CSS is Working!
+  </h1>
+
+  <!--
+    EXAMPLE 2: Card with Multiple Utilities
+    This card combines many utilities to create a professional component:
+  -->
+  <div class="max-w-md mx-auto bg-white p-6 rounded-lg shadow-md">
+    <!--
+      Breakdown of utilities used:
+      - max-w-md = Maximum width medium (448px)
+      - mx-auto = Margin left and right auto (centers the div)
+      - bg-white = White background color
+      - p-6 = Padding on all sides (24px)
+      - rounded-lg = Large rounded corners (8px border radius)
+      - shadow-md = Medium drop shadow
+    -->
+
+    <h2 class="text-2xl font-semibold text-gray-800 mb-3">
+      Welcome to Tailwind!
+    </h2>
+
+    <p class="text-gray-600 leading-relaxed mb-4">
+      If you can see this card styled beautifully, then Tailwind CSS is
+      successfully loaded and working. All the styling you see is done with
+      utility classes - no custom CSS file needed!
+    </p>
+
+    <button class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors">
+      Get Started
+    </button>
+    <!--
+      Button utilities:
+      - px-4 = Horizontal padding (left and right, 16px)
+      - py-2 = Vertical padding (top and bottom, 8px)
+      - bg-blue-500 = Blue background (medium shade)
+      - text-white = White text color
+      - rounded = Rounded corners (4px)
+      - hover:bg-blue-600 = Darker blue on hover (interactive!)
+      - transition-colors = Smooth color transition animation
+    -->
+  </div>
+
+  <!--
+    TESTING CHECKLIST:
+    ==================
+    ✅ Open this file in a browser (Live Server or direct)
+    ✅ Check that the heading is large, blue, bold, and centered
+    ✅ Check that the card has white background, padding, rounded corners, and shadow
+    ✅ Check that the button has blue background and changes color on hover
+    ✅ If styles aren't working, check:
+       - Is the <script> tag in the <head>?
+       - Are there typos in class names?
+       - Is the CDN loading? (Check browser console - F12)
+       - For Tier 2: Is the local Tailwind path correct?
+  -->
+
+  <!--
+    OFFLINE SETUP FOR TIER 2:
+    =========================
+    If you're in a facility with limited internet access:
+
+    1. Ask your instructor for the local Tailwind file path
+    2. Replace the CDN script with the local path:
+       <script src="/docs/tailwind/tailwind.min.js"></script>
+    3. The utilities work exactly the same - just loaded from local network
+    4. Keep a copy of this file with both versions commented so you can switch
+  -->
+
+  <div class="mt-8 p-4 bg-yellow-100 border-l-4 border-yellow-500 text-yellow-800">
+    <h3 class="font-bold mb-2">For Tier 2 Users:</h3>
+    <p class="text-sm">
+      If the CDN is blocked in your facility, change line 17 to use the local file:
+      <code class="bg-yellow-200 px-2 py-1 rounded">&lt;script src="/docs/tailwind/tailwind.min.js"&gt;&lt;/script&gt;</code>
+    </p>
+  </div>
+
+</body>
+</html>

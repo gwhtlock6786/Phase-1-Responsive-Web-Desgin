@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation with Logo Left, Links Right (space-between)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        /*
+        ADVANCED NAVIGATION PATTERN:
+        Logo on the LEFT, navigation links on the RIGHT
+
+        Key technique: justify-content: space-between
+        - First item (logo) pushed to the left edge
+        - Last item (nav-links group) pushed to the right edge
+        - Maximum space between them
+
+        This is THE MOST COMMON professional navigation pattern!
+        */
+
+        /* Main navigation container */
+        .navbar {
+            display: flex; /* Activates flexbox */
+            justify-content: space-between; /* Logo left, links right */
+            align-items: center; /* Vertical centering */
+            background-color: #2c3e50;
+            padding: 15px 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Logo styling */
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 1.5em;
+        }
+
+        /* Navigation links container (nested flexbox!) */
+        .nav-links {
+            display: flex; /* NESTED FLEXBOX - this is also a flex container */
+            gap: 25px; /* Space between links */
+            align-items: center;
+        }
+
+        /* Individual links */
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: 500;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: #34495e;
+        }
+
+        .nav-links a.active {
+            background-color: #e74c3c;
+        }
+
+        /* Call-to-action button */
+        .cta-button {
+            background-color: #e74c3c;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #c0392b;
+        }
+
+        /* Content area */
+        .content {
+            padding: 40px;
+            max-width: 900px;
+            margin: 20px auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .code-box {
+            background-color: #263238;
+            color: #aed581;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .explanation {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .visual-aid {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .diagram {
+            background-color: #f5f5f5;
+            border: 2px solid #9c27b0;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION BAR with Logo and Links -->
+    <nav class="navbar">
+        <!-- Logo (first item) -->
+        <div class="logo">
+            <span class="logo-icon">🍝</span>
+            <span>Bella's Kitchen</span>
+        </div>
+
+        <!-- Navigation Links (second item - contains nested flexbox) -->
+        <div class="nav-links">
+            <a href="#" class="active">Home</a>
+            <a href="#">Menu</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+            <button class="cta-button">Order Now</button>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="content">
+        <h1>Professional Navigation: Logo Left, Links Right</h1>
+
+        <div class="explanation">
+            <strong>What You're Seeing:</strong><br>
+            A professional navigation bar with the logo on the LEFT and navigation links on the RIGHT.<br>
+            This is THE MOST COMMON navigation pattern on the web!
+        </div>
+
+        <h2>The Secret: justify-content: space-between</h2>
+        <p>This layout uses <code>justify-content: space-between</code> to push items to opposite ends:</p>
+
+        <div class="diagram">
+[Logo] ◄──────── MAXIMUM SPACE ──────────► [Nav Links]
+        </div>
+
+        <div class="visual-aid">
+            <strong>How space-between works:</strong><br>
+            - <strong>First item (logo):</strong> Pushed to the LEFT edge<br>
+            - <strong>Last item (nav-links):</strong> Pushed to the RIGHT edge<br>
+            - <strong>Space between them:</strong> Automatically MAXIMIZED<br><br>
+            This creates the classic "logo left, links right" pattern.
+        </div>
+
+        <h2>The HTML Structure</h2>
+        <div class="code-box">
+&lt;nav class="navbar"&gt;<br>
+&nbsp;&nbsp;&lt;!-- First flex item: Logo --&gt;<br>
+&nbsp;&nbsp;&lt;div class="logo"&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;span class="logo-icon"&gt;🍝&lt;/span&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;span&gt;Bella's Kitchen&lt;/span&gt;<br>
+&nbsp;&nbsp;&lt;/div&gt;<br><br>
+&nbsp;&nbsp;&lt;!-- Second flex item: Nav Links --&gt;<br>
+&nbsp;&nbsp;&lt;div class="nav-links"&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;a href="#"&gt;Home&lt;/a&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;a href="#"&gt;Menu&lt;/a&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;a href="#"&gt;About&lt;/a&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;a href="#"&gt;Contact&lt;/a&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;button&gt;Order Now&lt;/button&gt;<br>
+&nbsp;&nbsp;&lt;/div&gt;<br>
+&lt;/nav&gt;
+        </div>
+
+        <div class="visual-aid">
+            <strong>Structure Breakdown:</strong><br>
+            The navbar has TWO direct children (flex items):<br>
+            1. <code>.logo</code> div (logo and restaurant name)<br>
+            2. <code>.nav-links</code> div (contains all the navigation links)<br><br>
+            <code>justify-content: space-between</code> pushes these two items to opposite ends.
+        </div>
+
+        <h2>The CSS: Two Levels of Flexbox!</h2>
+        <div class="code-box">
+/* OUTER FLEXBOX: Main navbar */<br>
+.navbar {<br>
+&nbsp;&nbsp;display: flex;<br>
+&nbsp;&nbsp;justify-content: space-between; /* Logo left, links right */<br>
+&nbsp;&nbsp;align-items: center; /* Vertical centering */<br>
+&nbsp;&nbsp;background-color: #2c3e50;<br>
+&nbsp;&nbsp;padding: 15px 40px;<br>
+}<br><br>
+/* Logo styling */<br>
+.logo {<br>
+&nbsp;&nbsp;display: flex; /* Logo is ALSO a flex container! */<br>
+&nbsp;&nbsp;align-items: center;<br>
+&nbsp;&nbsp;gap: 10px; /* Space between icon and text */<br>
+&nbsp;&nbsp;font-size: 1.8em;<br>
+&nbsp;&nbsp;font-weight: bold;<br>
+&nbsp;&nbsp;color: white;<br>
+}<br><br>
+/* INNER FLEXBOX: Navigation links container */<br>
+.nav-links {<br>
+&nbsp;&nbsp;display: flex; /* NESTED FLEXBOX */<br>
+&nbsp;&nbsp;gap: 25px; /* Space between links */<br>
+&nbsp;&nbsp;align-items: center;<br>
+}
+        </div>
+
+        <h2>NESTED FLEXBOX Concept</h2>
+        <div class="explanation">
+            <strong>This is NESTED FLEXBOX - Flexbox inside Flexbox!</strong><br><br>
+            <strong>Level 1 (Outer):</strong> <code>.navbar</code> is a flex container<br>
+            - Controls positioning of logo and nav-links<br>
+            - Uses <code>space-between</code> to push them apart<br><br>
+            <strong>Level 2 (Inner):</strong> <code>.nav-links</code> is ALSO a flex container<br>
+            - Controls spacing of individual links<br>
+            - Uses <code>gap</code> to space links evenly<br><br>
+            <strong>Level 2 (Inner):</strong> <code>.logo</code> is ALSO a flex container<br>
+            - Arranges logo icon and text side-by-side<br>
+            - Uses <code>gap</code> for spacing between icon and text
+        </div>
+
+        <div class="diagram">
+OUTER FLEX CONTAINER (.navbar)<br>
+├── INNER FLEX CONTAINER (.logo)<br>
+│   ├── Icon<br>
+│   └── Text<br>
+└── INNER FLEX CONTAINER (.nav-links)<br>
+    ├── Home link<br>
+    ├── Menu link<br>
+    ├── About link<br>
+    ├── Contact link<br>
+    └── Button
+        </div>
+
+        <h2>Why This Pattern is Everywhere</h2>
+        <p>This is the STANDARD navigation pattern because:</p>
+        <ul>
+            <li><strong>Intuitive:</strong> Logo left (where users expect branding), navigation right (where users look for links)</li>
+            <li><strong>Professional:</strong> Used by 90%+ of websites (Apple, Google, Amazon, etc.)</li>
+            <li><strong>Scalable:</strong> Easy to add more links without breaking the layout</li>
+            <li><strong>Responsive:</strong> Can easily adapt to mobile with media queries</li>
+        </ul>
+
+        <h2>Real-World Examples</h2>
+        <div class="visual-aid">
+            <strong>Websites using this pattern:</strong><br>
+            - <strong>Apple.com:</strong> Logo left, product links right<br>
+            - <strong>Netflix:</strong> Logo left, Browse/Search right<br>
+            - <strong>GitHub:</strong> Logo left, navigation links right<br>
+            - <strong>Amazon:</strong> Logo left, menu items right<br>
+            - <strong>Restaurant sites:</strong> Name/logo left, Menu/About/Contact right
+        </div>
+
+        <h2>Try It Yourself</h2>
+        <div class="explanation">
+            <strong>Experiment with these changes:</strong><br><br>
+            1. <strong>Change spacing:</strong> Try different <code>gap</code> values in <code>.nav-links</code><br>
+            2. <strong>Add more links:</strong> Add "Reservations" or "Reviews" to the navigation<br>
+            3. <strong>Change justify-content:</strong> Try <code>justify-content: center</code> instead of <code>space-between</code> (logo and links will group in center)<br>
+            4. <strong>Style the button:</strong> Change the "Order Now" button colors and size
+        </div>
+
+        <h2>What Makes This Work</h2>
+        <div class="visual-aid">
+            <strong>The Three Keys:</strong><br><br>
+            1. <strong>justify-content: space-between</strong> on the navbar<br>
+            → Pushes logo and nav-links to opposite ends<br><br>
+            2. <strong>Nested flexbox</strong> in nav-links<br>
+            → Groups individual links together<br><br>
+            3. <strong>align-items: center</strong> everywhere<br>
+            → Keeps everything vertically aligned
+        </div>
+
+        <h2>What's Next?</h2>
+        <p>The next example (File 03) will show navigation with ICONS next to text, using even more nested flexbox!</p>
+
+        <div class="explanation">
+            <strong>Key Takeaway:</strong><br>
+            <code>justify-content: space-between</code> is THE technique for "logo left, links right" layouts.<br>
+            Nested flexbox lets you group related items (like navigation links) that move together as one unit.
+        </div>
+    </div>
+</body>
+</html>

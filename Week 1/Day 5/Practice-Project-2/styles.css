@@ -1,0 +1,11 @@
+body {
+  background-color: aquamarine;
+  text-align: center;
+}
+
+div {
+  border: black dotted 4px;
+  border-radius: 50px;
+  margin: 7px;
+  padding: 50px;
+}

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebP Image Format - Smaller Files, Same Quality</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .info-box {
+            background: white;
+            border-left: 4px solid #667eea;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .info-box h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .comparison-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .comparison-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .comparison-info {
+            padding: 1.5rem;
+        }
+
+        .format-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: bold;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+        }
+
+        .webp-badge {
+            background: #4caf50;
+            color: white;
+        }
+
+        .jpeg-badge {
+            background: #ff9800;
+            color: white;
+        }
+
+        .png-badge {
+            background: #2196f3;
+            color: white;
+        }
+
+        .file-size {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #667eea;
+            margin: 1rem 0;
+        }
+
+        .savings {
+            background: #e8f5e9;
+            padding: 0.75rem;
+            border-radius: 4px;
+            color: #2e7d32;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+
+        .code-block {
+            background: #263238;
+            color: #aed581;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            line-height: 1.5;
+        }
+
+        .support-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .support-table th,
+        .support-table td {
+            padding: 1rem;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        .support-table th {
+            background: #667eea;
+            color: white;
+        }
+
+        .supported {
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        .not-supported {
+            color: #f44336;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🖼️ WebP Image Format</h1>
+        <p>Modern Format: 25-35% Smaller Files, Same Quality</p>
+    </header>
+
+    <div class="container">
+        <div class="info-box">
+            <h2>What is WebP?</h2>
+            <p><strong>Simple Explanation:</strong> WebP is a modern image format created by Google that makes images 25-35% smaller than JPEG or PNG, with the same quality.</p>
+            <ul style="margin: 1rem 0 0 2rem;">
+                <li><strong>Smaller files</strong> = faster loading = happier customers</li>
+                <li><strong>Same quality</strong> = images look just as good</li>
+                <li><strong>Supports transparency</strong> = can replace both JPEG and PNG</li>
+                <li><strong>Widely supported</strong> = works in 95%+ of browsers (with fallback for old ones)</li>
+            </ul>
+        </div>
+
+        <h2>Size Comparison: Same Image, Different Formats</h2>
+        <div class="comparison-grid">
+            <div class="comparison-card">
+                <img src="https://via.placeholder.com/600x400/e74c3c/ffffff?text=PNG+Format"
+                     alt="Restaurant photo in PNG format"
+                     width="600"
+                     height="400">
+                <div class="comparison-info">
+                    <span class="format-badge png-badge">PNG</span>
+                    <h3>Original PNG</h3>
+                    <div class="file-size">File Size: 420 KB</div>
+                    <p>Good for: Graphics, logos, transparency</p>
+                    <p>Bad for: Photos (too large)</p>
+                </div>
+            </div>
+
+            <div class="comparison-card">
+                <img src="https://via.placeholder.com/600x400/f39c12/ffffff?text=JPEG+Format"
+                     alt="Restaurant photo in JPEG format"
+                     width="600"
+                     height="400">
+                <div class="comparison-info">
+                    <span class="format-badge jpeg-badge">JPEG</span>
+                    <h3>Compressed JPEG</h3>
+                    <div class="file-size">File Size: 185 KB</div>
+                    <p>Good for: Photos, most web images</p>
+                    <p>Standard format: Works everywhere</p>
+                    <div class="savings">56% smaller than PNG</div>
+                </div>
+            </div>
+
+            <div class="comparison-card">
+                <img src="https://via.placeholder.com/600x400/27ae60/ffffff?text=WebP+Format"
+                     alt="Restaurant photo in WebP format"
+                     width="600"
+                     height="400">
+                <div class="comparison-info">
+                    <span class="format-badge webp-badge">WebP</span>
+                    <h3>Modern WebP</h3>
+                    <div class="file-size">File Size: 125 KB</div>
+                    <p>Good for: Everything! Photos, graphics, with/without transparency</p>
+                    <div class="savings">70% smaller than PNG</div>
+                    <div class="savings">32% smaller than JPEG</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h2>🎯 How to Use WebP with JPEG Fallback</h2>
+            <p>Use the <code>&lt;picture&gt;</code> element to provide WebP for modern browsers, JPEG for older ones:</p>
+        </div>
+
+        <div class="code-block">&lt;picture&gt;
+  &lt;!-- Modern browsers use WebP (smaller, faster) --&gt;
+  &lt;source srcset="restaurant.webp" type="image/webp"&gt;
+
+  &lt;!-- Old browsers fall back to JPEG (still works) --&gt;
+  &lt;img src="restaurant.jpg"
+       alt="Restaurant interior"
+       width="800"
+       height="600"
+       loading="lazy"&gt;
+&lt;/picture&gt;
+
+&lt;!--
+HOW IT WORKS:
+1. Modern browser sees <source> with WebP
+2. Browser checks: "Do I support image/webp?"
+3. If yes: Uses the WebP (smaller, faster)
+4. If no: Falls back to <img> tag's JPEG (still works)
+5. Everyone gets best experience for their browser!
+--&gt;</div>
+
+        <h2>Live Example with Fallback</h2>
+        <div class="comparison-grid">
+            <div class="comparison-card">
+                <!-- Example 1: WebP with JPEG fallback -->
+                <picture>
+                    <source srcset="https://via.placeholder.com/600x400/3498db/ffffff?text=WebP+Version+%28120KB%29"
+                            type="image/webp">
+                    <img src="https://via.placeholder.com/600x400/e67e22/ffffff?text=JPEG+Fallback+%28180KB%29"
+                         alt="Pizza Special"
+                         width="600"
+                         height="400"
+                         loading="lazy">
+                </picture>
+                <div class="comparison-info">
+                    <h3>With Picture Element</h3>
+                    <p>Modern browsers: Get WebP (120KB)</p>
+                    <p>Old browsers: Get JPEG (180KB)</p>
+                    <p>Everyone: Sees the image!</p>
+                </div>
+            </div>
+
+            <div class="comparison-card">
+                <!-- Example 2: Responsive WebP with multiple sizes -->
+                <picture>
+                    <source srcset="https://via.placeholder.com/400x267/2ecc71/ffffff?text=Small+WebP+%2845KB%29 400w,
+                                    https://via.placeholder.com/800x533/2ecc71/ffffff?text=Large+WebP+%28120KB%29 800w"
+                            type="image/webp"
+                            sizes="(max-width: 768px) 100vw, 50vw">
+                    <source srcset="https://via.placeholder.com/400x267/e74c3c/ffffff?text=Small+JPEG+%2870KB%29 400w,
+                                    https://via.placeholder.com/800x533/e74c3c/ffffff?text=Large+JPEG+%28180KB%29 800w"
+                            type="image/jpeg"
+                            sizes="(max-width: 768px) 100vw, 50vw">
+                    <img src="https://via.placeholder.com/800x533/95a5a6/ffffff?text=Fallback"
+                         alt="Pasta Special"
+                         width="800"
+                         height="533"
+                         loading="lazy">
+                </picture>
+                <div class="comparison-info">
+                    <h3>Responsive + WebP</h3>
+                    <p>Combines srcset + WebP!</p>
+                    <p>Modern + mobile: 45KB WebP</p>
+                    <p>Modern + desktop: 120KB WebP</p>
+                    <p>Old browsers: Get JPEG</p>
+                </div>
+            </div>
+        </div>
+
+        <h2>Browser Support</h2>
+        <table class="support-table">
+            <thead>
+                <tr>
+                    <th>Browser</th>
+                    <th>WebP Support</th>
+                    <th>What Happens</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Chrome (all versions)</td>
+                    <td class="supported">✅ Full Support</td>
+                    <td>Gets WebP (smallest files)</td>
+                </tr>
+                <tr>
+                    <td>Firefox (v65+)</td>
+                    <td class="supported">✅ Full Support</td>
+                    <td>Gets WebP (smallest files)</td>
+                </tr>
+                <tr>
+                    <td>Safari (v14+, 2020)</td>
+                    <td class="supported">✅ Full Support</td>
+                    <td>Gets WebP (smallest files)</td>
+                </tr>
+                <tr>
+                    <td>Edge (all versions)</td>
+                    <td class="supported">✅ Full Support</td>
+                    <td>Gets WebP (smallest files)</td>
+                </tr>
+                <tr>
+                    <td>Safari (v13 and older)</td>
+                    <td class="not-supported">❌ No Support</td>
+                    <td>Falls back to JPEG (still works!)</td>
+                </tr>
+                <tr>
+                    <td>IE 11</td>
+                    <td class="not-supported">❌ No Support</td>
+                    <td>Falls back to JPEG (still works!)</td>
+                </tr>
+            </tbody>
+        </table>
+        <p style="margin-top: 1rem;"><strong>Bottom Line:</strong> ~95% of users get faster WebP, rest get JPEG fallback. Everyone wins!</p>
+
+        <h2>How to Convert Images to WebP</h2>
+        <div class="info-box">
+            <h3>Option 1: Online Tools (Easiest)</h3>
+            <ul style="margin-left: 2rem;">
+                <li><strong>Squoosh.app</strong> - Google's free converter (works offline too!)</li>
+                <li><strong>CloudConvert.com</strong> - Batch convert multiple images</li>
+                <li><strong>TinyPNG.com</strong> - Also supports WebP output</li>
+            </ul>
+
+            <h3 style="margin-top: 1.5rem;">Option 2: Command Line (For Many Images)</h3>
+            <div class="code-block"># Install cwebp tool (one time)
+# Mac: brew install webp
+# Ubuntu: sudo apt install webp
+
+# Convert single image
+cwebp -q 80 input.jpg -o output.webp
+
+# Convert all JPEGs in folder
+for file in *.jpg; do
+  cwebp -q 80 "$file" -o "${file%.jpg}.webp"
+done
+
+# -q 80 = quality 80% (good balance of size vs quality)
+# Lower number = smaller file, lower quality
+# Higher number = larger file, better quality</div>
+        </div>
+
+        <div class="info-box">
+            <h2>✅ Best Practices Summary</h2>
+            <ul style="margin-left: 2rem;">
+                <li><strong>Always provide JPEG fallback</strong> using <code>&lt;picture&gt;</code> element</li>
+                <li><strong>Use 75-85% quality</strong> for WebP (looks great, much smaller)</li>
+                <li><strong>Keep JPEG version</strong> for old browsers and as backup</li>
+                <li><strong>Still compress both formats</strong> - WebP AND JPEG should be optimized</li>
+                <li><strong>Add width/height</strong> to prevent layout shift</li>
+                <li><strong>Use loading="lazy"</strong> for below-fold images</li>
+            </ul>
+        </div>
+
+        <h2>Real-World Impact: Restaurant Menu Example</h2>
+        <table class="support-table">
+            <thead>
+                <tr>
+                    <th>Scenario</th>
+                    <th>Without WebP (JPEG only)</th>
+                    <th>With WebP + Fallback</th>
+                    <th>Improvement</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Total menu images</td>
+                    <td>15 images</td>
+                    <td>15 images</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td>Average file size</td>
+                    <td>180 KB per image</td>
+                    <td>120 KB per image (WebP)</td>
+                    <td>33% smaller</td>
+                </tr>
+                <tr>
+                    <td>Total page size</td>
+                    <td>2.7 MB</td>
+                    <td>1.8 MB</td>
+                    <td>900 KB saved!</td>
+                </tr>
+                <tr>
+                    <td>Load time (4G)</td>
+                    <td>5.2 seconds</td>
+                    <td>3.4 seconds</td>
+                    <td>1.8 sec faster</td>
+                </tr>
+                <tr>
+                    <td>Old browsers</td>
+                    <td>Works fine</td>
+                    <td>Falls back to JPEG - works fine</td>
+                    <td>✅ Everyone supported</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!--
+    TEACHING NOTES:
+    =============
+
+    WEBP EXPLAINED SIMPLY:
+
+    What: Modern image format that makes files smaller without losing quality
+    Why: Faster websites, less bandwidth, better user experience
+    When: Use for all photos on websites (with JPEG fallback)
+    How: Convert using online tools, serve with <picture> element
+
+    REAL-WORLD ANALOGY:
+    WebP is like MP3 for music:
+    - Original: WAV files (huge, perfect quality)
+    - Compressed: MP3 files (much smaller, sounds same to most people)
+    - WebP: Like MP3 for images (much smaller, looks same)
+
+    PICTURE ELEMENT EXPLAINED:
+
+    <picture> = container for multiple image options
+    <source> = option for modern browsers
+    <img> = fallback for old browsers + holds alt text and dimensions
+
+    Think of it like a restaurant menu:
+    - <picture> = the menu
+    - <source> = "Today's special" (best option if available)
+    - <img> = Regular menu items (always available as backup)
+
+    CONVERSION WORKFLOW:
+    1. Start with high-quality original image
+    2. Resize to needed dimensions (e.g., 800px wide)
+    3. Create JPEG version (compress to 70-80% quality)
+    4. Create WebP version (compress to 75-85% quality)
+    5. Use <picture> element with both formats
+    6. Modern browsers get WebP, old get JPEG
+    7. Everyone sees the image!
+
+    WHY THIS MATTERS:
+    - 33% smaller files = faster loading
+    - Works in 95%+ of browsers
+    - Fallback ensures it works everywhere
+    - No downside, only benefits!
+
+    COMMON MISTAKES:
+    ❌ Using WebP without JPEG fallback (breaks on old Safari/IE)
+    ❌ Not compressing WebP (still need to optimize!)
+    ❌ Converting already-compressed JPEGs (start with originals)
+    ❌ Using 100% quality (defeats the purpose)
+
+    ✅ Always use <picture> element for fallback
+    ✅ Compress both WebP and JPEG versions
+    ✅ Start with high-quality originals
+    ✅ Use 75-85% quality for WebP
+
+    TESTING:
+    1. Chrome DevTools → Network tab
+    2. Look at "Type" column for images
+    3. Should say "webp" for modern browsers
+    4. Test in old Safari to verify JPEG fallback works
+    5. Compare file sizes (WebP should be 25-35% smaller)
+    -->
+</body>
+</html>

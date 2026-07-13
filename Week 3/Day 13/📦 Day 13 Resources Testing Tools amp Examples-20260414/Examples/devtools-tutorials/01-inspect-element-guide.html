@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevTools: Inspect Element Tutorial</title>
+    <!--
+        PURPOSE: Learn how to use the Inspect Element feature in browser DevTools
+        PRACTICE: Follow the step-by-step instructions to inspect elements and modify CSS
+    -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f0f0f0;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .instructions {
+            background-color: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 4px;
+        }
+
+        .instructions h2 {
+            color: #1976D2;
+            margin-bottom: 1rem;
+        }
+
+        .instructions ol {
+            margin-left: 2rem;
+        }
+
+        .instructions li {
+            margin: 1rem 0;
+            padding-left: 0.5rem;
+        }
+
+        .practice-section {
+            background-color: #fff9e6;
+            border: 2px solid #FFC107;
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .practice-section h3 {
+            color: #F57C00;
+            margin-bottom: 1rem;
+        }
+
+        /* ELEMENTS TO PRACTICE INSPECTING */
+
+        .nav-bar {
+            background-color: #333;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        .nav-bar ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-bar a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-bar a:hover {
+            background-color: #555;
+        }
+
+        .demo-box {
+            background-color: #4CAF50;
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .button-primary {
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin: 1rem 0.5rem;
+        }
+
+        .button-primary:hover {
+            background-color: #1976D2;
+            transform: scale(1.05);
+        }
+
+        .button-secondary {
+            background-color: #FF9800;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin: 1rem 0.5rem;
+        }
+
+        .button-secondary:hover {
+            background-color: #F57C00;
+            transform: scale(1.05);
+        }
+
+        .card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .card h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: #666;
+        }
+
+        .success-message {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 DevTools Tutorial: Inspect Element</h1>
+
+        <!-- INTRODUCTION -->
+        <div class="instructions">
+            <h2>What You'll Learn:</h2>
+            <p>By the end of this tutorial, you'll know how to:</p>
+            <ul style="list-style-type: none; margin-left: 0;">
+                <li>✅ Open DevTools in any browser</li>
+                <li>✅ Right-click and inspect specific elements</li>
+                <li>✅ Navigate the Elements/Inspector panel</li>
+                <li>✅ View and understand the CSS Styles panel</li>
+                <li>✅ Temporarily modify CSS in DevTools</li>
+                <li>✅ Identify which CSS rules are applied to elements</li>
+            </ul>
+        </div>
+
+        <!-- STEP 1 -->
+        <div class="practice-section">
+            <h3>Step 1: Open DevTools</h3>
+            <p><strong>Choose your method:</strong></p>
+            <ol>
+                <li><strong>Keyboard Shortcut (Recommended):</strong>
+                    <ul>
+                        <li>Windows/Linux: Press <kbd>F12</kbd> or <kbd>Ctrl + Shift + I</kbd></li>
+                        <li>Mac: Press <kbd>Cmd + Option + I</kbd></li>
+                    </ul>
+                </li>
+                <li><strong>Right-Click Menu:</strong>
+                    <ul>
+                        <li>Right-click anywhere on this page</li>
+                        <li>Select "Inspect" or "Inspect Element"</li>
+                    </ul>
+                </li>
+                <li><strong>Browser Menu:</strong>
+                    <ul>
+                        <li>Chrome: Menu → More Tools → Developer Tools</li>
+                        <li>Firefox: Menu → More Tools → Web Developer Tools</li>
+                        <li>Safari: Develop → Show Web Inspector (must enable in Preferences first)</li>
+                    </ul>
+                </li>
+            </ol>
+            <div class="success-message">
+                ✅ <strong>Success Check:</strong> You should see a panel open at the bottom or side of your browser window with multiple tabs (Elements, Console, Network, etc.)
+            </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="practice-section">
+            <h3>Step 2: Inspect This Navigation Bar</h3>
+
+            <nav class="nav-bar">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <p><strong>Practice Instructions:</strong></p>
+            <ol>
+                <li>Right-click on the dark gray navigation bar above</li>
+                <li>Select "Inspect" from the menu</li>
+                <li>DevTools should open with the <code>&lt;nav&gt;</code> element highlighted</li>
+                <li>In the Elements panel, you'll see the HTML structure</li>
+                <li>Look at the right side - that's the Styles panel showing CSS</li>
+            </ol>
+
+            <p><strong>What to look for in DevTools:</strong></p>
+            <ul>
+                <li><strong>Elements Panel (left):</strong> Shows <code>&lt;nav class="nav-bar"&gt;</code></li>
+                <li><strong>Styles Panel (right):</strong> Shows <code>.nav-bar { background-color: #333; ... }</code></li>
+                <li>Notice how the nav-bar is highlighted on the page</li>
+            </ul>
+
+            <div class="success-message">
+                ✅ <strong>Success Check:</strong> You see the HTML <code>&lt;nav class="nav-bar"&gt;</code> highlighted in DevTools and CSS rules on the right
+            </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="practice-section">
+            <h3>Step 3: Modify CSS in Real-Time</h3>
+
+            <div class="demo-box">
+                This box is GREEN. Let's change it!
+            </div>
+
+            <p><strong>Practice Instructions:</strong></p>
+            <ol>
+                <li>Right-click on the green box above</li>
+                <li>Select "Inspect"</li>
+                <li>In the Styles panel on the right, find <code>background-color: #4CAF50;</code></li>
+                <li>Click on the color value <code>#4CAF50</code></li>
+                <li>Type a new color: <code>red</code> or <code>#FF0000</code></li>
+                <li>Press Enter</li>
+                <li>Watch the box change color instantly!</li>
+            </ol>
+
+            <p><strong>Experiment with these changes:</strong></p>
+            <ul>
+                <li>Change <code>padding: 2rem;</code> to <code>padding: 4rem;</code> - Box gets bigger!</li>
+                <li>Change <code>border-radius: 8px;</code> to <code>border-radius: 50px;</code> - Rounder corners!</li>
+                <li>Change <code>font-size: 1.2rem;</code> to <code>font-size: 2rem;</code> - Bigger text!</li>
+            </ul>
+
+            <div class="success-message">
+                ✅ <strong>Success Check:</strong> You changed the box color and other properties in DevTools and saw immediate results
+            </div>
+
+            <p><strong>⚠️ Important:</strong> Changes in DevTools are TEMPORARY. Refresh the page and they disappear. To make permanent changes, edit your actual CSS file.</p>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="practice-section">
+            <h3>Step 4: Inspect Button Hover Effects</h3>
+
+            <div style="text-align: center;">
+                <button class="button-primary">Primary Button</button>
+                <button class="button-secondary">Secondary Button</button>
+            </div>
+
+            <p><strong>Practice Instructions:</strong></p>
+            <ol>
+                <li>Right-click on the blue "Primary Button"</li>
+                <li>Select "Inspect"</li>
+                <li>In the Styles panel, find <code>.button-primary</code></li>
+                <li>Look below it - you'll see <code>.button-primary:hover</code></li>
+                <li>This shows CSS that applies when you hover over the button</li>
+            </ol>
+
+            <p><strong>To test hover styles:</strong></p>
+            <ol>
+                <li>In DevTools, click the <strong>:hov</strong> button (near the Styles tab)</li>
+                <li>Check the <code>:hover</code> checkbox</li>
+                <li>The button will show its hover state without you hovering!</li>
+                <li>You can now inspect and modify hover CSS</li>
+            </ol>
+
+            <div class="success-message">
+                ✅ <strong>Success Check:</strong> You forced the hover state and saw hover CSS rules
+            </div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="practice-section">
+            <h3>Step 5: Understand the Styles Panel</h3>
+
+            <div class="card">
+                <h4>Menu Item Card</h4>
+                <p>This card has multiple CSS rules applied to it. Let's explore!</p>
+            </div>
+
+            <p><strong>Practice Instructions:</strong></p>
+            <ol>
+                <li>Right-click on the card above</li>
+                <li>Select "Inspect"</li>
+                <li>Look at the Styles panel - you'll see multiple sections</li>
+            </ol>
+
+            <p><strong>Understanding the Styles Panel:</strong></p>
+            <ul>
+                <li><strong>Top Section</strong>: Shows CSS for the specific class (e.g., <code>.card</code>)</li>
+                <li><strong>Below That</strong>: Shows inherited styles and browser defaults</li>
+                <li><strong>Crossed-Out Properties</strong>: These are overridden by other rules</li>
+                <li><strong>Checkboxes</strong>: Click to temporarily disable a CSS property</li>
+                <li><strong>File Link</strong>: Shows which CSS file the rule comes from</li>
+            </ul>
+
+            <p><strong>Try this:</strong></p>
+            <ol>
+                <li>Find <code>padding: 1.5rem;</code> in the .card styles</li>
+                <li>Click the checkbox next to it to turn it off</li>
+                <li>Watch the card's padding disappear!</li>
+                <li>Click the checkbox again to turn it back on</li>
+            </ol>
+
+            <div class="success-message">
+                ✅ <strong>Success Check:</strong> You toggled CSS properties on/off and saw how they affect the element
+            </div>
+        </div>
+
+        <!-- STEP 6 -->
+        <div class="practice-section">
+            <h3>Step 6: Find Which CSS Rule is Applied</h3>
+
+            <p><strong>Common Problem:</strong> "Why isn't my CSS working? I added the style but nothing changed!"</p>
+
+            <p><strong>Solution:</strong> Use DevTools to see which CSS rules are actually applied.</p>
+
+            <p><strong>Practice:</strong></p>
+            <ol>
+                <li>Right-click on any element on this page</li>
+                <li>Select "Inspect"</li>
+                <li>In the Styles panel, scroll down</li>
+                <li>You'll see EVERY CSS rule that affects this element, in order of specificity</li>
+                <li>Rules at the TOP override rules below them</li>
+            </ol>
+
+            <p><strong>Key Things to Look For:</strong></p>
+            <ul>
+                <li>❌ <strong>Crossed-out properties</strong>: These are overridden by other rules</li>
+                <li>⚠️ <strong>Yellow warning icons</strong>: Invalid value or syntax error</li>
+                <li>🔒 <strong>Grayed-out properties</strong>: Browser doesn't support this property</li>
+                <li>✅ <strong>Normal text</strong>: Property is active and working</li>
+            </ul>
+
+            <div class="success-message">
+                ✅ <strong>Success Check:</strong> You can now diagnose why CSS might not be applying to an element
+            </div>
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="instructions">
+            <h2>🎉 Congratulations! You've mastered Inspect Element!</h2>
+
+            <p><strong>What You Learned:</strong></p>
+            <ul>
+                <li>✅ How to open DevTools (F12, right-click → Inspect)</li>
+                <li>✅ How to inspect specific elements</li>
+                <li>✅ How to read the Elements panel (HTML structure)</li>
+                <li>✅ How to read the Styles panel (CSS rules)</li>
+                <li>✅ How to modify CSS in real-time for testing</li>
+                <li>✅ How to force hover states</li>
+                <li>✅ How to identify which CSS rules are applied</li>
+                <li>✅ How to diagnose CSS problems</li>
+            </ul>
+
+            <p><strong>Next Steps:</strong></p>
+            <p>Now that you know how to inspect elements, you can:</p>
+            <ul>
+                <li>Debug CSS problems on your own website</li>
+                <li>Test CSS changes before editing your actual code</li>
+                <li>Understand why styles aren't applying</li>
+                <li>Learn from other websites by inspecting their CSS</li>
+                <li>Find browser compatibility issues (crossed-out properties)</li>
+            </ul>
+        </div>
+
+        <!-- PRACTICE CHALLENGE -->
+        <div class="practice-section">
+            <h3>🏆 Practice Challenge</h3>
+
+            <p>Test your new DevTools skills:</p>
+
+            <ol>
+                <li>Find a button on this page</li>
+                <li>Inspect it and change its background color to purple</li>
+                <li>Change the padding to make it bigger</li>
+                <li>Find the hover state and change the transform scale to 1.2</li>
+                <li>Toggle properties on and off to see what each one does</li>
+            </ol>
+
+            <p><strong>Remember:</strong> All changes in DevTools are temporary! They'll disappear when you refresh. To make permanent changes, edit your actual CSS file and copy the working code from DevTools.</p>
+        </div>
+    </div>
+
+    <!-- INSTRUCTOR NOTES:
+
+    This tutorial is hands-on and self-paced. Students should work through it independently,
+    using the actual DevTools on their browser while reading instructions.
+
+    COMMON STUDENT ISSUES TO WATCH FOR:
+
+    1. Safari DevTools not opening:
+       - Must enable in Preferences first
+       - Safari → Preferences → Advanced → "Show Develop menu"
+
+    2. Can't find Styles panel:
+       - It's usually on the RIGHT side of Elements panel
+       - In Firefox it's called "Inspector" → Rules panel
+       - May need to expand DevTools window if it's too narrow
+
+    3. Changes not applying:
+       - Make sure they're editing in the Styles panel, not the HTML
+       - Make sure they press Enter after changing a value
+       - Check for typos in CSS values
+
+    4. Confused about crossed-out properties:
+       - Explain: "Crossed out = overridden by another rule with higher priority"
+       - Show cascade/specificity concept briefly
+
+    5. Thinking DevTools changes are permanent:
+       - Emphasize: "DevTools = testing only. Edit actual file for permanent changes."
+       - Demonstrate: Make change in DevTools, refresh page, change is gone
+
+    SUCCESS INDICATORS:
+    - Student can open DevTools without help
+    - Student can right-click and inspect any element
+    - Student can find and modify CSS properties in Styles panel
+    - Student sees changes happen in real-time
+    - Student understands changes are temporary
+
+    This tutorial should take 20-30 minutes to complete.
+    -->
+
+</body>
+</html>

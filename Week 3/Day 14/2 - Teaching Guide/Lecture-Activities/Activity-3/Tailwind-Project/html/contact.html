@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gershon Whitlock - Contact</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Keep global styles if needed -->
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/contact.css" />
+  </head>
+
+  <body class="bg-gradient-to-br from-blue-100 to-indigo-200 min-h-screen">
+    <!-- NAV -->
+    <nav
+      class="flex flex-col md:flex-row justify-center bg-black/80 text-white backdrop-blur-md"
+    >
+      <a class="p-4 hover:bg-blue-300/30 transition" href="index.html">Home</a>
+      <a class="p-4 hover:bg-blue-300/30 transition" href="about.html">About</a>
+      <a class="p-4 hover:bg-blue-300/30 transition" href="project.html"
+        >Projects</a
+      >
+      <a class="p-4 hover:bg-blue-300/30 transition" href="contact.html"
+        >Contact</a
+      >
+      <a class="p-4 hover:bg-blue-300/30 transition" href="menu.html">Menu</a>
+    </nav>
+
+    <!-- HEADER -->
+    <header
+      class="text-center py-12 text-white bg-blue-600/70 backdrop-blur-md shadow-lg"
+    >
+      <h1 class="text-3xl font-bold">Contact Me</h1>
+      <p class="opacity-90">Send me a message and I’ll get back to you soon.</p>
+    </header>
+
+    <!-- FORM -->
+    <main class="flex justify-center p-6">
+      <form
+        action="#"
+        method="post"
+        class="w-full max-w-xl bg-white/40 backdrop-blur-lg p-6 rounded-2xl shadow-xl"
+      >
+        <fieldset class="space-y-4">
+          <legend class="text-xl font-bold mb-2">Contact Information</legend>
+
+          <div>
+            <label class="font-semibold">Full Name:</label>
+            <input
+              type="text"
+              name="fullname"
+              required
+              class="w-full p-3 mt-1 rounded-lg border border-gray-300"
+            />
+          </div>
+
+          <div>
+            <label class="font-semibold">Email Address:</label>
+            <input
+              type="email"
+              name="email"
+              required
+              class="w-full p-3 mt-1 rounded-lg border border-gray-300"
+            />
+          </div>
+
+          <div>
+            <label class="font-semibold">Phone Number:</label>
+            <input
+              type="tel"
+              name="phone"
+              class="w-full p-3 mt-1 rounded-lg border border-gray-300"
+            />
+          </div>
+
+          <div>
+            <label class="font-semibold">Subject:</label>
+            <select
+              name="subject"
+              class="w-full p-3 mt-1 rounded-lg border border-gray-300"
+            >
+              <option>General Question</option>
+              <option>Project Inquiry</option>
+              <option>Website Feedback</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="font-semibold">Message:</label>
+            <textarea
+              rows="5"
+              name="message"
+              required
+              class="w-full p-3 mt-1 rounded-lg border border-gray-300"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition w-full"
+          >
+            Send Message
+          </button>
+        </fieldset>
+      </form>
+    </main>
+
+    <!-- FOOTER -->
+    <footer
+      class="text-center p-6 bg-black/80 text-white backdrop-blur-md mt-10"
+    >
+      © 2026 Gershon Whitlock. All rights reserved.
+    </footer>
+  </body>
+</html>

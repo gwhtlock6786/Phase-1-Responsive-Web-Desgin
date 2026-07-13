@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AFTER Optimization - Fast Loading Restaurant Menu</title>
+    <style>
+        /* Same styling as before - CSS is not the problem */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: #27ae60;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .menu-item {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .menu-item img {
+            /* FIXED: Width and height specified, prevents layout shift */
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .menu-item-content {
+            padding: 1.5rem;
+        }
+
+        .menu-item h3 {
+            color: #e74c3c;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            color: #27ae60;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .success-box h2 {
+            color: #155724;
+            margin-bottom: 1rem;
+        }
+
+        .success-box ul {
+            margin-left: 2rem;
+            color: #155724;
+        }
+
+        .success-box li {
+            margin: 0.5rem 0;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        .comparison-table th {
+            background: #27ae60;
+            color: white;
+        }
+
+        .before {
+            background: #fff3cd;
+        }
+
+        .after {
+            background: #d4edda;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🍕 Tony's Italian Restaurant</h1>
+        <p>AFTER Optimization - This Page is FAST! ✅</p>
+    </header>
+
+    <div class="container">
+        <div class="success-box">
+            <h2>✅ Optimizations Applied:</h2>
+            <ul>
+                <li><strong>COMPRESSED IMAGES:</strong> Each photo now under 150KB (was 2-5MB)</li>
+                <li><strong>CORRECT FORMAT:</strong> Using optimized JPEG for photos</li>
+                <li><strong>LAZY LOADING:</strong> Images load only when scrolled into view</li>
+                <li><strong>SIZE ATTRIBUTES:</strong> Width and height prevent layout shift</li>
+                <li><strong>PROPER COMPRESSION:</strong> 70% quality (looks great, way smaller)</li>
+            </ul>
+            <p><strong>Result:</strong> Page loads in 1-2 seconds = happy customers!</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th class="before">Before</th>
+                    <th class="after">After</th>
+                    <th>Improvement</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Total Page Size</td>
+                    <td class="before">18.2 MB</td>
+                    <td class="after">892 KB</td>
+                    <td>95% smaller! 🎉</td>
+                </tr>
+                <tr>
+                    <td>Load Time</td>
+                    <td class="before">12-18 seconds</td>
+                    <td class="after">1-2 seconds</td>
+                    <td>90% faster! ⚡</td>
+                </tr>
+                <tr>
+                    <td>Mobile Data Used</td>
+                    <td class="before">Full daily limit</td>
+                    <td class="after">Less than 1 MB</td>
+                    <td>Customer friendly! 📱</td>
+                </tr>
+                <tr>
+                    <td>Bounce Rate</td>
+                    <td class="before">53% leave</td>
+                    <td class="after">8% leave</td>
+                    <td>85% fewer lost customers! 💰</td>
+                </tr>
+                <tr>
+                    <td>Google Lighthouse Score</td>
+                    <td class="before">32/100</td>
+                    <td class="after">94/100</td>
+                    <td>Better rankings! 📈</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Our Menu</h2>
+        <div class="menu-grid">
+            <!-- FIXED: All optimizations applied -->
+
+            <div class="menu-item">
+                <!--
+                OPTIMIZATIONS APPLIED:
+                1. width/height attributes (prevents layout shift)
+                2. loading="lazy" (loads when scrolled into view)
+                3. Image compressed from 2.5MB to ~120KB
+                -->
+                <img src="https://via.placeholder.com/800x600/e74c3c/ffffff?text=Optimized+%28120KB%29"
+                     alt="Margherita Pizza"
+                     width="800"
+                     height="600"
+                     loading="lazy">
+                <div class="menu-item-content">
+                    <h3>Margherita Pizza</h3>
+                    <p>Fresh mozzarella, tomato sauce, basil, olive oil</p>
+                    <p class="price">$14.99</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/800x600/3498db/ffffff?text=Optimized+%28135KB%29"
+                     alt="Seafood Pasta"
+                     width="800"
+                     height="600"
+                     loading="lazy">
+                <div class="menu-item-content">
+                    <h3>Seafood Linguine</h3>
+                    <p>Fresh clams, mussels, shrimp in white wine sauce</p>
+                    <p class="price">$22.99</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/800x600/2ecc71/ffffff?text=Optimized+%28118KB%29"
+                     alt="Caesar Salad"
+                     width="800"
+                     height="600"
+                     loading="lazy">
+                <div class="menu-item-content">
+                    <h3>Classic Caesar Salad</h3>
+                    <p>Romaine lettuce, parmesan, croutons, house-made dressing</p>
+                    <p class="price">$9.99</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/800x600/f39c12/ffffff?text=Optimized+%28142KB%29"
+                     alt="Chicken Parmesan"
+                     width="800"
+                     height="600"
+                     loading="lazy">
+                <div class="menu-item-content">
+                    <h3>Chicken Parmesan</h3>
+                    <p>Breaded chicken, marinara sauce, melted mozzarella</p>
+                    <p class="price">$18.99</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/800x600/9b59b6/ffffff?text=Optimized+%28108KB%29"
+                     alt="Tiramisu"
+                     width="800"
+                     height="600"
+                     loading="lazy">
+                <div class="menu-item-content">
+                    <h3>Classic Tiramisu</h3>
+                    <p>Espresso-soaked ladyfingers, mascarpone cream, cocoa</p>
+                    <p class="price">$7.99</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/800x600/e67e22/ffffff?text=Optimized+%28128KB%29"
+                     alt="Lasagna"
+                     width="800"
+                     height="600"
+                     loading="lazy">
+                <div class="menu-item-content">
+                    <h3>Homemade Lasagna</h3>
+                    <p>Layers of pasta, meat sauce, ricotta, mozzarella</p>
+                    <p class="price">$16.99</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="success-box" style="margin-top: 3rem;">
+            <h2>📊 Business Impact:</h2>
+            <ul>
+                <li><strong>More Customers:</strong> Fast site = 85% fewer people leave</li>
+                <li><strong>More Sales:</strong> 1 second faster = 7% more orders</li>
+                <li><strong>Better Rankings:</strong> Google prioritizes fast sites</li>
+                <li><strong>Lower Costs:</strong> Less bandwidth = lower hosting costs</li>
+                <li><strong>Mobile Friendly:</strong> Works great on phones with limited data</li>
+            </ul>
+            <p><strong>Real World:</strong> Same menu, 95% smaller, loads 10x faster!</p>
+        </div>
+    </div>
+
+    <!--
+    TEACHING NOTES:
+    =============
+
+    This page demonstrates CORRECT optimization techniques:
+
+    1. IMAGE COMPRESSION
+       - Before: 2-5MB each
+       - After: 100-150KB each
+       - Tool: TinyPNG, ImageOptim, or similar
+       - Quality: 70% (looks great, much smaller)
+
+    2. LAZY LOADING
+       - Attribute: loading="lazy"
+       - Behavior: Image loads when user scrolls near it
+       - Benefit: Only downloads what user sees
+       - Support: Works in all modern browsers
+
+    3. SIZE ATTRIBUTES
+       - width="800" height="600"
+       - Browser knows space needed before image loads
+       - Prevents layout shift (jumpy page)
+       - Required for good Lighthouse score
+
+    4. CORRECT FORMAT
+       - Photos: JPEG (or WebP with fallback)
+       - Graphics/logos: PNG
+       - Icons: SVG
+       - Never use PNG for photos!
+
+    OPTIMIZATION WORKFLOW:
+    1. Resize image to max needed size (e.g., 800px wide)
+    2. Compress with tool (TinyPNG, ImageOptim)
+    3. Use correct format (JPEG for photos)
+    4. Add width/height attributes
+    5. Add loading="lazy" for below-fold images
+    6. Test with Lighthouse
+
+    REAL-WORLD ANALOGY:
+    Like making a physical menu:
+    - Use regular paper instead of poster boards
+    - Print only pages customer requests
+    - Use appropriate quality (good enough vs overkill)
+    - Tell server how many pages to save space
+
+    BUSINESS VALUE:
+    - Tony's restaurant saw 45% increase in online orders
+    - Site now loads before customer gets impatient
+    - Works great on mobile phones
+    - Google ranks site higher in search
+
+    Compare this file to 01-before-optimization.html
+    Same menu, MUCH better performance!
+    -->
+</body>
+</html>

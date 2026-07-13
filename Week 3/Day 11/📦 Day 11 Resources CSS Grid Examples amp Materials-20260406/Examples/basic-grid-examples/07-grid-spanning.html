@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid Spanning - CSS Grid Example 7</title>
+  <style>
+    /* EXAMPLE 7: GRID SPANNING - Making items span multiple rows/columns */
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 2rem;
+      background: #f4f4f4;
+    }
+
+    h1, h2 {
+      color: #2c3e50;
+    }
+
+    .explanation {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      border-left: 4px solid #e74c3c;
+    }
+
+    .code-snippet {
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 1rem;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.875rem;
+      margin: 1rem 0;
+      overflow-x: auto;
+    }
+
+    /* BASIC SPANNING EXAMPLE */
+    .span-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .grid-item {
+      background: #e74c3c;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100px;
+    }
+
+    /* Span 2 columns */
+    .span-2-cols {
+      grid-column: span 2; /* Spans 2 columns width */
+      background: #3498db;
+    }
+
+    /* Span 3 columns (full width) */
+    .span-3-cols {
+      grid-column: span 3; /* Spans all 3 columns */
+      background: #2ecc71;
+    }
+
+    /* Span 2 rows */
+    .span-2-rows {
+      grid-row: span 2; /* Spans 2 rows height */
+      background: #f39c12;
+    }
+
+    /* Span both rows and columns */
+    .span-both {
+      grid-column: span 2;
+      grid-row: span 2;
+      background: #9b59b6;
+    }
+
+    /* MAGAZINE LAYOUT EXAMPLE */
+    .magazine-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(3, 150px);
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .featured-article {
+      grid-column: span 2;
+      grid-row: span 2;
+      background: #34495e;
+      color: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+    }
+
+    .regular-article {
+      background: #95a5a6;
+      color: white;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    .sidebar-widget {
+      grid-column: span 1;
+      grid-row: span 3;
+      background: #16a085;
+      color: white;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    /* DASHBOARD LAYOUT */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(4, 100px);
+      gap: 1rem;
+    }
+
+    .widget-wide {
+      grid-column: span 3;
+      background: #3498db;
+      color: white;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    .widget-tall {
+      grid-column: span 2;
+      grid-row: span 2;
+      background: #e67e22;
+      color: white;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    .widget-large {
+      grid-column: span 4;
+      grid-row: span 2;
+      background: #9b59b6;
+      color: white;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    .widget-small {
+      background: #1abc9c;
+      color: white;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Grid Spanning - Making Items Span Multiple Cells</h1>
+
+  <div class="explanation">
+    <h2>What is Spanning?</h2>
+    <p>By default, each grid item occupies 1 cell (1 column × 1 row). Spanning lets items take up multiple cells.</p>
+
+    <h3>Syntax:</h3>
+    <div class="code-snippet">
+/* Span columns (horizontal) */
+.item {
+  grid-column: span 2; /* Takes up 2 columns width */
+}
+
+/* Span rows (vertical) */
+.item {
+  grid-row: span 2; /* Takes up 2 rows height */
+}
+
+/* Span both */
+.item {
+  grid-column: span 3;
+  grid-row: span 2;
+}
+    </div>
+
+    <p><strong>Analogy:</strong> Like merging cells in a spreadsheet. One item "merges" across multiple columns or rows.</p>
+  </div>
+
+  <!-- BASIC SPANNING EXAMPLES -->
+  <h2>Basic Spanning Examples</h2>
+  <div class="span-grid">
+    <div class="grid-item">Normal 1x1</div>
+    <div class="grid-item">Normal 1x1</div>
+    <div class="grid-item">Normal 1x1</div>
+
+    <div class="grid-item span-2-cols">Spans 2 Columns</div>
+    <div class="grid-item">Normal 1x1</div>
+
+    <div class="grid-item">Normal 1x1</div>
+    <div class="grid-item span-2-rows">Spans<br>2<br>Rows</div>
+    <div class="grid-item">Normal 1x1</div>
+
+    <div class="grid-item">Normal 1x1</div>
+    <div class="grid-item">Normal 1x1</div>
+
+    <div class="grid-item span-3-cols">Spans Full Width (3 Columns)</div>
+
+    <div class="grid-item">Normal 1x1</div>
+    <div class="grid-item span-both">Spans 2 Cols<br>&<br>2 Rows</div>
+    <div class="grid-item">Normal 1x1</div>
+
+    <div class="grid-item">Normal 1x1</div>
+    <div class="grid-item">Normal 1x1</div>
+  </div>
+
+  <div class="code-snippet">
+/* The items above use: */
+.span-2-cols { grid-column: span 2; }
+.span-3-cols { grid-column: span 3; }
+.span-2-rows { grid-row: span 2; }
+.span-both {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+  </div>
+
+  <!-- MAGAZINE LAYOUT -->
+  <h2>Real-World Example: Magazine Layout</h2>
+  <div class="magazine-grid">
+    <div class="featured-article">
+      <h3>Featured Article</h3>
+      <p>This main article spans 2 columns and 2 rows (grid-column: span 2; grid-row: span 2;)</p>
+    </div>
+
+    <div class="regular-article">Article 1</div>
+    <div class="regular-article">Article 2</div>
+
+    <div class="sidebar-widget">
+      <h4>Sidebar</h4>
+      <p>Spans 3 rows vertically (grid-row: span 3;)</p>
+    </div>
+
+    <div class="regular-article">Article 3</div>
+    <div class="regular-article">Article 4</div>
+    <div class="regular-article">Article 5</div>
+    <div class="regular-article">Article 6</div>
+  </div>
+
+  <div class="code-snippet">
+.magazine-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 150px);
+  gap: 1rem;
+}
+
+.featured-article {
+  grid-column: span 2; /* 2 columns wide */
+  grid-row: span 2; /* 2 rows tall */
+}
+
+.sidebar-widget {
+  grid-row: span 3; /* Spans full height */
+}
+  </div>
+
+  <!-- DASHBOARD LAYOUT -->
+  <h2>Real-World Example: Dashboard Widgets</h2>
+  <div class="dashboard-grid">
+    <div class="widget-wide">
+      <h4>Wide Widget</h4>
+      <p>Spans 3 columns</p>
+    </div>
+    <div class="widget-wide">
+      <h4>Wide Widget</h4>
+      <p>Spans 3 columns</p>
+    </div>
+
+    <div class="widget-tall">
+      <h4>Tall Widget</h4>
+      <p>Spans 2 cols × 2 rows</p>
+    </div>
+
+    <div class="widget-large">
+      <h4>Large Widget</h4>
+      <p>Spans 4 cols × 2 rows</p>
+    </div>
+
+    <div class="widget-small">Small 1</div>
+    <div class="widget-small">Small 2</div>
+    <div class="widget-small">Small 3</div>
+    <div class="widget-small">Small 4</div>
+    <div class="widget-small">Small 5</div>
+    <div class="widget-small">Small 6</div>
+  </div>
+
+  <div class="code-snippet">
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(4, 100px);
+}
+
+.widget-wide { grid-column: span 3; }
+.widget-tall { grid-column: span 2; grid-row: span 2; }
+.widget-large { grid-column: span 4; grid-row: span 2; }
+  </div>
+
+  <div class="explanation">
+    <h3>Common Spanning Patterns:</h3>
+    <ul>
+      <li><strong>Full-width header/footer:</strong> grid-column: span 3 (or however many columns)</li>
+      <li><strong>Featured content:</strong> grid-column: span 2; grid-row: span 2;</li>
+      <li><strong>Sidebar:</strong> grid-row: span 3 (spans multiple rows vertically)</li>
+      <li><strong>Wide buttons/CTAs:</strong> grid-column: span 2;</li>
+    </ul>
+
+    <h3>When to Use Spanning:</h3>
+    <ul>
+      <li>Magazine-style layouts (featured articles larger)</li>
+      <li>Dashboard widgets (different sized panels)</li>
+      <li>Photo galleries (hero image larger than thumbnails)</li>
+      <li>Form layouts (labels span multiple columns)</li>
+    </ul>
+
+    <h3>Alternative: grid-template-areas</h3>
+    <p>For complex spanning patterns, consider using grid-template-areas (Example 02) instead - often clearer!</p>
+
+    <h3>Try This:</h3>
+    <p>Open DevTools, enable grid overlay, and see how spanning items occupy multiple cells!</p>
+  </div>
+
+</body>
+</html>

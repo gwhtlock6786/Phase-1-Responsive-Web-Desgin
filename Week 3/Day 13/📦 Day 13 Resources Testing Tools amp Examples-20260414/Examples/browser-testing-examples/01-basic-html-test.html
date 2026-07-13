@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic HTML Browser Test</title>
+    <!--
+        PURPOSE: Simple HTML page to test basic rendering across browsers
+        USE: Open this file in Chrome, Firefox, and Safari/Edge
+        WHAT TO CHECK:
+        - Does the page load?
+        - Are headings displayed correctly?
+        - Are paragraphs readable?
+        - Do lists display properly?
+        - Are images visible?
+    -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+        }
+
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #555;
+        }
+
+        .info-box {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        ul {
+            background-color: #e9ecef;
+            padding: 20px 40px;
+            border-radius: 5px;
+        }
+
+        li {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bella's Italian Restaurant - About Us</h1>
+
+    <div class="info-box">
+        <h2>Our Story</h2>
+        <p>
+            Welcome to Bella's Italian Restaurant! We've been serving authentic Italian
+            cuisine since 1995. Our family recipes have been passed down for generations,
+            bringing the flavors of Naples directly to your table.
+        </p>
+        <p>
+            Every dish is prepared fresh daily using locally-sourced ingredients and
+            traditional cooking methods. From our handmade pasta to our wood-fired pizzas,
+            we take pride in every meal we serve.
+        </p>
+    </div>
+
+    <div class="info-box">
+        <h2>Why Customers Love Us</h2>
+        <ul>
+            <li><strong>Fresh Ingredients</strong> - We source from local farmers daily</li>
+            <li><strong>Family Recipes</strong> - Authentic Italian cooking passed down through generations</li>
+            <li><strong>Warm Atmosphere</strong> - Feel like you're dining in Italy</li>
+            <li><strong>Experienced Chefs</strong> - Over 30 years of combined culinary expertise</li>
+            <li><strong>Affordable Prices</strong> - High quality without breaking the bank</li>
+        </ul>
+    </div>
+
+    <div class="info-box">
+        <h2>Testing Checklist for This Page</h2>
+        <p><strong>When you open this in different browsers, check:</strong></p>
+        <ol>
+            <li>Does the page background show gray (#f4f4f4)?</li>
+            <li>Is the main heading underlined with a blue border?</li>
+            <li>Are the white info boxes visible with subtle shadows?</li>
+            <li>Does the text have proper spacing (line-height: 1.6)?</li>
+            <li>Are list items properly indented?</li>
+            <li>Does the content center on the page (max-width: 800px)?</li>
+        </ol>
+        <p><em>This is a simple page that should look identical in all browsers. If you see differences, investigate using DevTools!</em></p>
+    </div>
+
+    <!-- INSTRUCTOR NOTE: This is the simplest test page - students should see
+         NO differences across browsers. If they do, it's likely a browser zoom
+         setting or font availability issue, not a compatibility bug. Use this
+         to establish their "baseline" before moving to more complex examples. -->
+
+</body>
+</html>

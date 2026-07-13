@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tailwind Spacing Utilities - Padding and Margin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-3xl font-bold text-gray-800 mb-8 text-center">
+      Tailwind Spacing: Padding and Margin
+    </h1>
+
+    <!--
+      TAILWIND SPACING SCALE
+      =====================
+      Tailwind uses a scale for spacing - not direct pixels:
+      - p-1 = 4px (0.25rem)
+      - p-2 = 8px (0.5rem)
+      - p-3 = 12px (0.75rem)
+      - p-4 = 16px (1rem)    ← Most common
+      - p-5 = 20px (1.25rem)
+      - p-6 = 24px (1.5rem)  ← Also common
+      - p-8 = 32px (2rem)
+      - p-10 = 40px (2.5rem)
+      - p-12 = 48px (3rem)
+      - p-16 = 64px (4rem)
+
+      The scale continues up to p-96 (384px), but you'll use p-4, p-6, and p-8 most often.
+    -->
+
+    <!-- SECTION 1: All-Sides Padding -->
+    <section class="mb-12 bg-white p-6 rounded-lg shadow">
+      <h2 class="text-xl font-semibold text-gray-700 mb-4">
+        All-Sides Padding (p-*)
+      </h2>
+
+      <!-- Example 1: p-4 (16px all sides) -->
+      <div class="mb-4">
+        <p class="text-sm text-gray-600 mb-2">Example: p-4 (16px padding all sides)</p>
+        <div class="bg-blue-100 border-2 border-blue-500">
+          <div class="p-4 bg-blue-500 text-white">
+            I have p-4 padding (16px on all sides)
+          </div>
+        </div>
+      </div>
+
+      <!-- Example 2: p-8 (32px all sides) -->
+      <div class="mb-4">
+        <p class="text-sm text-gray-600 mb-2">Example: p-8 (32px padding all sides)</p>
+        <div class="bg-green-100 border-2 border-green-500">
+          <div class="p-8 bg-green-500 text-white">
+            I have p-8 padding (32px on all sides - notice more space!)
+          </div>
+        </div>
+      </div>
+
+      <!-- Example 3: p-12 (48px all sides) -->
+      <div>
+        <p class="text-sm text-gray-600 mb-2">Example: p-12 (48px padding all sides)</p>
+        <div class="bg-purple-100 border-2 border-purple-500">
+          <div class="p-12 bg-purple-500 text-white">
+            I have p-12 padding (48px on all sides - lots of breathing room!)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Horizontal and Vertical Padding -->
+    <section class="mb-12 bg-white p-6 rounded-lg shadow">
+      <h2 class="text-xl font-semibold text-gray-700 mb-4">
+        Horizontal and Vertical Padding (px-*, py-*)
+      </h2>
+
+      <!-- px = padding left and right (horizontal) -->
+      <div class="mb-4">
+        <p class="text-sm text-gray-600 mb-2">Example: px-6 (horizontal padding - left and right)</p>
+        <div class="bg-red-100 border-2 border-red-500">
+          <div class="px-6 bg-red-500 text-white">
+            I have px-6 (24px padding left and right only)
+          </div>
+        </div>
+      </div>
+
+      <!-- py = padding top and bottom (vertical) -->
+      <div class="mb-4">
+        <p class="text-sm text-gray-600 mb-2">Example: py-6 (vertical padding - top and bottom)</p>
+        <div class="bg-yellow-100 border-2 border-yellow-500">
+          <div class="py-6 bg-yellow-500 text-white">
+            I have py-6 (24px padding top and bottom only)
+          </div>
+        </div>
+      </div>
+
+      <!-- Combined: px and py together -->
+      <div>
+        <p class="text-sm text-gray-600 mb-2">Example: px-8 py-4 (different horizontal and vertical)</p>
+        <div class="bg-teal-100 border-2 border-teal-500">
+          <div class="px-8 py-4 bg-teal-500 text-white">
+            I have px-8 (32px left/right) and py-4 (16px top/bottom)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Individual Side Padding -->
+    <section class="mb-12 bg-white p-6 rounded-lg shadow">
+      <h2 class="text-xl font-semibold text-gray-700 mb-4">
+        Individual Side Padding (pt-*, pr-*, pb-*, pl-*)
+      </h2>
+
+      <!-- pt = padding top -->
+      <div class="mb-4">
+        <p class="text-sm text-gray-600 mb-2">Example: pt-8 (padding top only)</p>
+        <div class="bg-indigo-100 border-2 border-indigo-500">
+          <div class="pt-8 bg-indigo-500 text-white">
+            I have pt-8 (32px padding on top only - notice extra space above me)
+          </div>
+        </div>
+      </div>
+
+      <!-- pb = padding bottom -->
+      <div class="mb-4">
+        <p class="text-sm text-gray-600 mb-2">Example: pb-8 (padding bottom only)</p>
+        <div class="bg-pink-100 border-2 border-pink-500">
+          <div class="pb-8 bg-pink-500 text-white">
+            I have pb-8 (32px padding on bottom only - extra space below me)
+          </div>
+        </div>
+      </div>
+
+      <!-- Combined: different on each side -->
+      <div>
+        <p class="text-sm text-gray-600 mb-2">Example: pt-2 pr-4 pb-6 pl-8 (different on each side)</p>
+        <div class="bg-orange-100 border-2 border-orange-500">
+          <div class="pt-2 pr-4 pb-6 pl-8 bg-orange-500 text-white">
+            I have different padding on each side (2,4,6,8) - creates asymmetric spacing
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Margin Examples -->
+    <section class="mb-12 bg-white p-6 rounded-lg shadow">
+      <h2 class="text-xl font-semibold text-gray-700 mb-4">
+        Margin Works Exactly Like Padding (m-*, mx-*, my-*, mt-*, etc.)
+      </h2>
+
+      <!--
+        MARGIN = Space OUTSIDE the element
+        PADDING = Space INSIDE the element
+
+        Same pattern as padding, just use 'm' instead of 'p':
+        - m-4 = margin all sides
+        - mx-4 = margin left and right
+        - my-4 = margin top and bottom
+        - mt-4 = margin top only
+        - mr-4 = margin right only
+        - mb-4 = margin bottom only
+        - ml-4 = margin left only
+      -->
+
+      <!-- Margin bottom spacing -->
+      <div class="mb-8 bg-blue-500 text-white p-4">
+        I have mb-8 (32px margin below me - notice the space to the next element)
+      </div>
+
+      <div class="mb-4 bg-green-500 text-white p-4">
+        I have mb-4 (16px margin below me - less space)
+      </div>
+
+      <div class="bg-red-500 text-white p-4">
+        I have no margin bottom (elements closer together)
+      </div>
+
+      <!-- Margin auto for centering -->
+      <div class="mt-8">
+        <p class="text-sm text-gray-600 mb-2">Example: mx-auto (centers element horizontally)</p>
+        <div class="w-64 mx-auto bg-purple-500 text-white p-4 text-center">
+          I have mx-auto which centers me in the container
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Restaurant Menu Example -->
+    <section class="bg-white p-6 rounded-lg shadow">
+      <h2 class="text-xl font-semibold text-gray-700 mb-4">
+        Real-World Example: Restaurant Menu Item
+      </h2>
+
+      <!--
+        Notice how padding and margin create the visual structure:
+        - Card has p-6 (padding inside)
+        - Title has mb-2 (margin below to separate from description)
+        - Description has mb-4 (margin below to separate from price)
+        - Button has px and py for internal spacing
+      -->
+      <div class="border-2 border-gray-200 rounded-lg p-6 max-w-md mx-auto">
+        <h3 class="text-2xl font-bold text-gray-800 mb-2">
+          Grilled Salmon
+        </h3>
+        <p class="text-gray-600 mb-4">
+          Fresh Atlantic salmon grilled to perfection, served with seasonal
+          vegetables and lemon butter sauce.
+        </p>
+        <div class="flex items-center justify-between">
+          <span class="text-3xl font-bold text-green-600">$24.99</span>
+          <button class="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors font-semibold">
+            Order Now
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-6 p-4 bg-gray-50 rounded border border-gray-300">
+        <h4 class="font-semibold text-gray-700 mb-2">Spacing Used:</h4>
+        <ul class="text-sm text-gray-600 space-y-1">
+          <li>• Card: <code class="bg-gray-200 px-2 py-1 rounded">p-6</code> (padding inside card)</li>
+          <li>• Title: <code class="bg-gray-200 px-2 py-1 rounded">mb-2</code> (margin below title)</li>
+          <li>• Description: <code class="bg-gray-200 px-2 py-1 rounded">mb-4</code> (margin below description)</li>
+          <li>• Button: <code class="bg-gray-200 px-2 py-1 rounded">px-6 py-3</code> (padding inside button)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PRACTICE TIPS -->
+    <div class="mt-8 p-6 bg-blue-50 border-l-4 border-blue-500 rounded">
+      <h3 class="text-lg font-bold text-blue-800 mb-3">Practice Tips:</h3>
+      <ul class="space-y-2 text-blue-700">
+        <li><strong>Experiment:</strong> Change the spacing values (try p-2, p-6, p-10) and see the differences</li>
+        <li><strong>Use the scale:</strong> Stick to p-2, p-4, p-6, p-8, p-12 for consistency (don't use random values)</li>
+        <li><strong>Mobile-first:</strong> Start with base spacing, then add responsive spacing (sm:p-8, lg:p-12) later</li>
+        <li><strong>Ask AI:</strong> "What Tailwind class adds 20px padding on all sides?" (Answer: p-5)</li>
+      </ul>
+    </div>
+
+  </div>
+
+</body>
+</html>

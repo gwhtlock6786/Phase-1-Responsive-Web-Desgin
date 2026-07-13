@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tailwind Navigation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-800 p-8 text-center">Tailwind Navigation Bars</h1>
+  </div>
+
+  <!-- Simple Navigation -->
+  <nav class="bg-white shadow-md p-4 mb-8">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <div class="text-2xl font-bold text-blue-600">MyRestaurant</div>
+      <div class="flex gap-6">
+        <a href="#" class="text-gray-700 hover:text-blue-600">Home</a>
+        <a href="#" class="text-gray-700 hover:text-blue-600">Menu</a>
+        <a href="#" class="text-gray-700 hover:text-blue-600">About</a>
+        <a href="#" class="text-gray-700 hover:text-blue-600">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dark Navigation with Button -->
+  <nav class="bg-gray-800 text-white p-4 mb-8">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <div class="text-2xl font-bold">The Daily Grill</div>
+      <div class="flex items-center gap-6">
+        <a href="#" class="hover:text-gray-300">Home</a>
+        <a href="#" class="hover:text-gray-300">Menu</a>
+        <a href="#" class="hover:text-gray-300">Reservations</a>
+        <a href="#" class="hover:text-gray-300">Contact</a>
+        <button class="px-4 py-2 bg-blue-500 rounded hover:bg-blue-600">Order Online</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Colored Navigation -->
+  <nav class="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-4 mb-8">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="text-2xl font-bold">Bella Italia</div>
+      <div class="flex gap-6 text-sm md:text-base">
+        <a href="#" class="hover:text-blue-200">Home</a>
+        <a href="#" class="hover:text-blue-200">Menu</a>
+        <a href="#" class="hover:text-blue-200">Catering</a>
+        <a href="#" class="hover:text-blue-200">Events</a>
+        <a href="#" class="hover:text-blue-200">Contact</a>
+      </div>
+    </div>
+  </nav>
+</body>
+</html>

@@ -1,0 +1,235 @@
+/* ==========================================
+   GLOBAL STYLES
+   These styles affect the entire webpage
+========================================== */
+
+body {
+  /* Remove the browser's default margin */
+  margin: 0;
+
+  /* Set the default font */
+  font-family: Arial, sans-serif;
+
+  /* Light background color */
+  background-color: #f4f4f4;
+
+  /* Default text color */
+  color: #333;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+header {
+  /* Use Flexbox */
+  display: flex;
+
+  /* Space the logo and navigation apart */
+  justify-content: space-between;
+
+  /* Vertically center the items */
+  align-items: center;
+
+  /* Add spacing inside the header */
+  padding: 20px 40px;
+
+  /* Dark background */
+  background-color: #222;
+
+  /* White text */
+  color: white;
+}
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+nav {
+  display: flex;
+
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+
+  text-decoration: none;
+
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #4fc3f7;
+}
+
+/* ==========================================
+   HERO SECTION
+========================================== */
+
+.hero {
+  background: linear-gradient(to right, #0077cc, #00b4d8);
+
+  color: white;
+
+  text-align: center;
+
+  padding: 80px 20px;
+}
+
+.hero h1 {
+  font-size: 48px;
+
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 20px;
+
+  max-width: 700px;
+
+  margin: auto;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+button {
+  margin-top: 30px;
+
+  padding: 12px 30px;
+
+  border: none;
+
+  border-radius: 5px;
+
+  background-color: white;
+
+  color: #0077cc;
+
+  font-size: 16px;
+
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #eeeeee;
+}
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+main {
+  max-width: 1200px;
+
+  margin: auto;
+
+  padding: 40px 20px;
+}
+
+/* ==========================================
+   ALL SECTIONS
+========================================== */
+
+section {
+  margin-bottom: 50px;
+}
+
+/* ==========================================
+   FEATURE CARDS
+========================================== */
+
+.card-container {
+  display: flex;
+
+  justify-content: center;
+
+  gap: 25px;
+
+  flex-wrap: wrap;
+}
+
+.card {
+  background-color: white;
+
+  width: 300px;
+
+  padding: 25px;
+
+  border-radius: 10px;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+
+  text-align: center;
+
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+/* ==========================================
+   CALL TO ACTION
+========================================== */
+
+.cta {
+  text-align: center;
+
+  background-color: #0077cc;
+
+  color: white;
+
+  padding: 50px;
+
+  border-radius: 10px;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+  background-color: #222;
+
+  color: white;
+
+  text-align: center;
+
+  padding: 25px;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   Changes the layout on tablets and phones
+========================================== */
+
+@media (max-width: 768px) {
+  /* Stack the header items vertically */
+  header {
+    flex-direction: column;
+
+    text-align: center;
+  }
+
+  /* Stack the navigation links */
+  nav {
+    flex-direction: column;
+
+    margin-top: 20px;
+  }
+
+  /* Reduce the hero heading size */
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  /* Stack the feature cards */
+  .card-container {
+    flex-direction: column;
+
+    align-items: center;
+  }
+}

@@ -1,0 +1,80 @@
+MIT License
+
+Copyright (c) 2025 Alex Johnson
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## What This License Means
+
+This project is open source under the MIT License, one of the most permissive licenses available.
+
+### You Are Free To:
+- ✓ Use this code for personal projects
+- ✓ Use this code for commercial projects
+- ✓ Modify the code however you want
+- ✓ Distribute the code
+- ✓ Sublicense the code
+
+### You Must:
+- Include the copyright notice and license in your project
+- Acknowledge that the original author is Alex Johnson
+
+### You Cannot:
+- Hold the author liable for any issues arising from use
+- Use the author's name to endorse your derivative work
+
+### Recommended Attribution
+
+If you use significant portions of this code, please give credit:
+"Portfolio template based on work by Alex Johnson (github.com/alexjohnson)"
+
+---
+
+## Additional Notes for Students
+
+If you're a fellow student learning web development:
+
+**Feel free to:**
+- Study this code to learn HTML/CSS/Tailwind patterns
+- Use portions as learning examples
+- Adapt the structure for your own portfolio
+
+**Please don't:**
+- Copy this entire portfolio and claim it as your own work
+- Submit this as your own project for class assignments
+- Remove the attribution without creating something substantially different
+
+**Better approach:**
+- Learn from the structure and patterns
+- Build your own portfolio with your own content
+- Add your own personality and unique features
+- Show what YOU learned, not what I built
+
+Learning is about understanding, not copying. Use this as a reference, not a template to clone.
+
+Good luck with your web development journey! 🚀
+
+---
+
+Alex Johnson
+Web Developer
+alex.johnson@email.com
+github.com/alexjohnson

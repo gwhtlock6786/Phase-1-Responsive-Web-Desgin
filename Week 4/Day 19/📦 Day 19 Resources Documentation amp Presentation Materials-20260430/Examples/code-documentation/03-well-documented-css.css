@@ -1,0 +1,406 @@
+/*
+  ===================================================
+  PORTFOLIO STYLES - SARAH MARTINEZ
+  ===================================================
+  Custom CSS for portfolio enhancements beyond Tailwind.
+  Uses CSS Grid and Flexbox for responsive layouts.
+
+  Browser Support: Modern browsers (Chrome, Firefox, Safari, Edge)
+  Last Updated: January 2025
+  ===================================================
+*/
+
+
+/*
+  ===================================================
+  CUSTOM PROPERTIES (CSS VARIABLES)
+  ===================================================
+  Defining reusable values for consistency.
+  Makes it easy to update colors and spacing site-wide.
+*/
+
+:root {
+  /* Brand Colors */
+  --color-primary: #2563eb;      /* Blue-600 - matches Tailwind */
+  --color-secondary: #7c3aed;    /* Purple-600 - matches Tailwind */
+  --color-accent: #10b981;       /* Green-500 for success states */
+
+  /* Neutral Colors */
+  --color-text-primary: #1f2937;    /* Gray-800 for body text */
+  --color-text-secondary: #6b7280;  /* Gray-500 for muted text */
+  --color-background: #f9fafb;      /* Gray-50 for page background */
+
+  /* Spacing System */
+  --spacing-xs: 0.5rem;   /* 8px */
+  --spacing-sm: 1rem;     /* 16px */
+  --spacing-md: 1.5rem;   /* 24px */
+  --spacing-lg: 2rem;     /* 32px */
+  --spacing-xl: 3rem;     /* 48px */
+
+  /* Typography */
+  --font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Courier New', monospace;
+
+  /* Transitions */
+  --transition-fast: 150ms ease-in-out;
+  --transition-normal: 300ms ease-in-out;
+  --transition-slow: 500ms ease-in-out;
+}
+
+
+/*
+  ===================================================
+  SMOOTH SCROLLING
+  ===================================================
+  Makes anchor link navigation smooth instead of instant jump.
+  Improves UX when clicking navigation links.
+*/
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+/*
+  ===================================================
+  NAVIGATION ENHANCEMENTS
+  ===================================================
+  Additional styling for sticky navigation bar.
+  Adds subtle backdrop blur for modern glass effect.
+*/
+
+header {
+  /* NOTE: Backdrop blur may not work in all browsers */
+  /* Falls back gracefully to solid background */
+  backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+/* Underline effect on hover */
+nav a {
+  position: relative;
+  transition: color var(--transition-fast);
+}
+
+/* Animated underline that grows from center */
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-primary);
+  transition: width var(--transition-normal), left var(--transition-normal);
+}
+
+nav a:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+
+/*
+  ===================================================
+  PROJECT CARD HOVER EFFECTS
+  ===================================================
+  Enhances project cards with lift effect on hover.
+  Creates engaging interaction without overwhelming user.
+*/
+
+.project-card {
+  transition: transform var(--transition-normal),
+              box-shadow var(--transition-normal);
+}
+
+/* Subtle lift effect - not too much to avoid motion sickness */
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+              0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Darken image slightly on hover to draw attention to text */
+.project-card:hover img {
+  opacity: 0.9;
+  transition: opacity var(--transition-normal);
+}
+
+
+/*
+  ===================================================
+  SKILL BADGE ANIMATIONS
+  ===================================================
+  Adds subtle pulse animation to skill tags.
+  Draws attention to technical competencies.
+*/
+
+.skill-badge {
+  display: inline-block;
+  transition: background-color var(--transition-fast),
+              transform var(--transition-fast);
+}
+
+/* Slight scale on hover for interactive feel */
+.skill-badge:hover {
+  transform: scale(1.05);
+  background-color: var(--color-primary);
+  color: white;
+}
+
+
+/*
+  ===================================================
+  FORM ENHANCEMENTS
+  ===================================================
+  Improves form usability with better focus states.
+  Makes it clear which field user is currently filling out.
+*/
+
+/* Custom focus ring - more subtle than browser default */
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); /* Blue glow */
+  transition: border-color var(--transition-fast),
+              box-shadow var(--transition-fast);
+}
+
+/* Floating label effect when input has content */
+/* NOTE: Requires JavaScript to add 'has-content' class */
+.form-group.has-content label {
+  font-size: 0.875rem;
+  transform: translateY(-1.5rem);
+  color: var(--color-primary);
+}
+
+
+/*
+  ===================================================
+  BUTTON STYLES
+  ===================================================
+  Enhanced button interactions beyond Tailwind defaults.
+  Provides better tactile feedback for clicks.
+*/
+
+.btn-primary {
+  position: relative;
+  overflow: hidden; /* Hides ripple effect overflow */
+  transition: background-color var(--transition-fast),
+              transform var(--transition-fast);
+}
+
+/* Slight press effect on click */
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* Ripple effect on click - adds polish */
+/* Requires JavaScript to create ripple element */
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width var(--transition-slow),
+              height var(--transition-slow),
+              opacity var(--transition-slow);
+}
+
+.btn-primary:active::after {
+  width: 300px;
+  height: 300px;
+  opacity: 0;
+}
+
+
+/*
+  ===================================================
+  SCROLL REVEAL ANIMATIONS
+  ===================================================
+  Elements fade in as user scrolls down page.
+  Creates engaging progressive disclosure.
+
+  REQUIRES JAVASCRIPT: IntersectionObserver to add 'visible' class
+*/
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity var(--transition-slow),
+              transform var(--transition-slow);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger animation for project cards */
+.reveal:nth-child(1) { transition-delay: 0ms; }
+.reveal:nth-child(2) { transition-delay: 100ms; }
+.reveal:nth-child(3) { transition-delay: 200ms; }
+
+
+/*
+  ===================================================
+  ACCESSIBILITY IMPROVEMENTS
+  ===================================================
+  Ensures interactive elements are keyboard-accessible
+  and meet WCAG contrast requirements.
+*/
+
+/* Clear focus indicator for keyboard navigation */
+*:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Remove outline for mouse users (still visible for keyboard) */
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Skip to main content link for screen readers */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  background: var(--color-primary);
+  color: white;
+  padding: var(--spacing-sm);
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+
+/*
+  ===================================================
+  PRINT STYLES
+  ===================================================
+  Optimizes portfolio for printing/PDF generation.
+  Useful when employers want to save your portfolio.
+*/
+
+@media print {
+  /* Hide navigation and interactive elements */
+  header,
+  .btn-primary,
+  form {
+    display: none;
+  }
+
+  /* Ensure good contrast for printing */
+  body {
+    background: white;
+    color: black;
+  }
+
+  /* Show project URLs in print */
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    color: #666;
+  }
+
+  /* Prevent page breaks in middle of content */
+  .project-card,
+  section {
+    page-break-inside: avoid;
+  }
+}
+
+
+/*
+  ===================================================
+  RESPONSIVE BREAKPOINTS
+  ===================================================
+  Additional responsive adjustments beyond Tailwind.
+  Ensures optimal experience on all screen sizes.
+*/
+
+/* Small phones (< 375px) */
+@media (max-width: 374px) {
+  :root {
+    /* Reduce spacing on very small screens */
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+  }
+
+  /* Make text slightly smaller for better fit */
+  h1 { font-size: 2rem !important; }
+  h2 { font-size: 1.75rem !important; }
+}
+
+/* Large desktop (> 1920px) */
+@media (min-width: 1921px) {
+  /* Prevent content from getting too wide */
+  .container {
+    max-width: 1600px;
+  }
+}
+
+
+/*
+  ===================================================
+  DARK MODE SUPPORT
+  ===================================================
+  Respects user's system dark mode preference.
+  Reduces eye strain in low-light environments.
+
+  NOTE: This is optional enhancement - portfolio works fine without it.
+*/
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #1f2937;
+    --color-text-primary: #f9fafb;
+    --color-text-secondary: #d1d5db;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+  }
+
+  /* Invert card colors for dark mode */
+  .bg-white {
+    background-color: #374151 !important;
+  }
+
+  /* Adjust image brightness in dark mode */
+  img {
+    opacity: 0.9;
+  }
+}
+
+
+/*
+  ===================================================
+  REDUCED MOTION
+  ===================================================
+  Respects user's motion sensitivity preferences.
+  Critical for accessibility and avoiding motion sickness.
+*/
+
+@media (prefers-reduced-motion: reduce) {
+  /* Disable all animations for users who prefer reduced motion */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

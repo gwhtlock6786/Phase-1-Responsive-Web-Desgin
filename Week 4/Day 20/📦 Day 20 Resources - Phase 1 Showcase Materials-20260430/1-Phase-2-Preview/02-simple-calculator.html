@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phase 2 Preview: Simple Calculator</title>
+    <style>
+        /* YOU ALREADY KNOW THIS - PHASE 1 CSS! */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .calculator {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+            max-width: 400px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+
+        .phase-badge {
+            display: block;
+            text-align: center;
+            background: #2a5298;
+            color: white;
+            padding: 8px;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* THE CALCULATOR DISPLAY */
+        .display {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: right;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            min-height: 40px;
+            border: 2px solid #ddd;
+        }
+
+        /* INPUT FIELDS */
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 18px;
+            box-sizing: border-box;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+
+        /* OPERATION BUTTONS */
+        .button-group {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .operation-btn {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+        }
+
+        .operation-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 60, 114, 0.4);
+        }
+
+        .clear-btn {
+            background: #e74c3c;
+            color: white;
+            grid-column: span 4;
+        }
+
+        .clear-btn:hover {
+            background: #c0392b;
+        }
+
+        .info {
+            background: #e8f4f8;
+            border-left: 4px solid #2a5298;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .info h3 {
+            margin-top: 0;
+            color: #1e3c72;
+        }
+
+        .info ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .info li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h1>🧮 Simple Calculator</h1>
+        <div class="phase-badge">PHASE 2 WEEK 5 - YOU'LL BUILD THIS!</div>
+
+        <!-- THE RESULT DISPLAY -->
+        <div class="display" id="result">Enter numbers below</div>
+
+        <!-- INPUT FIELDS FOR NUMBERS -->
+        <div class="input-group">
+            <label for="num1">First Number:</label>
+            <input type="number" id="num1" placeholder="Enter first number" value="0">
+        </div>
+
+        <div class="input-group">
+            <label for="num2">Second Number:</label>
+            <input type="number" id="num2" placeholder="Enter second number" value="0">
+        </div>
+
+        <!-- OPERATION BUTTONS -->
+        <div class="button-group">
+            <button class="operation-btn" onclick="calculate('add')">+</button>
+            <button class="operation-btn" onclick="calculate('subtract')">−</button>
+            <button class="operation-btn" onclick="calculate('multiply')">×</button>
+            <button class="operation-btn" onclick="calculate('divide')">÷</button>
+        </div>
+
+        <button class="clear-btn" onclick="clearCalculator()">Clear</button>
+
+        <div class="info">
+            <h3>🎓 What You'll Learn in Phase 2 Week 5:</h3>
+            <ul>
+                <li><strong>Getting User Input</strong> - Read numbers from input fields</li>
+                <li><strong>Math Operations</strong> - Add, subtract, multiply, divide</li>
+                <li><strong>Functions</strong> - Create reusable code blocks</li>
+                <li><strong>Error Handling</strong> - Deal with division by zero</li>
+                <li><strong>Type Conversion</strong> - Turn text into numbers</li>
+            </ul>
+            <p><strong>💼 Real-World Use:</strong> Every shopping cart, tip calculator, and budgeting app uses these skills!</p>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- YOU'LL LEARN THIS IN PHASE 2 WEEK 5 DAY 2! -->
+    <!-- ========================================== -->
+    <script>
+        // PHASE 2: FUNCTION TO PERFORM CALCULATIONS
+        // Functions let you reuse code - write once, use many times!
+        function calculate(operation) {
+            // PHASE 2: GET VALUES FROM INPUT FIELDS
+            // getElementById finds elements, .value gets their content
+            const num1 = document.getElementById('num1').value;
+            const num2 = document.getElementById('num2').value;
+
+            // PHASE 2: CONVERT TEXT TO NUMBERS
+            // Input fields give us text, we need to convert to numbers
+            const number1 = parseFloat(num1);
+            const number2 = parseFloat(num2);
+
+            // PHASE 2: VARIABLE TO STORE THE RESULT
+            let result;
+
+            // PHASE 2: CONDITIONAL LOGIC (IF/ELSE IF/ELSE)
+            // Check which operation button was clicked
+            if (operation === 'add') {
+                result = number1 + number2;
+            } else if (operation === 'subtract') {
+                result = number1 - number2;
+            } else if (operation === 'multiply') {
+                result = number1 * number2;
+            } else if (operation === 'divide') {
+                // PHASE 2: ERROR HANDLING
+                // Check for division by zero!
+                if (number2 === 0) {
+                    result = "Can't divide by zero!";
+                } else {
+                    result = number1 / number2;
+                }
+            }
+
+            // PHASE 2: UPDATE THE DISPLAY
+            // Show the result on the screen
+            const displayElement = document.getElementById('result');
+
+            // PHASE 2: CONDITIONAL DISPLAY
+            // Format the result nicely
+            if (typeof result === 'number') {
+                // Round to 2 decimal places for cleaner display
+                displayElement.textContent = `= ${result.toFixed(2)}`;
+            } else {
+                displayElement.textContent = result;
+            }
+        }
+
+        // PHASE 2: ANOTHER FUNCTION TO CLEAR THE CALCULATOR
+        function clearCalculator() {
+            // Reset all inputs to 0
+            document.getElementById('num1').value = 0;
+            document.getElementById('num2').value = 0;
+
+            // Reset the display
+            document.getElementById('result').textContent = 'Enter numbers below';
+        }
+
+        // PHASE 2 WEEK 6: EVENT LISTENERS FOR ENTER KEY
+        // Let users press Enter to add numbers
+        document.getElementById('num1').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                calculate('add');
+            }
+        });
+
+        document.getElementById('num2').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                calculate('add');
+            }
+        });
+    </script>
+
+    <!-- ========================================== -->
+    <!-- IN PHASE 2 WEEK 5, YOU'LL BUILD THIS FROM SCRATCH! -->
+    <!-- ========================================== -->
+</body>
+</html>

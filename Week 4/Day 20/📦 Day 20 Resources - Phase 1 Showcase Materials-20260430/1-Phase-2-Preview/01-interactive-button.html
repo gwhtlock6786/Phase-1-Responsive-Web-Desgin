@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phase 2 Preview: Interactive Button</title>
+    <style>
+        /* YOU ALREADY KNOW THIS - PHASE 1 CSS! */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .phase-badge {
+            display: inline-block;
+            background: #764ba2;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* THIS IS THE MAGIC BUTTON YOU'LL LEARN TO CREATE! */
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 20px 0;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* THE DISPLAY AREA FOR OUR COUNTER */
+        .display {
+            font-size: 48px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+        }
+
+        .message {
+            font-size: 20px;
+            color: #555;
+            margin-top: 20px;
+            min-height: 30px;
+        }
+
+        .info {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .info h3 {
+            margin-top: 0;
+            color: #667eea;
+        }
+
+        .info ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .info li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 Click Counter</h1>
+        <div class="phase-badge">PHASE 2 PREVIEW - YOU'LL LEARN THIS!</div>
+
+        <!-- THIS IS THE DISPLAY - IT STARTS AT 0 -->
+        <div class="display" id="counter">0</div>
+
+        <!-- THIS BUTTON WILL DO SOMETHING WHEN CLICKED -->
+        <button id="clickButton">Click Me!</button>
+
+        <!-- THIS MESSAGE CHANGES BASED ON HOW MANY CLICKS -->
+        <div class="message" id="message"></div>
+
+        <div class="info">
+            <h3>🚀 What You'll Learn in Phase 2 Week 5:</h3>
+            <ul>
+                <li><strong>JavaScript Variables</strong> - Store information like the click count</li>
+                <li><strong>Functions</strong> - Make things happen when buttons are clicked</li>
+                <li><strong>DOM Manipulation</strong> - Change what appears on the screen</li>
+                <li><strong>Conditional Logic</strong> - Display different messages based on conditions</li>
+            </ul>
+            <p><strong>💼 Career Impact:</strong> These are the skills that make websites interactive and dynamic!</p>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- YOU'LL LEARN THIS IN PHASE 2 WEEK 5 DAY 1! -->
+    <!-- ========================================== -->
+    <script>
+        // PHASE 2: STORING DATA IN VARIABLES
+        // This creates a "box" to hold our click count
+        let clickCount = 0;
+
+        // PHASE 2: GETTING ELEMENTS FROM THE PAGE
+        // This finds the button, counter display, and message on our page
+        const button = document.getElementById('clickButton');
+        const counterDisplay = document.getElementById('counter');
+        const messageDisplay = document.getElementById('message');
+
+        // PHASE 2: MAKING THINGS HAPPEN ON CLICK
+        // This is called an "event listener" - it waits for clicks!
+        button.addEventListener('click', function() {
+            // PHASE 2: UPDATING VARIABLES
+            // Add 1 to our click count
+            clickCount = clickCount + 1;
+
+            // PHASE 2: CHANGING WHAT'S ON THE SCREEN
+            // Update the number displayed
+            counterDisplay.textContent = clickCount;
+
+            // PHASE 2: CONDITIONAL LOGIC (IF/ELSE)
+            // Show different messages based on how many clicks
+            if (clickCount === 1) {
+                messageDisplay.textContent = "Great! You clicked once! 🎯";
+            } else if (clickCount === 5) {
+                messageDisplay.textContent = "Wow! 5 clicks! You're getting good at this! 🔥";
+            } else if (clickCount === 10) {
+                messageDisplay.textContent = "10 clicks! You're a natural! 🌟";
+            } else if (clickCount === 20) {
+                messageDisplay.textContent = "20 clicks! Unstoppable! 🚀";
+            } else if (clickCount > 20) {
+                messageDisplay.textContent = `${clickCount} clicks! You're amazing! 🎉`;
+            } else {
+                messageDisplay.textContent = `${clickCount} clicks - keep going! 💪`;
+            }
+        });
+
+        // BONUS: PHASE 2 WEEK 2 - KEYBOARD EVENTS
+        // You can also press the spacebar to click!
+        document.addEventListener('keypress', function(event) {
+            if (event.key === ' ') {
+                button.click();
+            }
+        });
+    </script>
+
+    <!-- ========================================== -->
+    <!-- IN PHASE 2, YOU'LL UNDERSTAND EVERY LINE! -->
+    <!-- ========================================== -->
+</body>
+</html>

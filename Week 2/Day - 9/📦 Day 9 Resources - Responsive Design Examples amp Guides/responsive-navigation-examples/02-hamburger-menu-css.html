@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS-Only Hamburger Menu - Day 9</title>
+    <style>
+        /*
+        HAMBURGER MENU PATTERN (CSS-Only)
+
+        MOBILE: Hidden menu that shows/hides with checkbox hack
+        DESKTOP: Always-visible horizontal navigation
+
+        ANALOGY: Instagram mobile app
+        - Hamburger icon (three lines) reveals menu
+        - Desktop shows all links always
+
+        NOTE: This uses pure CSS (no JavaScript) with the "checkbox hack"
+        */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        /* Header */
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem;
+            position: relative;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* ==========================================
+           📱 MOBILE HAMBURGER MENU
+           ========================================== */
+
+        /* Hide the checkbox (we'll style the label instead) */
+        #menu-toggle {
+            display: none;
+        }
+
+        /* Hamburger icon (three horizontal lines) */
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 30px;
+            height: 3px;
+            background-color: white;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Transform hamburger into X when checked */
+        #menu-toggle:checked + .hamburger span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        #menu-toggle:checked + .hamburger span:nth-child(2) {
+            opacity: 0; /* Hide middle line */
+        }
+
+        #menu-toggle:checked + .hamburger span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        /* Navigation menu */
+        .nav {
+            list-style: none;
+            background-color: #34495e;
+            /* Hidden by default on mobile */
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        /* Show menu when checkbox is checked */
+        #menu-toggle:checked ~ .nav {
+            max-height: 500px; /* Enough for all menu items */
+        }
+
+        .nav li {
+            border-bottom: 1px solid #2c3e50;
+        }
+
+        .nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav a:hover {
+            background-color: #3498db;
+        }
+
+        .nav a.active {
+            background-color: #3498db;
+            font-weight: bold;
+        }
+
+        /* ==========================================
+           💻 DESKTOP - Hide hamburger, show full nav
+           ========================================== */
+        @media (min-width: 768px) {
+            /* Hide hamburger on desktop */
+            .hamburger {
+                display: none;
+            }
+
+            /* Always show nav on desktop */
+            .nav {
+                max-height: none; /* Remove height restriction */
+                display: flex;
+                flex-direction: row;
+                justify-content: flex-end;
+                background-color: transparent;
+            }
+
+            .nav li {
+                border-bottom: none;
+                border-right: 1px solid rgba(255,255,255,0.2);
+            }
+
+            .nav li:last-child {
+                border-right: none;
+            }
+
+            .nav a {
+                padding: 0.5rem 1.5rem;
+            }
+
+            .nav a:hover,
+            .nav a.active {
+                background-color: rgba(52, 152, 219, 0.3);
+                border-bottom: 3px solid #3498db;
+            }
+
+            /* Header content wraps nav */
+            .header {
+                padding: 1rem 2rem;
+            }
+
+            .header-content {
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+        }
+
+        /* Main content */
+        .content {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .demo-box {
+            background-color: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+        }
+
+        .code-box {
+            background-color: #2c3e50;
+            color: #2ecc71;
+            padding: 1rem;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">🦞 Coastal Bistro</div>
+
+            <!-- Checkbox for menu toggle (hidden) -->
+            <input type="checkbox" id="menu-toggle">
+
+            <!-- Hamburger icon (mobile only) -->
+            <label for="menu-toggle" class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+        </div>
+
+        <!-- Navigation menu -->
+        <ul class="nav">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#reservations">Reservations</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </header>
+
+    <main class="content">
+        <h2>CSS-Only Hamburger Menu</h2>
+
+        <div class="demo-box">
+            <h3 style="color: #2c3e50; margin-bottom: 0.5rem;">📱 Try It On Mobile!</h3>
+            <p>Resize your browser to less than 768px wide, then click the hamburger icon (☰) in the top-right corner. Watch the menu slide open and the icon transform into an X!</p>
+        </div>
+
+        <h2 style="margin-top: 2rem;">How It Works: The "Checkbox Hack"</h2>
+
+        <div class="demo-box">
+            <h3 style="color: #3498db; margin-bottom: 1rem;">Step 1: Hidden Checkbox</h3>
+            <p>We use an invisible checkbox to track the menu state (open/closed):</p>
+            <div class="code-box">
+                <code>&lt;input type="checkbox" id="menu-toggle"&gt;</code>
+            </div>
+            <p style="margin-top: 0.5rem;">CSS hides it: <code>display: none;</code></p>
+        </div>
+
+        <div class="demo-box">
+            <h3 style="color: #3498db; margin-bottom: 1rem;">Step 2: Label as Hamburger Icon</h3>
+            <p>The label acts as the clickable hamburger. When clicked, it toggles the checkbox:</p>
+            <div class="code-box">
+                <code>&lt;label for="menu-toggle" class="hamburger"&gt;
+  &lt;span&gt;&lt;/span&gt;  &lt;!-- Top line --&gt;
+  &lt;span&gt;&lt;/span&gt;  &lt;!-- Middle line --&gt;
+  &lt;span&gt;&lt;/span&gt;  &lt;!-- Bottom line --&gt;
+&lt;/label&gt;</code>
+            </div>
+        </div>
+
+        <div class="demo-box">
+            <h3 style="color: #3498db; margin-bottom: 1rem;">Step 3: CSS Shows/Hides Menu</h3>
+            <p>When checkbox is checked, menu appears:</p>
+            <div class="code-box">
+                <code>/* Hidden by default */
+.nav {
+  max-height: 0;
+  overflow: hidden;
+}
+
+/* Show when checkbox checked */
+#menu-toggle:checked ~ .nav {
+  max-height: 500px;
+}</code>
+            </div>
+        </div>
+
+        <div class="demo-box">
+            <h3 style="color: #3498db; margin-bottom: 1rem;">Step 4: Transform Icon to X</h3>
+            <p>The three hamburger lines transform into an X when checked:</p>
+            <div class="code-box">
+                <code>#menu-toggle:checked + .hamburger span:nth-child(1) {
+  transform: rotate(45deg) translate(8px, 8px);
+}
+
+#menu-toggle:checked + .hamburger span:nth-child(2) {
+  opacity: 0; /* Hide middle line */
+}
+
+#menu-toggle:checked + .hamburger span:nth-child(3) {
+  transform: rotate(-45deg) translate(8px, -8px);
+}</code>
+            </div>
+        </div>
+
+        <h2 style="margin-top: 2rem;">Why Use This Pattern?</h2>
+
+        <div style="display: grid; gap: 1rem;">
+            <div style="background-color: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                <h3 style="color: #2ecc71;">✅ Pros</h3>
+                <ul style="margin-left: 2rem; margin-top: 0.5rem; line-height: 1.8;">
+                    <li>No JavaScript required!</li>
+                    <li>Works on all browsers</li>
+                    <li>Saves screen space on mobile</li>
+                    <li>Familiar pattern users expect</li>
+                    <li>Smooth animations with CSS transitions</li>
+                </ul>
+            </div>
+
+            <div style="background-color: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                <h3 style="color: #e74c3c;">⚠️ Considerations</h3>
+                <ul style="margin-left: 2rem; margin-top: 0.5rem; line-height: 1.8;">
+                    <li>Slightly less accessible than JS version (screenreaders prefer buttons)</li>
+                    <li>Can't add complex interactions without JavaScript</li>
+                    <li>Checkbox hack is a CSS "trick", not semantic HTML</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="background-color: #fff3cd; border: 3px solid #ffc107; padding: 1.5rem; border-radius: 8px; margin-top: 2rem;">
+            <h3 style="color: #856404; margin-bottom: 1rem;">🎓 Student Exercise</h3>
+            <p style="margin-bottom: 1rem;">Try these modifications:</p>
+            <ol style="margin-left: 2rem; line-height: 1.8;">
+                <li>Change the hamburger icon color to a different color (try #3498db)</li>
+                <li>Add a new menu item for "Gallery"</li>
+                <li>Change the menu background color when it's open</li>
+                <li><strong>Challenge:</strong> Make the menu slide in from the right instead of expanding down<br>
+                    <em>Hint: Use <code>transform: translateX()</code> instead of <code>max-height</code></em>
+                </li>
+            </ol>
+        </div>
+
+        <div style="background-color: #e8f4f8; border: 3px solid #3498db; padding: 1.5rem; border-radius: 8px; margin-top: 1rem;">
+            <h3 style="color: #2c3e50; margin-bottom: 1rem;">💡 Real-World Examples</h3>
+            <p style="line-height: 1.6;">
+                <strong>Mobile apps and websites that use hamburger menus:</strong><br>
+                • Facebook mobile (top-left corner)<br>
+                • YouTube mobile (top-left corner)<br>
+                • Most restaurant websites on mobile<br>
+                • News websites (CNN, BBC, etc.)<br>
+                • E-commerce sites (Amazon mobile, etc.)
+            </p>
+        </div>
+    </main>
+
+    <!--
+    KEY CONCEPTS:
+
+    1. CHECKBOX HACK:
+       - Hidden checkbox tracks state
+       - Label controls checkbox
+       - CSS responds to :checked state
+
+    2. CSS SELECTORS:
+       - #menu-toggle:checked + .hamburger (adjacent sibling)
+       - #menu-toggle:checked ~ .nav (general sibling)
+
+    3. TRANSFORMATIONS:
+       - rotate() - spin elements
+       - translate() - move elements
+       - opacity - show/hide elements
+
+    4. RESPONSIVE BEHAVIOR:
+       - Mobile: hamburger menu
+       - Desktop: full navigation bar
+
+    NEXT STEPS:
+    In Phase 2, we'll add JavaScript to make this even better with:
+    - Click outside to close
+    - Escape key to close
+    - Better accessibility (ARIA labels)
+    -->
+</body>
+</html>

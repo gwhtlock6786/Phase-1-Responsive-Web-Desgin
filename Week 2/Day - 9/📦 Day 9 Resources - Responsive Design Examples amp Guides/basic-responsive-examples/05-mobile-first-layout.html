@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile-First Layout - Day 9 Example</title>
+    <style>
+        /*
+        MOBILE-FIRST LAYOUT STRATEGY
+
+        Think of building a house:
+        1. Start with the foundation (mobile - simplest structure)
+        2. Add floors as you need them (tablet - medium complexity)
+        3. Add the penthouse (desktop - most complex)
+
+        WHY MOBILE-FIRST?
+        - Most restaurant customers browse on phones (60%+ of traffic)
+        - Easier to ADD complexity than REMOVE it
+        - Forces you to prioritize what's most important
+        - Better performance on mobile devices
+
+        ANALOGY: Instagram designed for phones first, then added desktop features
+        */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        /* ==========================================
+           MOBILE STYLES (Default - No Media Query)
+           These apply to ALL screens, starting with mobile
+           ========================================== */
+
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+        }
+
+        .nav {
+            background-color: #34495e;
+            /* MOBILE: Navigation items stack vertically */
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 1rem;
+            border-bottom: 1px solid #2c3e50;
+            text-align: center;
+        }
+
+        .nav a:hover {
+            background-color: #2c3e50;
+        }
+
+        .content {
+            padding: 1rem;
+        }
+
+        /* MOBILE: Single column layout */
+        .card-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #3498db;
+            margin-bottom: 0.5rem;
+        }
+
+        .card .price {
+            color: #e74c3c;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+
+        .sidebar {
+            background-color: white;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* ==========================================
+           TABLET STYLES (min-width: 768px)
+           These ADD to the mobile styles above
+           ========================================== */
+        @media (min-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            /* TABLET: Navigation becomes horizontal */
+            .nav {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .nav a {
+                border-bottom: none;
+                border-right: 1px solid #2c3e50;
+            }
+
+            .nav a:last-child {
+                border-right: none;
+            }
+
+            /* TABLET: Two-column layout for cards */
+            .card-container {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .card {
+                /* Each card takes up about half the width */
+                flex: 1 1 calc(50% - 1rem);
+            }
+
+            /* TABLET: Content and sidebar side-by-side */
+            .main-layout {
+                display: flex;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .content {
+                flex: 2; /* Takes 2/3 of space */
+                padding: 0;
+            }
+
+            .sidebar {
+                flex: 1; /* Takes 1/3 of space */
+                margin-top: 0;
+            }
+        }
+
+        /* ==========================================
+           DESKTOP STYLES (min-width: 1024px)
+           These ADD to both mobile and tablet styles
+           ========================================== */
+        @media (min-width: 1024px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            /* DESKTOP: Three-column layout for cards */
+            .card-container {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.5rem;
+            }
+
+            .card {
+                flex: none; /* Remove flex from tablet styles */
+            }
+
+            /* DESKTOP: Wider spacing */
+            .main-layout {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 2rem;
+            }
+
+            .nav a {
+                padding: 1rem 2rem;
+            }
+        }
+
+        /* Info boxes to show current layout */
+        .info-box {
+            background-color: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .info-box h2 {
+            color: #856404;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Visual indicators for screen size */
+        .screen-indicator {
+            display: none;
+            background-color: #e74c3c;
+            color: white;
+            padding: 0.5rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .screen-mobile { display: block; }
+
+        @media (min-width: 768px) {
+            .screen-mobile { display: none; }
+            .screen-tablet {
+                display: block;
+                background-color: #3498db;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .screen-tablet { display: none; }
+            .screen-desktop {
+                display: block;
+                background-color: #2ecc71;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Screen size indicator -->
+    <div class="screen-indicator screen-mobile">📱 MOBILE VIEW (< 768px)</div>
+    <div class="screen-indicator screen-tablet">💻 TABLET VIEW (768px - 1023px)</div>
+    <div class="screen-indicator screen-desktop">🖥️ DESKTOP VIEW (≥ 1024px)</div>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>Coastal Seafood Bistro</h1>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#reservations">Reservations</a>
+    </nav>
+
+    <!-- Main layout -->
+    <div class="main-layout">
+        <!-- Main content area -->
+        <div class="content">
+            <div class="info-box">
+                <h2>Mobile-First Approach in Action</h2>
+                <p><strong>Try resizing your browser window!</strong> Watch how the layout changes:</p>
+                <ul style="margin-left: 2rem; margin-top: 0.5rem; line-height: 1.8;">
+                    <li><strong>Mobile (< 768px):</strong> Vertical nav, single-column cards, sidebar below</li>
+                    <li><strong>Tablet (768-1023px):</strong> Horizontal nav, 2-column cards, sidebar on right</li>
+                    <li><strong>Desktop (≥ 1024px):</strong> Horizontal nav, 3-column cards, wider spacing</li>
+                </ul>
+            </div>
+
+            <h2 style="color: #2c3e50; margin-bottom: 1rem;">Today's Menu</h2>
+
+            <!-- Card container - layout changes with screen size -->
+            <div class="card-container">
+                <div class="card">
+                    <h3>Grilled Salmon</h3>
+                    <p>Fresh Atlantic salmon with lemon butter sauce, served with seasonal vegetables.</p>
+                    <div class="price">$24.99</div>
+                </div>
+
+                <div class="card">
+                    <h3>Lobster Bisque</h3>
+                    <p>Creamy lobster soup with a hint of sherry and fresh herbs.</p>
+                    <div class="price">$12.99</div>
+                </div>
+
+                <div class="card">
+                    <h3>Crab Cakes</h3>
+                    <p>Maryland-style crab cakes with remoulade sauce and coleslaw.</p>
+                    <div class="price">$18.99</div>
+                </div>
+
+                <div class="card">
+                    <h3>Shrimp Scampi</h3>
+                    <p>Jumbo shrimp sautéed in garlic butter with white wine and herbs.</p>
+                    <div class="price">$22.99</div>
+                </div>
+
+                <div class="card">
+                    <h3>Fish Tacos</h3>
+                    <p>Grilled mahi-mahi with cabbage slaw, avocado, and chipotle aioli.</p>
+                    <div class="price">$16.99</div>
+                </div>
+
+                <div class="card">
+                    <h3>Seafood Paella</h3>
+                    <p>Spanish rice dish with shrimp, mussels, clams, and saffron.</p>
+                    <div class="price">$28.99</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2>Hours & Location</h2>
+            <p><strong>Monday - Thursday</strong><br>11:00 AM - 9:00 PM</p>
+            <p style="margin-top: 0.5rem;"><strong>Friday - Saturday</strong><br>11:00 AM - 10:00 PM</p>
+            <p style="margin-top: 0.5rem;"><strong>Sunday</strong><br>12:00 PM - 8:00 PM</p>
+
+            <h2 style="margin-top: 2rem;">Contact</h2>
+            <p>📞 (555) 123-4567</p>
+            <p>📧 info@coastalseafood.com</p>
+            <p>📍 123 Ocean Drive<br>Seaside, CA 90210</p>
+
+            <h2 style="margin-top: 2rem;">Special Offers</h2>
+            <div style="background-color: #e8f4f8; padding: 1rem; border-radius: 5px; margin-top: 0.5rem;">
+                <p><strong>Happy Hour</strong></p>
+                <p>Mon-Fri 4-6 PM</p>
+                <p style="color: #e74c3c; font-weight: bold;">50% off appetizers!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Educational section -->
+    <div style="background-color: #2c3e50; color: white; padding: 2rem; margin-top: 2rem;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 style="margin-bottom: 1rem;">Why Mobile-First?</h2>
+
+            <div style="display: grid; gap: 1rem; grid-template-columns: 1fr;">
+                <div style="background-color: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px;">
+                    <h3 style="color: #3498db; margin-bottom: 0.5rem;">📱 Mobile Traffic Dominates</h3>
+                    <p>Over 60% of restaurant website visitors use phones. Start with the experience that most people will have!</p>
+                </div>
+
+                <div style="background-color: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px;">
+                    <h3 style="color: #3498db; margin-bottom: 0.5rem;">⚡ Better Performance</h3>
+                    <p>Mobile-first forces you to focus on essential content first, making your site faster and lighter.</p>
+                </div>
+
+                <div style="background-color: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px;">
+                    <h3 style="color: #3498db; margin-bottom: 0.5rem;">🎯 Progressive Enhancement</h3>
+                    <p>Start simple, add features for larger screens. Easier than starting complex and trying to simplify!</p>
+                </div>
+
+                <div style="background-color: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px;">
+                    <h3 style="color: #3498db; margin-bottom: 0.5rem;">✅ Code Organization</h3>
+                    <p>Base styles → Tablet additions → Desktop enhancements. Clean, logical CSS structure!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--
+    STUDENT LEARNING POINTS:
+
+    1. MOBILE-FIRST MEANS:
+       - Write mobile styles first (no media query)
+       - Use min-width media queries to ADD styles for larger screens
+       - Start simple, add complexity as screens get bigger
+
+    2. COMMON PATTERN:
+       Mobile: Single column, vertical navigation, stacked layout
+       Tablet: Two columns, horizontal navigation, sidebar appears
+       Desktop: Three columns, wider spacing, maximum width
+
+    3. KEY CSS TECHNIQUES:
+       - Flexbox: flex-direction changes from column to row
+       - Grid: grid-template-columns goes from 1fr to repeat(2, 1fr) to repeat(3, 1fr)
+       - Width: Full width on mobile, max-width on desktop
+
+    CHALLENGE:
+    Add a fourth breakpoint at 1440px that shows 4 columns of cards!
+    -->
+</body>
+</html>

@@ -1,0 +1,96 @@
+/* ========================================
+   BODY STYLES
+   Applies to the entire webpage
+======================================== */
+
+body {
+  background-color: #f5f5f5; /* Sets a light gray background color for the page */
+  color: #333; /* Sets the default text color to dark gray */
+  font-family:
+    Verdana, sans-serif; /* Changes the font used throughout the page */
+  margin: 0; /* Removes the browser's default outer spacing */
+  padding: 0; /* Removes the browser's default inner spacing */
+}
+
+/* ========================================
+   HEADER SECTION
+   Top banner area of the webpage
+======================================== */
+
+header {
+  background-color: #2c3e50; /* Sets a dark blue-gray background color */
+  color: white; /* Makes all text inside the header white */
+  padding: 40px 20px; /* Adds space inside the header (top/bottom, left/right) */
+  text-align: center; /* Centers all text horizontally */
+  margin-bottom: 30px; /* Adds space below the header */
+}
+
+/* ========================================
+   MAIN PAGE HEADING
+   Usually contains the person's name
+======================================== */
+
+h1 {
+  color: white; /* Sets the heading text color to white */
+  font-size: 42px; /* Makes the heading large */
+  font-weight: bold; /* Makes the text bold */
+  text-align: center; /* Centers the heading horizontally */
+}
+
+/* ========================================
+   SECTION HEADINGS
+   Used for major content areas
+======================================== */
+
+h2 {
+  color: #3498db; /* Sets the heading color to blue */
+  font-size: 28px; /* Makes the heading larger than normal text */
+  font-weight: 600; /* Semi-bold text weight */
+}
+
+/* ========================================
+   PARAGRAPH TEXT
+   Controls appearance of regular text
+======================================== */
+
+p {
+  font-size: 16px; /* Sets paragraph text size */
+  line-height: 1.6; /* Adds extra vertical spacing between lines for readability */
+}
+
+/* ========================================
+   MAIN CONTENT CONTAINER
+   Holds the primary page content
+======================================== */
+
+main {
+  max-width: 800px; /* Prevents content from becoming too wide */
+  margin: 0 auto; /* Centers the main section horizontally */
+  padding: 20px; /* Adds space inside the main content area */
+}
+
+/* ========================================
+   CONTENT SECTIONS
+   Styles individual content cards
+======================================== */
+
+section {
+  background-color: white; /* Gives each section a white background */
+  padding: 30px; /* Adds internal spacing around content */
+  margin-bottom: 20px; /* Creates space between sections */
+  border-radius: 8px; /* Rounds the corners */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Adds a subtle shadow effect */
+}
+
+/* ========================================
+   FOOTER SECTION
+   Bottom area of the webpage
+======================================== */
+
+footer {
+  background-color: #34495e; /* Sets a dark background color */
+  color: white; /* Makes footer text white */
+  padding: 20px; /* Adds space inside the footer */
+  text-align: center; /* Centers footer content */
+  margin-top: 40px; /* Adds space above the footer */
+}

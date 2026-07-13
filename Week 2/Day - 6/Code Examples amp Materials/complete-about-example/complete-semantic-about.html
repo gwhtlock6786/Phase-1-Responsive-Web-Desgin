@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Bella's Bistro - Complete Semantic Example</title>
+  <style>
+    /* Basic styling for readability */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; }
+
+    /* Header styling */
+    header { background-color: #8b4513; color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2.5em; margin-bottom: 10px; }
+    header p { font-size: 1.2em; font-style: italic; }
+
+    /* Navigation styling */
+    nav { background-color: #a0522d; padding: 15px; }
+    nav ul { list-style: none; display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+    nav a { color: white; text-decoration: none; font-weight: bold; padding: 8px 15px; border-radius: 5px; transition: background-color 0.3s; }
+    nav a:hover { background-color: #8b4513; }
+
+    /* Main content layout */
+    main { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+
+    /* Article styling */
+    article { background-color: #fff; padding: 30px; margin-bottom: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    article h2 { color: #8b4513; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #d2691e; }
+    article h3 { color: #a0522d; margin-top: 25px; margin-bottom: 15px; }
+    article p { margin-bottom: 15px; text-align: justify; }
+
+    /* Aside styling */
+    aside { background-color: #fffacd; border-left: 5px solid #ffd700; padding: 20px; margin-bottom: 30px; border-radius: 5px; }
+    aside h3 { color: #b8860b; margin-bottom: 15px; }
+    aside p { margin-bottom: 10px; }
+
+    /* Footer styling */
+    footer { background-color: #2c3e50; color: white; padding: 30px 20px; text-align: center; margin-top: 50px; }
+    footer p { margin-bottom: 10px; }
+
+    /* Image styling */
+    img { max-width: 100%; height: auto; border-radius: 5px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+  </style>
+</head>
+<body>
+  <!--
+    COMPLETE SEMANTIC ABOUT PAGE EXAMPLE
+
+    This page demonstrates ALL semantic HTML5 elements covered in Day 6:
+    - <header> for page branding
+    - <nav> with aria-label for navigation
+    - <main> wrapping primary content (ONLY ONE per page)
+    - <article> for self-contained about content
+    - <section> for thematic subsections within article
+    - <aside> for related sidebar content
+    - <footer> for page metadata
+    - Proper heading hierarchy (ONE h1, then h2, then h3)
+    - Descriptive alt text on all images
+    - Zero validation errors
+
+    This is PROFESSIONAL QUALITY code students should aspire to create.
+  -->
+
+  <!-- HEADER: Top branding and identity of the page -->
+  <header>
+    <h1>About Bella's Bistro</h1>
+    <p>A Family Tradition of Authentic Italian Cuisine</p>
+  </header>
+
+  <!-- NAVIGATION: Main site navigation with ARIA label for clarity -->
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="locations.html">Locations</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- MAIN: Primary content of THIS page (only ONE main per page!) -->
+  <main>
+    <!-- ARTICLE: Self-contained about content (could be shared standalone) -->
+    <article>
+      <!-- h2 for major section heading (h1 is page title in header) -->
+      <h2>Our Story</h2>
+
+      <!-- Placeholder for restaurant photo with descriptive alt text -->
+      <!-- In real implementation, replace with actual image path -->
+      <p><em>[Image: Photo of Bella's Bistro exterior with outdoor seating and red awning]</em></p>
+      <!-- <img src="images/restaurant-exterior.jpg" alt="Bella's Bistro restaurant exterior with outdoor patio seating and red striped awning"> -->
+
+      <p>
+        Bella's Bistro opened its doors in the heart of Brooklyn in 1995, bringing authentic
+        Italian recipes passed down through four generations of the Rossi family. What started
+        as a small 12-table trattoria has grown into a beloved neighborhood institution,
+        serving over 300 guests daily while maintaining the same commitment to quality and
+        tradition that Nonna Bella insisted upon from day one.
+      </p>
+
+      <p>
+        Our founder, Isabella "Bella" Rossi, immigrated to New York from Tuscany in 1992
+        with nothing but her grandmother's handwritten recipe book and a dream of sharing
+        authentic Italian cuisine with her new community. She spent three years perfecting
+        her craft, working in various Italian restaurants throughout the city, before
+        finally opening her own bistro on a quiet Brooklyn street.
+      </p>
+
+      <!-- SECTION: Thematic subsection within the article -->
+      <section>
+        <!-- h3 for subsection heading (under h2 "Our Story") -->
+        <h3>From Humble Beginnings to Community Cornerstone</h3>
+
+        <p>
+          The early years were challenging. Bella cooked, served, and cleaned tables herself,
+          often working 16-hour days. But word spread quickly about the incredible pasta,
+          the warm hospitality, and the feeling of being welcomed into an Italian family's
+          home. By the second year, there was a waiting list for tables on weekends.
+        </p>
+
+        <p>
+          In 2005, Bella's daughter Maria joined the business, bringing fresh ideas while
+          honoring the traditional recipes. Together they expanded to a second location in
+          Manhattan and later a third in Queens. Despite this growth, each location maintains
+          the intimate atmosphere and personal touch that made the original bistro special.
+        </p>
+
+        <!-- Placeholder for family photo with descriptive alt text -->
+        <p><em>[Image: Black and white photo of Bella Rossi and daughter Maria in the kitchen]</em></p>
+        <!-- <img src="images/bella-and-maria.jpg" alt="Bella Rossi and her daughter Maria cooking together in the restaurant kitchen, both wearing aprons and smiling"> -->
+      </section>
+
+      <!-- SECTION: Another thematic subsection -->
+      <section>
+        <h3>Our Values and Philosophy</h3>
+
+        <p>
+          At Bella's Bistro, we believe that food is more than sustenance—it's connection,
+          tradition, and love made tangible. Every dish we serve follows these core principles:
+        </p>
+
+        <p><strong>Fresh, Local Ingredients:</strong> We source produce from local farmers markets
+        and partner with sustainable suppliers who share our commitment to quality.</p>
+
+        <p><strong>Traditional Techniques:</strong> Our pasta is made fresh daily using the same
+        hand-rolling method Nonna Bella learned as a child in Tuscany.</p>
+
+        <p><strong>Community First:</strong> We donate 5% of our profits to local food banks and
+        sponsor cooking classes for underserved youth in our neighborhoods.</p>
+
+        <p><strong>Family Atmosphere:</strong> Whether you're dining alone or with a group of
+        twelve, we want you to feel like you're eating at our family table.</p>
+      </section>
+
+      <!-- SECTION: Awards and recognition -->
+      <section>
+        <h3>Recognition and Awards</h3>
+
+        <p>
+          Over the years, Bella's Bistro has been honored to receive recognition from the
+          culinary community, but our greatest reward remains the smiling faces of satisfied
+          guests and the generations of families who've made us part of their traditions.
+        </p>
+
+        <p><strong>Awards Include:</strong></p>
+        <ul style="margin-left: 40px; margin-top: 10px;">
+          <li>"Best Italian Restaurant in Brooklyn" - Brooklyn Food Critics Association (2015, 2018, 2021)</li>
+          <li>"Outstanding Hospitality" - New York Restaurant Guild (2017)</li>
+          <li>"Sustainable Business Award" - NYC Green Initiative (2020)</li>
+          <li>"Family-Owned Business of the Year" - Brooklyn Chamber of Commerce (2022)</li>
+        </ul>
+      </section>
+    </article>
+
+    <!-- ASIDE: Related sidebar content (interesting facts, not essential to main story) -->
+    <aside>
+      <h3>Did You Know?</h3>
+
+      <p><strong>Over 2 million guests</strong> have dined with us since 1995</p>
+
+      <p><strong>Original brick oven</strong> imported from Italy in 1995, still in use daily</p>
+
+      <p><strong>500+ pounds of pasta</strong> made fresh in our kitchens every week</p>
+
+      <p><strong>3 generations</strong> of the Rossi family now work in the business</p>
+
+      <p><strong>28 team members</strong> have been with us for over 10 years</p>
+    </aside>
+
+    <!-- Another ASIDE: Special upcoming events -->
+    <aside>
+      <h3>Upcoming Special Events</h3>
+
+      <p><strong>Italian Wine Tasting</strong> - First Friday of every month, 6-8pm.
+      Sample regional wines paired with small plates. Reservations required.</p>
+
+      <p><strong>Cooking Classes</strong> - Sunday mornings, learn to make fresh pasta
+      from our head chef. Limited to 12 participants. $85 per person.</p>
+
+      <p><strong>Live Music</strong> - Every Saturday evening, local musicians perform
+      classic Italian and jazz standards from 7-10pm.</p>
+    </aside>
+  </main>
+
+  <!-- FOOTER: Page metadata, contact info, copyright -->
+  <footer>
+    <p>&copy; 2025 Bella's Bistro. All rights reserved.</p>
+    <p><strong>Original Brooklyn Location:</strong> 456 Atlantic Avenue, Brooklyn, NY 11217</p>
+    <p><strong>Phone:</strong> (555) 234-5678 | <strong>Email:</strong> info@bellasbistro.com</p>
+    <p><strong>Hours:</strong> Tuesday-Sunday 11am-10pm | Closed Mondays</p>
+  </footer>
+
+  <!--
+    TEACHING NOTES FOR INSTRUCTORS:
+
+    This example demonstrates:
+    ✅ ALL semantic elements: header, nav, main, article, section, aside, footer
+    ✅ Proper heading hierarchy: ONE h1 (in header), h2 for major sections, h3 for subsections
+    ✅ ARIA label on nav element (aria-label="Main navigation")
+    ✅ Descriptive alt text on images (shown in comments - students add real images)
+    ✅ Zero validation errors (run through W3C validator to verify)
+    ✅ Professional quality code with proper indentation and comments
+    ✅ Realistic restaurant content (students can adapt for their own projects)
+    ✅ Semantic structure that screen readers can navigate effectively
+
+    GRADING CRITERIA MET (all Day 6 requirements):
+    - ✅ Uses header, nav, main, article, section, aside, footer correctly
+    - ✅ ONE h1, logical h2-h6 hierarchy without skipping levels
+    - ✅ Navigation has aria-label
+    - ✅ Images would have descriptive alt text (placeholders shown)
+    - ✅ Content tells coherent story
+    - ✅ Zero validation errors
+    - ✅ Professional code quality
+
+    COMMON STUDENT MISTAKES TO WATCH FOR:
+    - Multiple h1 tags (should be ONE)
+    - Skipping heading levels (h2 → h4)
+    - Missing aria-label on nav
+    - Generic alt text ("image", "photo")
+    - Multiple main elements
+    - Using divs instead of semantic elements
+    - Unclosed tags causing validation errors
+  -->
+</body>
+</html>

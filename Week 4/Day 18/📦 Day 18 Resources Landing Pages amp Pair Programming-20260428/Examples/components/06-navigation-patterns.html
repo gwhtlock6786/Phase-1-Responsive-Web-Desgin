@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navigation Patterns - Landing Page Components</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans">
+
+  <!-- PATTERN 1: TOP NAVBAR (LOGO LEFT, LINKS RIGHT) -->
+  <nav class="bg-gray-900 text-white py-4 px-6 shadow-lg">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <div class="inline-block bg-white bg-opacity-10 px-3 py-1 rounded text-xs">Pattern 1: Standard Top Nav</div>
+
+      <h1 class="text-2xl font-bold">Business Name</h1>
+
+      <div class="hidden md:flex gap-6">
+        <a href="#services" class="hover:text-blue-400 transition-colors">Services</a>
+        <a href="#about" class="hover:text-blue-400 transition-colors">About</a>
+        <a href="#contact" class="hover:text-blue-400 transition-colors">Contact</a>
+      </div>
+
+      <a href="#contact" class="bg-blue-600 px-6 py-2 rounded-full font-semibold hover:bg-blue-700 transition-colors">
+        Get Started
+      </a>
+    </div>
+  </nav>
+
+  <div class="bg-gray-100 py-6 px-6 text-center text-sm text-gray-600">
+    <p><strong>Pattern 1:</strong> Most common layout. Logo left, nav center/right, CTA button far right. The <code class="bg-gray-200 px-2 py-1 rounded">hidden md:flex</code> class hides links on mobile (you'd add hamburger menu for mobile).</p>
+  </div>
+
+  <!-- PATTERN 2: CENTERED NAVBAR (LOGO CENTER, LINKS SPLIT) -->
+  <nav class="bg-white border-b-2 border-gray-200 py-4 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-4">
+        <div class="inline-block bg-gray-200 px-3 py-1 rounded text-xs text-gray-700">Pattern 2: Centered Nav</div>
+      </div>
+
+      <!-- Logo Centered -->
+      <h1 class="text-3xl font-bold text-center mb-4 text-gray-800">Business Name</h1>
+
+      <!-- Links Centered Below Logo -->
+      <div class="flex justify-center gap-8 flex-wrap">
+        <a href="#home" class="text-gray-600 hover:text-gray-900 transition-colors font-medium">Home</a>
+        <a href="#services" class="text-gray-600 hover:text-gray-900 transition-colors font-medium">Services</a>
+        <a href="#portfolio" class="text-gray-600 hover:text-gray-900 transition-colors font-medium">Portfolio</a>
+        <a href="#about" class="text-gray-600 hover:text-gray-900 transition-colors font-medium">About</a>
+        <a href="#contact" class="text-gray-600 hover:text-gray-900 transition-colors font-medium">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="bg-gray-100 py-6 px-6 text-center text-sm text-gray-600">
+    <p><strong>Pattern 2:</strong> Elegant, symmetrical layout. Best for boutique businesses, portfolios, or when you want sophistication over function. Logo is the star.</p>
+  </div>
+
+  <!-- PATTERN 3: MINIMAL WITH HAMBURGER (MOBILE-FIRST) -->
+  <nav class="bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 px-6">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <div class="inline-block bg-white bg-opacity-20 px-3 py-1 rounded text-xs">Pattern 3: Minimal + Hamburger</div>
+
+      <h1 class="text-2xl font-bold">Logo</h1>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden lg:flex gap-6">
+        <a href="#home" class="hover:text-pink-200 transition-colors">Home</a>
+        <a href="#features" class="hover:text-pink-200 transition-colors">Features</a>
+        <a href="#pricing" class="hover:text-pink-200 transition-colors">Pricing</a>
+        <a href="#contact" class="hover:text-pink-200 transition-colors">Contact</a>
+      </div>
+
+      <!-- Mobile Hamburger Menu Button -->
+      <button class="lg:hidden flex flex-col gap-1 p-2">
+        <span class="w-6 h-0.5 bg-white"></span>
+        <span class="w-6 h-0.5 bg-white"></span>
+        <span class="w-6 h-0.5 bg-white"></span>
+      </button>
+
+      <button class="hidden lg:inline-block bg-white text-purple-600 px-6 py-2 rounded-md font-semibold hover:bg-gray-100 transition-colors">
+        Sign Up
+      </button>
+    </div>
+  </nav>
+
+  <div class="bg-gray-100 py-6 px-6 text-center text-sm text-gray-600">
+    <p><strong>Pattern 3:</strong> Mobile-optimized. Hamburger icon (☰) appears on small screens. On desktop (lg: breakpoint), full navigation shows. Most practical for modern mobile-first sites.</p>
+    <p class="mt-2 text-xs"><em>Note: This example shows the structure only. In production, you'd need JavaScript to toggle the mobile menu open/closed when hamburger is clicked.</em></p>
+  </div>
+
+  <!-- STICKY/FIXED NAVIGATION EXAMPLE -->
+  <div class="h-screen bg-gradient-to-br from-blue-100 to-purple-100 p-6">
+    <div class="bg-white rounded-xl shadow-lg p-8">
+      <div class="bg-orange-100 border-l-4 border-orange-500 p-4 mb-6">
+        <p class="text-sm"><strong>💡 Sticky Navigation Tip:</strong> To make any navbar "stick" to the top as you scroll, add two classes to the <code class="bg-orange-200 px-2 py-1 rounded">nav</code> tag:</p>
+        <code class="block bg-gray-800 text-white px-4 py-2 rounded mt-2 text-sm">
+          class="fixed top-0 w-full z-50"
+        </code>
+        <p class="text-xs mt-2 text-gray-700">This makes the navbar fixed to the top (<code>fixed top-0</code>), full width (<code>w-full</code>), and above other content (<code>z-50</code>). Remember to add <code>pt-20</code> or similar to your hero section so content doesn't hide behind the navbar!</p>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 text-gray-800">Navigation Best Practices</h2>
+
+      <ul class="space-y-3 text-gray-700">
+        <li class="flex gap-2">
+          <span>✓</span>
+          <span><strong>Keep it simple:</strong> 5-7 links maximum. Too many options overwhelm users.</span>
+        </li>
+        <li class="flex gap-2">
+          <span>✓</span>
+          <span><strong>Make logo clickable:</strong> Always link your logo to the homepage (<code class="bg-gray-200 px-2 py-1 rounded text-sm">href="#home"</code> or <code class="bg-gray-200 px-2 py-1 rounded text-sm">href="/"</code>).</span>
+        </li>
+        <li class="flex gap-2">
+          <span>✓</span>
+          <span><strong>Use descriptive labels:</strong> "Services" and "Contact" are clear. "Stuff" and "Click Here" are not.</span>
+        </li>
+        <li class="flex gap-2">
+          <span>✓</span>
+          <span><strong>Add CTA button:</strong> Make your primary action (Sign Up, Get Started, Book Now) stand out with a button.</span>
+        </li>
+        <li class="flex gap-2">
+          <span>✓</span>
+          <span><strong>Mobile-first:</strong> Design for mobile screens first, then enhance for desktop.</span>
+        </li>
+        <li class="flex gap-2">
+          <span>✓</span>
+          <span><strong>Sufficient touch targets:</strong> Make links/buttons at least 44x44 pixels for easy mobile tapping.</span>
+        </li>
+        <li class="flex gap-2">
+          <span>✓</span>
+          <span><strong>Contrast:</strong> Ensure text is readable against background (use dark text on light backgrounds or vice versa).</span>
+        </li>
+      </ul>
+
+      <div class="mt-8 bg-blue-50 border-l-4 border-blue-500 p-4">
+        <h3 class="font-bold mb-2 text-blue-900">Responsive Breakpoints</h3>
+        <p class="text-sm text-gray-700 mb-2">Tailwind uses these breakpoints for responsive design:</p>
+        <ul class="text-sm text-gray-700 space-y-1">
+          <li><code class="bg-blue-200 px-2 py-1 rounded">sm:</code> 640px+ (large phones)</li>
+          <li><code class="bg-blue-200 px-2 py-1 rounded">md:</code> 768px+ (tablets)</li>
+          <li><code class="bg-blue-200 px-2 py-1 rounded">lg:</code> 1024px+ (small desktops)</li>
+          <li><code class="bg-blue-200 px-2 py-1 rounded">xl:</code> 1280px+ (large desktops)</li>
+        </ul>
+        <p class="text-xs mt-2 text-gray-600">Example: <code class="bg-gray-200 px-2 py-1 rounded">hidden md:flex</code> means "hidden by default (mobile), flex on medium screens and up (tablet/desktop)"</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-gray-900 text-white py-8 px-6 text-center">
+    <p class="text-sm text-gray-400">End of Navigation Patterns • See next file for Footer Patterns</p>
+  </footer>
+
+</body>
+</html>

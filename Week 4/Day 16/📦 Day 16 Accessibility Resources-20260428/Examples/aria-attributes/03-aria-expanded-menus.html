@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARIA Expanded for Dropdown Menus - Joe's Pizza</title>
+    <style>
+        /*
+        TEACHING NOTE: aria-expanded tells screen readers if expandable content is open or closed.
+
+        Values:
+        - aria-expanded="false" → Content is collapsed
+        - aria-expanded="true" → Content is expanded/visible
+
+        Use for:
+        1. Dropdown menus
+        2. Accordion panels
+        3. Expandable sections
+        4. Mobile navigation menus
+        5. Show/hide content toggles
+
+        MUST update with JavaScript when content expands/collapses!
+        */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        .example-section {
+            background: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .example-section h2 {
+            margin-top: 0;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        /* Navigation header */
+        .pizza-header {
+            background-color: #c62828;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        /* Dropdown button styling */
+        .dropdown-button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dropdown-button:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .dropdown-button:focus {
+            outline: 3px solid #ffeb3b;
+            outline-offset: 2px;
+        }
+
+        /* Arrow icon that rotates when expanded */
+        .dropdown-arrow {
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+
+        .dropdown-button[aria-expanded="true"] .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Dropdown menu content */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: white;
+            border: 2px solid #c62828;
+            border-radius: 4px;
+            min-width: 200px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 1000;
+            margin-top: 5px;
+            /* Hidden by default */
+            display: none;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 20px;
+            color: #2c3e50;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: #f8f9fa;
+        }
+
+        .dropdown-menu a:focus {
+            outline: 3px solid #3498db;
+            outline-offset: -3px;
+            background-color: #e3f2fd;
+        }
+
+        /* Accordion styling */
+        .accordion {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid #ddd;
+        }
+
+        .accordion-item:last-child {
+            border-bottom: none;
+        }
+
+        .accordion-button {
+            width: 100%;
+            background-color: #f8f9fa;
+            border: none;
+            padding: 15px 20px;
+            text-align: left;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.2s;
+        }
+
+        .accordion-button:hover {
+            background-color: #e9ecef;
+        }
+
+        .accordion-button:focus {
+            outline: 3px solid #3498db;
+            outline-offset: -3px;
+        }
+
+        .accordion-button[aria-expanded="true"] {
+            background-color: #c62828;
+            color: white;
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s;
+            font-size: 1.2em;
+        }
+
+        .accordion-button[aria-expanded="true"] .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            padding: 20px;
+            display: none;
+            background-color: white;
+        }
+
+        .accordion-content.show {
+            display: block;
+        }
+
+        /* Pizza menu item styling */
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            font-weight: 600;
+        }
+
+        .item-price {
+            color: #c62828;
+            font-weight: 700;
+        }
+
+        /* FAQ section */
+        .faq-list {
+            margin: 20px 0;
+        }
+
+        /* Mobile menu toggle */
+        .mobile-menu-button {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mobile-menu-button:hover {
+            background-color: #c0392b;
+        }
+
+        .mobile-menu-button:focus {
+            outline: 3px solid #3498db;
+            outline-offset: 2px;
+        }
+
+        .mobile-menu {
+            background-color: white;
+            border: 2px solid #e74c3c;
+            border-radius: 4px;
+            margin-top: 10px;
+            padding: 20px;
+            display: none;
+        }
+
+        .mobile-menu.show {
+            display: block;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 12px;
+            color: #2c3e50;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        .mobile-menu a:hover {
+            background-color: #f8f9fa;
+        }
+
+        .mobile-menu a:focus {
+            outline: 3px solid #3498db;
+            outline-offset: -3px;
+        }
+
+        /* Code block styling */
+        .code-block {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            line-height: 1.4;
+        }
+
+        .code-block .good-code {
+            color: #2ecc71;
+        }
+
+        .code-block .comment {
+            color: #95a5a6;
+        }
+
+        .info-box {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            color: #1565c0;
+        }
+    </style>
+</head>
+<body>
+    <h1>ARIA Expanded for Dropdown Menus - Joe's Pizza</h1>
+
+    <div class="info-box">
+        <h3>What is aria-expanded?</h3>
+        <p>
+            <strong>aria-expanded</strong> indicates whether expandable content is currently open or closed.
+            It's a boolean attribute that screen readers use to announce the state of interactive elements.
+        </p>
+        <p><strong>Values:</strong></p>
+        <ul>
+            <li><code>aria-expanded="false"</code> → Content is collapsed/hidden</li>
+            <li><code>aria-expanded="true"</code> → Content is expanded/visible</li>
+        </ul>
+        <p><strong>Screen reader announcement:</strong></p>
+        <ul>
+            <li>When false: "Menu button, collapsed"</li>
+            <li>When true: "Menu button, expanded"</li>
+        </ul>
+    </div>
+
+    <!-- EXAMPLE 1: Navigation dropdown menu -->
+    <div class="example-section">
+        <h2>Example 1: Navigation Dropdown Menu</h2>
+
+        <div class="pizza-header">
+            <nav class="nav-container">
+                <div class="logo">🍕 Joe's Pizza</div>
+                <ul class="main-nav">
+                    <li class="nav-item">
+                        <button
+                            class="dropdown-button"
+                            aria-expanded="false"
+                            aria-controls="menu-dropdown"
+                            id="menu-button"
+                        >
+                            Menu
+                            <span class="dropdown-arrow">▼</span>
+                        </button>
+                        <div class="dropdown-menu" id="menu-dropdown">
+                            <a href="#pizzas">Pizzas</a>
+                            <a href="#appetizers">Appetizers</a>
+                            <a href="#salads">Salads</a>
+                            <a href="#desserts">Desserts</a>
+                            <a href="#drinks">Drinks</a>
+                        </div>
+                    </li>
+
+                    <li class="nav-item">
+                        <button
+                            class="dropdown-button"
+                            aria-expanded="false"
+                            aria-controls="locations-dropdown"
+                            id="locations-button"
+                        >
+                            Locations
+                            <span class="dropdown-arrow">▼</span>
+                        </button>
+                        <div class="dropdown-menu" id="locations-dropdown">
+                            <a href="#downtown">Downtown</a>
+                            <a href="#uptown">Uptown</a>
+                            <a href="#westside">West Side</a>
+                            <a href="#eastside">East Side</a>
+                        </div>
+                    </li>
+
+                    <li class="nav-item">
+                        <button
+                            class="dropdown-button"
+                            aria-expanded="false"
+                            aria-controls="account-dropdown"
+                            id="account-button"
+                        >
+                            Account
+                            <span class="dropdown-arrow">▼</span>
+                        </button>
+                        <div class="dropdown-menu" id="account-dropdown">
+                            <a href="#orders">My Orders</a>
+                            <a href="#profile">Profile</a>
+                            <a href="#rewards">Rewards</a>
+                            <a href="#logout">Logout</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <p style="color: #7f8c8d; margin: 15px 0;">
+            ✅ Click any menu button. Notice:<br>
+            - aria-expanded changes from "false" to "true"<br>
+            - Arrow rotates to indicate state<br>
+            - Screen readers announce "expanded" or "collapsed"
+        </p>
+
+        <div class="code-block">
+<span class="comment">&lt;!-- Button that controls dropdown --&gt;</span>
+<span class="good-code">&lt;button</span>
+<span class="good-code">  class="dropdown-button"</span>
+<span class="good-code">  aria-expanded="false"</span>
+<span class="good-code">  aria-controls="menu-dropdown"</span>
+<span class="good-code">  id="menu-button"</span>
+<span class="good-code">&gt;</span>
+<span class="good-code">  Menu</span>
+<span class="good-code">  &lt;span class="dropdown-arrow"&gt;▼&lt;/span&gt;</span>
+<span class="good-code">&lt;/button&gt;</span>
+
+<span class="comment">&lt;!-- Dropdown content (controlled by button) --&gt;</span>
+<span class="good-code">&lt;div class="dropdown-menu" id="menu-dropdown"&gt;</span>
+<span class="good-code">  &lt;a href="#pizzas"&gt;Pizzas&lt;/a&gt;</span>
+<span class="good-code">  &lt;a href="#appetizers"&gt;Appetizers&lt;/a&gt;</span>
+<span class="good-code">&lt;/div&gt;</span>
+
+<span class="comment">// JavaScript to toggle dropdown</span>
+<span class="good-code">button.addEventListener('click', function() {</span>
+<span class="good-code">  const expanded = button.getAttribute('aria-expanded') === 'true';</span>
+<span class="good-code">  button.setAttribute('aria-expanded', !expanded);</span>
+<span class="good-code">  dropdown.classList.toggle('show');</span>
+<span class="good-code">});</span>
+        </div>
+    </div>
+
+    <!-- EXAMPLE 2: Accordion (FAQ section) -->
+    <div class="example-section">
+        <h2>Example 2: Accordion FAQ Section</h2>
+
+        <div class="accordion">
+            <div class="accordion-item">
+                <button
+                    class="accordion-button"
+                    aria-expanded="false"
+                    aria-controls="faq-1"
+                    id="faq-button-1"
+                >
+                    <span>What are your delivery hours?</span>
+                    <span class="accordion-icon">▼</span>
+                </button>
+                <div class="accordion-content" id="faq-1">
+                    <p>We deliver from 11 AM to 11 PM, 7 days a week. Last orders are accepted at 10:30 PM.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button
+                    class="accordion-button"
+                    aria-expanded="false"
+                    aria-controls="faq-2"
+                    id="faq-button-2"
+                >
+                    <span>Do you offer gluten-free pizza?</span>
+                    <span class="accordion-icon">▼</span>
+                </button>
+                <div class="accordion-content" id="faq-2">
+                    <p>Yes! We offer 10" gluten-free crust made in a dedicated area. Available for all specialty pizzas. Add $3 to regular price.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button
+                    class="accordion-button"
+                    aria-expanded="false"
+                    aria-controls="faq-3"
+                    id="faq-button-3"
+                >
+                    <span>How do I track my order?</span>
+                    <span class="accordion-icon">▼</span>
+                </button>
+                <div class="accordion-content" id="faq-3">
+                    <p>After placing your order, you'll receive a text with a tracking link. You can also log into your account and view "My Orders" for real-time status updates.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button
+                    class="accordion-button"
+                    aria-expanded="false"
+                    aria-controls="faq-4"
+                    id="faq-button-4"
+                >
+                    <span>What is your refund policy?</span>
+                    <span class="accordion-icon">▼</span>
+                </button>
+                <div class="accordion-content" id="faq-4">
+                    <p>If you're not satisfied with your order, contact us within 24 hours. We'll either remake your pizza or provide a full refund. Customer satisfaction is our priority!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="code-block">
+<span class="comment">&lt;!-- Accordion button --&gt;</span>
+<span class="good-code">&lt;button</span>
+<span class="good-code">  class="accordion-button"</span>
+<span class="good-code">  aria-expanded="false"</span>
+<span class="good-code">  aria-controls="faq-1"</span>
+<span class="good-code">&gt;</span>
+<span class="good-code">  What are your delivery hours?</span>
+<span class="good-code">&lt;/button&gt;</span>
+
+<span class="comment">&lt;!-- Accordion content (initially hidden) --&gt;</span>
+<span class="good-code">&lt;div class="accordion-content" id="faq-1"&gt;</span>
+<span class="good-code">  &lt;p&gt;We deliver from 11 AM to 11 PM...&lt;/p&gt;</span>
+<span class="good-code">&lt;/div&gt;</span>
+        </div>
+    </div>
+
+    <!-- EXAMPLE 3: Mobile menu toggle -->
+    <div class="example-section">
+        <h2>Example 3: Mobile Menu Toggle</h2>
+
+        <button
+            class="mobile-menu-button"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            id="mobile-menu-button"
+        >
+            <span>☰</span>
+            <span>Menu</span>
+        </button>
+
+        <nav class="mobile-menu" id="mobile-nav">
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#locations">Locations</a>
+            <a href="#catering">Catering</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="code-block">
+<span class="comment">&lt;!-- Mobile menu toggle button --&gt;</span>
+<span class="good-code">&lt;button</span>
+<span class="good-code">  class="mobile-menu-button"</span>
+<span class="good-code">  aria-expanded="false"</span>
+<span class="good-code">  aria-controls="mobile-nav"</span>
+<span class="good-code">&gt;</span>
+<span class="good-code">  ☰ Menu</span>
+<span class="good-code">&lt;/button&gt;</span>
+
+<span class="comment">&lt;!-- Mobile navigation (hidden by default) --&gt;</span>
+<span class="good-code">&lt;nav class="mobile-menu" id="mobile-nav"&gt;</span>
+<span class="good-code">  &lt;a href="#home"&gt;Home&lt;/a&gt;</span>
+<span class="good-code">  &lt;a href="#menu"&gt;Menu&lt;/a&gt;</span>
+<span class="good-code">&lt;/nav&gt;</span>
+        </div>
+    </div>
+
+    <!-- Best practices -->
+    <div class="info-box">
+        <h3>Best Practices for aria-expanded</h3>
+        <ul>
+            <li><strong>Always Start with "false":</strong> Unless content should be open by default</li>
+            <li><strong>Use with aria-controls:</strong> Connect button to content it controls</li>
+            <li><strong>Update with JavaScript:</strong> Change aria-expanded when content shows/hides</li>
+            <li><strong>Provide Visual Indicators:</strong> Arrow rotation, color change, etc.</li>
+            <li><strong>Keyboard Accessible:</strong> Works with Enter and Space keys</li>
+            <li><strong>One Expanded at a Time (Optional):</strong> For accordions, consider closing others when opening one</li>
+        </ul>
+    </div>
+
+    <script>
+        // TEACHING NOTE: This JavaScript demonstrates how to properly update aria-expanded
+
+        // DROPDOWN MENU FUNCTIONALITY
+        document.querySelectorAll('.dropdown-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+
+                // Get the dropdown menu this button controls
+                const menuId = button.getAttribute('aria-controls');
+                const menu = document.getElementById(menuId);
+
+                // Check current state
+                const isExpanded = button.getAttribute('aria-expanded') === 'true';
+
+                // Close all other dropdowns first
+                document.querySelectorAll('.dropdown-button').forEach(otherButton => {
+                    if (otherButton !== button) {
+                        otherButton.setAttribute('aria-expanded', 'false');
+                        const otherId = otherButton.getAttribute('aria-controls');
+                        document.getElementById(otherId).classList.remove('show');
+                    }
+                });
+
+                // Toggle this dropdown
+                button.setAttribute('aria-expanded', !isExpanded);
+                menu.classList.toggle('show');
+            });
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function() {
+            document.querySelectorAll('.dropdown-button').forEach(button => {
+                button.setAttribute('aria-expanded', 'false');
+                const menuId = button.getAttribute('aria-controls');
+                document.getElementById(menuId).classList.remove('show');
+            });
+        });
+
+        // ACCORDION FUNCTIONALITY
+        document.querySelectorAll('.accordion-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const contentId = button.getAttribute('aria-controls');
+                const content = document.getElementById(contentId);
+                const isExpanded = button.getAttribute('aria-expanded') === 'true';
+
+                // Toggle this accordion item
+                button.setAttribute('aria-expanded', !isExpanded);
+                content.classList.toggle('show');
+
+                // OPTIONAL: Close other accordion items (uncomment if you want this behavior)
+                // document.querySelectorAll('.accordion-button').forEach(otherButton => {
+                //     if (otherButton !== button) {
+                //         otherButton.setAttribute('aria-expanded', 'false');
+                //         const otherId = otherButton.getAttribute('aria-controls');
+                //         document.getElementById(otherId).classList.remove('show');
+                //     }
+                // });
+            });
+        });
+
+        // MOBILE MENU FUNCTIONALITY
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-nav');
+
+        mobileMenuButton.addEventListener('click', function() {
+            const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true';
+            mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
+            mobileMenu.classList.toggle('show');
+        });
+
+        // KEYBOARD ACCESSIBILITY
+        // Escape key closes all dropdowns
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.dropdown-button').forEach(button => {
+                    button.setAttribute('aria-expanded', 'false');
+                    const menuId = button.getAttribute('aria-controls');
+                    document.getElementById(menuId).classList.remove('show');
+                });
+
+                mobileMenuButton.setAttribute('aria-expanded', 'false');
+                mobileMenu.classList.remove('show');
+            }
+        });
+
+        /*
+        TEACHING NOTE FOR INSTRUCTORS:
+
+        Key JavaScript concepts to emphasize:
+        1. getAttribute('aria-expanded') returns a STRING "true" or "false", not boolean
+        2. Always update aria-expanded when showing/hiding content
+        3. Use aria-controls to connect button to the element it controls
+        4. Support Escape key to close expanded content
+        5. Consider whether to allow multiple expanded items or only one at a time
+
+        Common student mistakes:
+        - Forgetting to update aria-expanded when toggling visibility
+        - Comparing to boolean true instead of string "true"
+        - Not connecting button to content with aria-controls
+        - Forgetting to make content keyboard accessible
+
+        Testing tips:
+        - Use NVDA/VoiceOver to hear "expanded" vs "collapsed"
+        - Tab through and verify keyboard navigation works
+        - Check that Escape key closes dropdowns
+        - Verify only one dropdown open at a time (if that's desired behavior)
+        */
+    </script>
+
+    <!-- TEACHING NOTES FOR INSTRUCTORS:
+
+    1. LIVE DEMONSTRATION:
+       - Open browser DevTools (F12)
+       - Click dropdown button
+       - Show aria-expanded changing in Elements panel
+       - Turn on screen reader (NVDA/VoiceOver)
+       - Tab to button and hear "collapsed" or "expanded"
+
+    2. COMMON STUDENT QUESTIONS:
+       Q: "Why do I need aria-expanded if I can see the menu is open?"
+       A: Screen reader users can't see. aria-expanded tells them the state.
+
+       Q: "Can I use aria-expanded on divs?"
+       A: Use it on the BUTTON that controls expansion, not the content itself.
+
+       Q: "What's the difference between aria-expanded and aria-hidden?"
+       A: aria-expanded is on the BUTTON (is it expanded?), aria-hidden is on CONTENT (is it hidden?).
+
+    3. HANDS-ON EXERCISE:
+       - Give students a static dropdown (no JavaScript)
+       - Have them add aria-expanded and aria-controls
+       - Write JavaScript to toggle aria-expanded
+       - Test with screen reader
+
+    4. REAL-WORLD CONNECTION:
+       - Amazon navigation menus
+       - Mobile app hamburger menus
+       - Accordion FAQs on help pages
+       - All use aria-expanded!
+
+    5. DEBUGGING TIP:
+       If dropdown works visually but screen reader doesn't announce state:
+       - Check aria-expanded is on the BUTTON (not the menu)
+       - Verify aria-expanded is "true" or "false" (string, not boolean)
+       - Make sure JavaScript updates aria-expanded when toggling
+
+    6. PORTFOLIO PROJECT TIP:
+       Any expandable content (menus, accordions, show/hide sections) must:
+       - Start with aria-expanded="false"
+       - Update with JavaScript when expanded/collapsed
+       - Use aria-controls to connect button to content
+       - Work with keyboard (Enter, Space, Escape)
+    -->
+</body>
+</html>

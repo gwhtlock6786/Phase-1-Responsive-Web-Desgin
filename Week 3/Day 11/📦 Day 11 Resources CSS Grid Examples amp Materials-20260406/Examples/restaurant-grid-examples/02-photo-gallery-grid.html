@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Photo Gallery Grid</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 2rem;
+      background: #1a1a1a;
+    }
+
+    .gallery-header {
+      text-align: center;
+      color: white;
+      margin-bottom: 2rem;
+    }
+
+    .gallery-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* PHOTO GALLERY GRID - Instagram Style */
+    .photo-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .photo-card {
+      position: relative;
+      aspect-ratio: 1; /* Square photos (Instagram style) */
+      background: #2c2c2c;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(255,255,255,0.1);
+    }
+
+    /* Placeholder "images" with gradient and text */
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: white;
+      font-weight: bold;
+    }
+
+    /* Different colored gradients for visual variety */
+    .photo-1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .photo-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+    .photo-3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+    .photo-4 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+    .photo-5 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+    .photo-6 { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+    .photo-7 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+    .photo-8 { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); }
+    .photo-9 { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      padding: 1rem;
+      color: white;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .photo-card:hover .photo-caption {
+      opacity: 1;
+    }
+
+    .code-explanation {
+      max-width: 1400px;
+      margin: 3rem auto 0;
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+    }
+
+    .code-snippet {
+      background: #2c2c2c;
+      color: #f8f8f2;
+      padding: 1rem;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      margin: 1rem 0;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="gallery-header">
+    <h1>Restaurant Gallery</h1>
+    <p>Our Delicious Dishes & Atmosphere</p>
+  </header>
+
+  <div class="photo-gallery">
+    <div class="photo-card">
+      <div class="photo-placeholder photo-1">Signature Steak</div>
+      <div class="photo-caption">
+        <strong>Grilled Ribeye</strong>
+        <p style="font-size: 0.875rem; margin: 0.25rem 0 0;">Perfectly seasoned</p>
+      </div>
+    </div>
+
+    <div class="photo-card">
+      <div class="photo-placeholder photo-2">Fresh Pasta</div>
+      <div class="photo-caption">
+        <strong>Homemade Pasta</strong>
+        <p style="font-size: 0.875rem; margin: 0.25rem 0 0;">Made daily</p>
+      </div>
+    </div>
+
+    <div class="photo-card">
+      <div class="photo-placeholder photo-3">Seafood Platter</div>
+      <div class="photo-caption">
+        <strong>Ocean Fresh</strong>
+        <p style="font-size: 0.875rem; margin: 0.25rem 0 0;">Catch of the day</p>
+      </div>
+    </div>
+
+    <div class="photo-card">
+      <div class="photo-placeholder photo-4">Dessert Special</div>
+      <div class="photo-caption">
+        <strong>Chocolate Lava Cake</strong>
+        <p style="font-size: 0.875rem; margin: 0.25rem 0 0;">Warm and gooey</p>
+      </div>
+    </div>
+
+    <div class="photo-card">
+      <div class="photo-placeholder photo-5">Craft Cocktails</div>
+      <div class="photo-caption">
+        <strong>Signature Drinks</strong>
+        <p style="font-size: 0.875rem; margin: 0.25rem 0 0;">Expertly mixed</p>
+      </div>
+    </div>
+
+    <div class="photo-card">
+      <div class="photo-placeholder photo-6">Outdoor Seating</div>
+      <div class="photo-caption">
+        <strong>Al Fresco Dining</strong>
+        <p style="font-size: 0.875rem; margin: 0.25rem 0 0;">Beautiful patio</p>
+      </div>
+    </div>
+
+    <div class="photo-card">
+      <div class="photo-placeholder photo-7">Brunch Special</div>
+      <div class="photo-caption">
+        <strong>Weekend Brunch</strong>
+        <p style="font-size: 0.875rem; margin: 0.25rem 0 0;">Sat & Sun 10am-2pm</p>
+      </div>
+    </div>
+
+    <div class="photo-card">
+      <div class="photo-placeholder photo-8">Chef's Table</div>
+      <div class="photo-caption">
+        <strong>Private Dining</strong>
+        <p style="font-size: 0.875rem; margin: 0.25rem 0 0;">Book in advance</p>
+      </div>
+    </div>
+
+    <div class="photo-card">
+      <div class="photo-placeholder photo-9">Wine Cellar</div>
+      <div class="photo-caption">
+        <strong>Extensive Wine List</strong>
+        <p style="font-size: 0.875rem; margin: 0.25rem 0 0;">200+ selections</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="code-explanation">
+    <h2>Why This Grid Pattern is Perfect for Photo Galleries:</h2>
+    <div class="code-snippet">
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.photo-card {
+  aspect-ratio: 1; /* Makes square photos like Instagram */
+}
+    </div>
+
+    <h3>Key Features:</h3>
+    <ul>
+      <li><strong>Responsive:</strong> Adapts from 1 to 5 columns based on screen width</li>
+      <li><strong>Square Photos:</strong> <code>aspect-ratio: 1</code> maintains consistent Instagram-style squares</li>
+      <li><strong>Hover Effects:</strong> Captions appear on hover (professional touch)</li>
+      <li><strong>Auto-Layout:</strong> Adding photos? Grid adjusts automatically</li>
+      <li><strong>Real-World:</strong> Every restaurant, hotel, and service business uses this pattern</li>
+    </ul>
+
+    <h3>Service Industry Connection:</h3>
+    <p>This is exactly how Instagram, food delivery apps, and restaurant websites display food photos. Employers expect this skill!</p>
+
+    <h3>Try This:</h3>
+    <ol>
+      <li>Hover over photos to see captions appear</li>
+      <li>Resize window - watch grid adapt from 1 to 5 columns</li>
+      <li>Inspect element in DevTools - see the Grid overlay</li>
+    </ol>
+  </div>
+
+</body>
+</html>

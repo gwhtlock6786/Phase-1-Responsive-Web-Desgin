@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traditional CSS Button</title>
+  <style>
+    body {
+      background-color: #f3f4f6;
+      padding: 32px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      background-color: white;
+      padding: 32px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: bold;
+      color: #1f2937;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .button {
+      padding: 12px 24px;
+      background-color: #3b82f6;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .button:hover {
+      background-color: #2563eb;
+    }
+    .code-block {
+      background-color: #f3f4f6;
+      padding: 16px;
+      border-radius: 4px;
+      margin-top: 24px;
+    }
+    .code-block code {
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      color: #374151;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Traditional CSS Approach</h1>
+    <button class="button">Click Me</button>
+
+    <div class="code-block">
+      <p style="font-weight: 600; margin-bottom: 8px;">CSS Required:</p>
+      <code>.button {
+  padding: 12px 24px;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.button:hover {
+  background-color: #2563eb;
+}</code>
+    </div>
+
+    <p style="margin-top: 24px; color: #6b7280; font-size: 14px;">
+      <strong>Requires:</strong> Separate CSS file, naming the class, writing multiple properties
+    </p>
+  </div>
+</body>
+</html>

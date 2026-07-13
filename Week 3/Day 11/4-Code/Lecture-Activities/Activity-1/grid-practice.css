@@ -1,0 +1,14 @@
+.grid-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+.grid-item {
+  background: #3498db;
+  color: white;
+  padding: 2rem;
+  text-align: center;
+  font-size: 1.5rem;
+  border-radius: 8px;
+}

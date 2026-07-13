@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tailwind Alert Components</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-8">
+  <div class="max-w-4xl mx-auto space-y-6">
+    <h1 class="text-3xl font-bold text-gray-800 mb-8 text-center">Tailwind Alert Messages</h1>
+
+    <!-- Success Alert -->
+    <div class="bg-green-100 border-l-4 border-green-500 text-green-800 p-4 rounded">
+      <p class="font-semibold">Success!</p>
+      <p class="text-sm">Your order has been confirmed and will be ready in 20 minutes.</p>
+    </div>
+
+    <!-- Info Alert -->
+    <div class="bg-blue-100 border-l-4 border-blue-500 text-blue-800 p-4 rounded">
+      <p class="font-semibold">Information</p>
+      <p class="text-sm">We're open today until 10 PM. Kitchen closes at 9:30 PM.</p>
+    </div>
+
+    <!-- Warning Alert -->
+    <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-800 p-4 rounded">
+      <p class="font-semibold">Warning</p>
+      <p class="text-sm">Limited seating available. We recommend making a reservation.</p>
+    </div>
+
+    <!-- Error Alert -->
+    <div class="bg-red-100 border-l-4 border-red-500 text-red-800 p-4 rounded">
+      <p class="font-semibold">Error</p>
+      <p class="text-sm">Your payment was declined. Please try a different payment method.</p>
+    </div>
+
+    <!-- Alert with Close Button -->
+    <div class="bg-blue-500 text-white p-4 rounded-lg shadow-lg flex items-center justify-between">
+      <div>
+        <p class="font-semibold">New Menu Items!</p>
+        <p class="text-sm text-blue-100">Check out our seasonal specials this week.</p>
+      </div>
+      <button class="text-white hover:text-blue-200 text-2xl">&times;</button>
+    </div>
+  </div>
+</body>
+</html>

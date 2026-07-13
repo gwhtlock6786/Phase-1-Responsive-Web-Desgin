@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justify-Content: Horizontal Spacing Control</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #2980b9;
+            margin-top: 40px;
+        }
+
+        .explanation {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        /*
+        JUSTIFY-CONTENT: Controls spacing ALONG the main axis (horizontal by default)
+
+        Think of it like arranging coffee cups on a cafe counter:
+        - flex-start = all cups pushed to the left side
+        - flex-end = all cups pushed to the right side
+        - center = all cups grouped in the middle
+        - space-between = cups spread out, one at each end, others evenly spaced
+        - space-around = cups have equal space on both sides
+        - space-evenly = all gaps are exactly equal
+        */
+
+        /* Base flex container - ALL examples use this */
+        .flex-container {
+            display: flex;
+            background-color: #ecf0f1;
+            border: 3px dashed #7f8c8d;
+            padding: 20px;
+            margin-bottom: 30px;
+            min-height: 120px;
+        }
+
+        /* Menu items that go inside containers */
+        .menu-item {
+            background-color: white;
+            border: 2px solid #e74c3c;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        /* JUSTIFY-CONTENT VALUE: flex-start (default) */
+        .justify-start {
+            justify-content: flex-start; /* Items packed at the START (left side) */
+        }
+
+        /* JUSTIFY-CONTENT VALUE: flex-end */
+        .justify-end {
+            justify-content: flex-end; /* Items packed at the END (right side) */
+        }
+
+        /* JUSTIFY-CONTENT VALUE: center */
+        .justify-center {
+            justify-content: center; /* Items grouped in the CENTER */
+        }
+
+        /* JUSTIFY-CONTENT VALUE: space-between */
+        .justify-between {
+            justify-content: space-between;
+            /*
+            First item at start, last item at end,
+            remaining space distributed BETWEEN items
+            */
+        }
+
+        /* JUSTIFY-CONTENT VALUE: space-around */
+        .justify-around {
+            justify-content: space-around;
+            /*
+            Equal space AROUND each item
+            (space on left and right of each item)
+            */
+        }
+
+        /* JUSTIFY-CONTENT VALUE: space-evenly */
+        .justify-evenly {
+            justify-content: space-evenly;
+            /*
+            ALL gaps are exactly equal
+            (including gaps at the edges)
+            */
+        }
+
+        .analogy-box {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .code-box {
+            background-color: #263238;
+            color: #aed581;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .visual-aid {
+            background-color: #fff;
+            border: 2px solid #9c27b0;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Justify-Content: Controlling Horizontal Spacing</h1>
+
+    <div class="explanation">
+        <strong>What is justify-content?</strong><br>
+        It controls how flex items are spaced HORIZONTALLY (along the main axis).<br>
+        You apply it to the CONTAINER (parent), not the items (children).
+    </div>
+
+    <div class="analogy-box">
+        <strong>Restaurant Analogy:</strong><br>
+        Imagine you have 3 plates to arrange on a long serving counter:
+        <ul>
+            <li><strong>flex-start</strong> = Push all plates to the left end of the counter</li>
+            <li><strong>flex-end</strong> = Push all plates to the right end of the counter</li>
+            <li><strong>center</strong> = Group all plates in the middle of the counter</li>
+            <li><strong>space-between</strong> = One plate at each end, one in the middle, maximum spread</li>
+            <li><strong>space-around</strong> = Each plate has equal space around it (like personal space)</li>
+            <li><strong>space-evenly</strong> = All gaps between plates are exactly the same size</li>
+        </ul>
+    </div>
+
+    <h2>Value 1: flex-start (Default Behavior)</h2>
+    <p>Items packed at the START of the container (left side for English readers):</p>
+    <div class="flex-container justify-start">
+        <div class="menu-item">🍕 Pizza</div>
+        <div class="menu-item">🍝 Pasta</div>
+        <div class="menu-item">🥗 Salad</div>
+    </div>
+    <div class="code-box">
+        .container {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;justify-content: flex-start; /* Items hug the left side */
+        }
+    </div>
+
+    <h2>Value 2: flex-end</h2>
+    <p>Items packed at the END of the container (right side):</p>
+    <div class="flex-container justify-end">
+        <div class="menu-item">🍕 Pizza</div>
+        <div class="menu-item">🍝 Pasta</div>
+        <div class="menu-item">🥗 Salad</div>
+    </div>
+    <div class="code-box">
+        .container {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;justify-content: flex-end; /* Items hug the right side */
+        }
+    </div>
+
+    <h2>Value 3: center (Most Common for Buttons/Navigation)</h2>
+    <p>Items grouped in the CENTER of the container:</p>
+    <div class="flex-container justify-center">
+        <div class="menu-item">🍕 Pizza</div>
+        <div class="menu-item">🍝 Pasta</div>
+        <div class="menu-item">🥗 Salad</div>
+    </div>
+    <div class="code-box">
+        .container {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;justify-content: center; /* Items centered horizontally */
+        }
+    </div>
+    <div class="analogy-box">
+        <strong>Social Media Example:</strong> Instagram's "Like, Comment, Share" buttons are centered below posts using this technique!
+    </div>
+
+    <h2>Value 4: space-between (Great for Navigation Bars)</h2>
+    <p>Items spread out with MAXIMUM spacing. First and last items touch the edges:</p>
+    <div class="flex-container justify-between">
+        <div class="menu-item">🍕 Pizza</div>
+        <div class="menu-item">🍝 Pasta</div>
+        <div class="menu-item">🥗 Salad</div>
+    </div>
+    <div class="code-box">
+        .container {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;justify-content: space-between; /* Maximum spread */
+        }
+    </div>
+    <div class="visual-aid">
+        <strong>Use Case:</strong> Navigation bars where you want the logo on the far left and menu items on the far right.<br>
+        Example: <code>[LOGO] _____________________ [Home] [Menu] [Contact]</code>
+    </div>
+
+    <h2>Value 5: space-around</h2>
+    <p>Equal space AROUND each item (think of it as personal space bubbles):</p>
+    <div class="flex-container justify-around">
+        <div class="menu-item">🍕 Pizza</div>
+        <div class="menu-item">🍝 Pasta</div>
+        <div class="menu-item">🥗 Salad</div>
+    </div>
+    <div class="code-box">
+        .container {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;justify-content: space-around; /* Equal space around each item */
+        }
+    </div>
+    <div class="visual-aid">
+        <strong>Notice:</strong> The space at the edges is HALF the space between items.<br>
+        Why? Each item has equal space on its left and right. Edge items have space on only one side facing the gap.
+    </div>
+
+    <h2>Value 6: space-evenly (Perfect Equal Gaps)</h2>
+    <p>ALL gaps are EXACTLY equal (including edge gaps):</p>
+    <div class="flex-container justify-evenly">
+        <div class="menu-item">🍕 Pizza</div>
+        <div class="menu-item">🍝 Pasta</div>
+        <div class="menu-item">🥗 Salad</div>
+    </div>
+    <div class="code-box">
+        .container {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;justify-content: space-evenly; /* All gaps perfectly equal */
+        }
+    </div>
+
+    <h2>Quick Decision Guide: When to Use Each Value</h2>
+    <div class="visual-aid">
+        <strong>flex-start:</strong> When you want items grouped on the left (default, often not specified)<br><br>
+        <strong>flex-end:</strong> When you want items grouped on the right (rare, but useful for "Log Out" buttons)<br><br>
+        <strong>center:</strong> When you want items centered (great for call-to-action buttons, hero sections)<br><br>
+        <strong>space-between:</strong> When you want maximum spread (perfect for nav bars: logo left, links right)<br><br>
+        <strong>space-around:</strong> When you want breathing room around items (good for icon rows)<br><br>
+        <strong>space-evenly:</strong> When you want perfectly equal gaps (great for symmetric designs)
+    </div>
+
+    <h2>Real-World Example: Restaurant Website Navigation</h2>
+    <p>Here's how you'd use space-between for a typical header:</p>
+    <div style="display: flex; justify-content: space-between; align-items: center; background-color: #2c3e50; color: white; padding: 20px; border-radius: 8px;">
+        <div style="font-size: 1.5em; font-weight: bold;">🍝 Bella's Kitchen</div>
+        <div style="display: flex; gap: 20px;">
+            <span>Home</span>
+            <span>Menu</span>
+            <span>About</span>
+            <span>Contact</span>
+        </div>
+    </div>
+    <div class="code-box" style="margin-top: 10px;">
+        .header {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;justify-content: space-between; /* Logo left, nav right */
+        }<br><br>
+        .nav-links {<br>
+        &nbsp;&nbsp;display: flex;<br>
+        &nbsp;&nbsp;gap: 20px; /* Space between navigation items */
+        }
+    </div>
+
+    <div class="explanation">
+        <strong>Key Takeaways:</strong>
+        <ul>
+            <li>justify-content controls HORIZONTAL spacing (left-to-right)</li>
+            <li>It goes on the CONTAINER, not the items</li>
+            <li>Most common values: center, space-between, flex-start</li>
+            <li>space-between is perfect for navigation bars</li>
+            <li>center is perfect for buttons and call-to-action elements</li>
+        </ul>
+    </div>
+
+    <div class="analogy-box">
+        <strong>Next Up:</strong> File 03 will show you <code>align-items</code> which controls VERTICAL spacing (top-to-bottom). Together, justify-content and align-items give you complete control over flex item positioning!
+    </div>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bella Vista Italian Restaurant - Authentic Italian Cuisine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans">
+
+  <!-- NAVIGATION BAR -->
+  <!-- This top navigation provides quick access to page sections -->
+  <nav class="bg-red-800 text-white py-4 px-6 fixed w-full top-0 z-50 shadow-md">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <!-- Restaurant Logo/Name -->
+      <h1 class="text-2xl font-bold">Bella Vista</h1>
+
+      <!-- Navigation Links - hidden on mobile, visible on medium screens and up -->
+      <div class="hidden md:flex gap-6">
+        <a href="#menu" class="hover:text-yellow-300 transition-colors">Menu</a>
+        <a href="#about" class="hover:text-yellow-300 transition-colors">About</a>
+        <a href="#contact" class="hover:text-yellow-300 transition-colors">Contact</a>
+      </div>
+
+      <!-- CTA Button -->
+      <a href="#contact" class="bg-yellow-500 text-red-900 px-6 py-2 rounded-full font-semibold hover:bg-yellow-400 transition-colors">
+        Reserve Table
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <!-- Full-screen attention-grabbing section with main message and primary CTA -->
+  <!-- The pt-20 adds padding-top to account for the fixed navigation bar -->
+  <section class="hero h-screen flex items-center justify-center bg-gradient-to-br from-red-900 via-red-700 to-orange-600 text-white text-center px-6 pt-20">
+    <div class="max-w-4xl mx-auto">
+      <!-- Main Headline - largest text on the page -->
+      <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+        Bella Vista Italian Restaurant
+      </h1>
+
+      <!-- Tagline - supports the headline with additional context -->
+      <p class="text-xl md:text-3xl mb-8 font-light">
+        Authentic Italian Cuisine in the Heart of Downtown
+      </p>
+
+      <!-- Subheadline - adds emotional appeal -->
+      <p class="text-lg md:text-xl mb-10 text-gray-100">
+        Family recipes passed down through four generations
+      </p>
+
+      <!-- Primary Call-to-Action Button -->
+      <!-- The contrasting white color makes it stand out against the dark background -->
+      <a href="#contact" class="bg-white text-red-900 px-10 py-4 rounded-full text-xl font-bold hover:bg-gray-100 inline-block transition-all transform hover:scale-105">
+        Make Reservation
+      </a>
+    </div>
+  </section>
+
+  <!-- MENU HIGHLIGHTS SECTION -->
+  <!-- Grid of featured dishes - responsive from 1 column (mobile) to 4 columns (desktop) -->
+  <section id="menu" class="py-20 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Header -->
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 text-gray-800">
+        Our Signature Dishes
+      </h2>
+      <p class="text-center text-gray-600 mb-12 text-lg">
+        Prepared fresh daily with imported Italian ingredients
+      </p>
+
+      <!-- Menu Grid -->
+      <!-- grid-cols-1: 1 column on mobile, md:grid-cols-2: 2 columns on tablets, lg:grid-cols-4: 4 columns on desktop -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <!-- Menu Item Card 1 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+          <!-- Emoji Icon - simple visual identifier -->
+          <div class="text-6xl mb-4 text-center">🍝</div>
+
+          <!-- Dish Name -->
+          <h3 class="text-2xl font-bold mb-3 text-gray-800 text-center">
+            Homemade Pasta
+          </h3>
+
+          <!-- Description -->
+          <p class="text-gray-600 text-center leading-relaxed">
+            Fresh pasta made daily. Try our signature Fettuccine Alfredo with roasted garlic and imported Parmigiano-Reggiano.
+          </p>
+        </div>
+
+        <!-- Menu Item Card 2 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+          <div class="text-6xl mb-4 text-center">🍕</div>
+          <h3 class="text-2xl font-bold mb-3 text-gray-800 text-center">
+            Wood-Fired Pizza
+          </h3>
+          <p class="text-gray-600 text-center leading-relaxed">
+            Authentic Neapolitan pizza baked in our imported Italian wood-fired oven. Crispy crust, fresh mozzarella, San Marzano tomatoes.
+          </p>
+        </div>
+
+        <!-- Menu Item Card 3 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+          <div class="text-6xl mb-4 text-center">🥩</div>
+          <h3 class="text-2xl font-bold mb-3 text-gray-800 text-center">
+            Osso Buco
+          </h3>
+          <p class="text-gray-600 text-center leading-relaxed">
+            Braised veal shanks cooked low and slow in white wine, vegetables, and broth. Served with creamy risotto Milanese.
+          </p>
+        </div>
+
+        <!-- Menu Item Card 4 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+          <div class="text-6xl mb-4 text-center">🍰</div>
+          <h3 class="text-2xl font-bold mb-3 text-gray-800 text-center">
+            Tiramisu
+          </h3>
+          <p class="text-gray-600 text-center leading-relaxed">
+            Classic Italian dessert with espresso-soaked ladyfingers, mascarpone cream, and Dutch cocoa. Made fresh every morning.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / STORY SECTION -->
+  <!-- Alternating background color helps separate sections visually -->
+  <section id="about" class="py-20 px-6 bg-gray-100">
+    <div class="max-w-4xl mx-auto text-center">
+      <!-- Section Header -->
+      <h2 class="text-4xl md:text-5xl font-bold mb-8 text-gray-800">
+        Our Story
+      </h2>
+
+      <!-- Story Content - multiple paragraphs for readability -->
+      <div class="text-lg text-gray-700 leading-relaxed space-y-6">
+        <p>
+          Bella Vista opened its doors in 1998, bringing authentic Italian cuisine to our community. Our founder, Giovanni Rossini, grew up in a small village near Florence, where he learned to cook from his grandmother Maria.
+        </p>
+        <p>
+          Today, we honor that tradition by using the same family recipes that have been perfected over four generations. Every dish is prepared with love, using fresh ingredients sourced from local farms and specialty items imported directly from Italy.
+        </p>
+        <p>
+          When you dine at Bella Vista, you're not just having a meal - you're experiencing Italian hospitality. We treat every guest like family, because that's what we are: a family business dedicated to sharing the flavors of Italy.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION -->
+  <!-- Social proof builds trust with potential customers -->
+  <section class="py-20 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Header -->
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 text-gray-800">
+        What Our Guests Say
+      </h2>
+      <p class="text-center text-gray-600 mb-12 text-lg">
+        Real reviews from real customers
+      </p>
+
+      <!-- Testimonials Grid -->
+      <!-- grid-cols-1: single column on mobile, md:grid-cols-3: three columns on tablet/desktop -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Testimonial Card 1 -->
+        <div class="bg-gray-50 p-8 rounded-lg shadow-md">
+          <!-- Star Rating -->
+          <div class="text-yellow-500 text-2xl mb-4">★★★★★</div>
+
+          <!-- Quote -->
+          <p class="text-gray-700 mb-6 italic leading-relaxed">
+            "Best Italian food I've had outside of Italy! The pasta is incredible and the staff treats you like family. We come here for every special occasion."
+          </p>
+
+          <!-- Customer Name -->
+          <p class="font-semibold text-gray-800">
+            - Sarah M.
+          </p>
+        </div>
+
+        <!-- Testimonial Card 2 -->
+        <div class="bg-gray-50 p-8 rounded-lg shadow-md">
+          <div class="text-yellow-500 text-2xl mb-4">★★★★★</div>
+          <p class="text-gray-700 mb-6 italic leading-relaxed">
+            "The wood-fired pizza is authentic and delicious. You can taste the quality ingredients in every bite. Worth every penny!"
+          </p>
+          <p class="font-semibold text-gray-800">
+            - Michael R.
+          </p>
+        </div>
+
+        <!-- Testimonial Card 3 -->
+        <div class="bg-gray-50 p-8 rounded-lg shadow-md">
+          <div class="text-yellow-500 text-2xl mb-4">★★★★★</div>
+          <p class="text-gray-700 mb-6 italic leading-relaxed">
+            "Romantic atmosphere, attentive service, and food that melts in your mouth. Perfect for date night or celebrating with friends."
+          </p>
+          <p class="font-semibold text-gray-800">
+            - Jennifer T.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION MAP SECTION (Simulated) -->
+  <!-- In a real site, this would embed Google Maps. For offline, we use a placeholder. -->
+  <section class="py-20 px-6 bg-gray-100">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-4xl md:text-5xl font-bold mb-8 text-gray-800">
+        Visit Us Downtown
+      </h2>
+
+      <!-- Map Placeholder -->
+      <!-- In production, replace this div with an iframe containing Google Maps embed -->
+      <div class="bg-gray-300 h-64 rounded-lg flex items-center justify-center text-gray-600 mb-8">
+        <p class="text-lg">📍 Map Location Placeholder</p>
+      </div>
+
+      <!-- Address Information -->
+      <div class="text-lg text-gray-700">
+        <p class="mb-2"><strong>Address:</strong> 456 Via Roma Street, Downtown District</p>
+        <p class="mb-2"><strong>Phone:</strong> (555) 789-1234</p>
+        <p><strong>Parking:</strong> Street parking available, valet service offered</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CALL-TO-ACTION SECTION -->
+  <!-- Repeat the CTA with urgency/scarcity to drive conversions -->
+  <section class="py-20 px-6 bg-gradient-to-r from-red-900 to-orange-700 text-white text-center">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">
+        Ready for an Authentic Italian Experience?
+      </h2>
+      <p class="text-xl md:text-2xl mb-8">
+        Reserve your table today. Weekend slots fill up fast!
+      </p>
+
+      <!-- Secondary CTA Button -->
+      <a href="#contact" class="bg-white text-red-900 px-12 py-4 rounded-full text-xl font-bold hover:bg-gray-100 inline-block transition-all transform hover:scale-105">
+        Book Your Table Now
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <!-- Contains essential contact information and business details -->
+  <footer id="contact" class="bg-gray-900 text-white py-12 px-6">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 text-center md:text-left">
+
+      <!-- Contact Information Column -->
+      <div>
+        <h3 class="text-xl font-bold mb-4 text-yellow-500">Contact Us</h3>
+        <p class="mb-2">456 Via Roma Street</p>
+        <p class="mb-2">Downtown District</p>
+        <p class="mb-2">City, State 12345</p>
+        <p class="mt-4">(555) 789-1234</p>
+        <p>info@bellavista.com</p>
+      </div>
+
+      <!-- Hours Column -->
+      <div>
+        <h3 class="text-xl font-bold mb-4 text-yellow-500">Hours</h3>
+        <p class="mb-2"><strong>Monday - Thursday:</strong></p>
+        <p class="mb-4">5:00 PM - 10:00 PM</p>
+        <p class="mb-2"><strong>Friday - Saturday:</strong></p>
+        <p class="mb-4">5:00 PM - 11:00 PM</p>
+        <p class="mb-2"><strong>Sunday:</strong></p>
+        <p>4:00 PM - 9:00 PM</p>
+      </div>
+
+      <!-- Social & Legal Column -->
+      <div>
+        <h3 class="text-xl font-bold mb-4 text-yellow-500">Follow Us</h3>
+        <div class="flex justify-center md:justify-start gap-4 mb-6">
+          <a href="#" class="hover:text-yellow-500 transition-colors">Facebook</a>
+          <a href="#" class="hover:text-yellow-500 transition-colors">Instagram</a>
+          <a href="#" class="hover:text-yellow-500 transition-colors">Yelp</a>
+        </div>
+        <p class="text-gray-400 text-sm">
+          © 2024 Bella Vista Italian Restaurant. All rights reserved.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Design Browser Test</title>
+    <!--
+        PURPOSE: Test responsive layouts and media queries across browsers
+        WHAT TO CHECK:
+        - Do media queries trigger at correct breakpoints?
+        - Does layout adapt from desktop → tablet → mobile?
+        - Are images responsive?
+        - Does text remain readable at all sizes?
+        - Do navigation menus collapse properly?
+
+        HOW TO TEST:
+        - Use DevTools responsive design mode
+        - Test at 1200px (desktop), 768px (tablet), 375px (mobile)
+        - Manually resize browser window
+    -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* RESPONSIVE NAVIGATION */
+        .navbar {
+            background-color: #333;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; /* Important for mobile */
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+        }
+
+        .nav-menu a:hover {
+            background-color: #555;
+            border-radius: 4px;
+        }
+
+        /* RESPONSIVE HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem; /* Will scale down on mobile */
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero button {
+            background-color: white;
+            color: #667eea;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .hero button:hover {
+            transform: scale(1.05);
+        }
+
+        /* RESPONSIVE GRID LAYOUT */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 columns on desktop */
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .menu-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #e0e0e0; /* Placeholder */
+        }
+
+        .menu-card-content {
+            padding: 1.5rem;
+        }
+
+        .menu-card h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            color: #28a745;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        /* TESTING INSTRUCTIONS BOX */
+        .test-instructions {
+            background-color: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .test-instructions h2 {
+            color: #856404;
+            margin-bottom: 1rem;
+        }
+
+        /* TABLET BREAKPOINT (768px) */
+        @media (max-width: 768px) {
+            .nav-menu {
+                gap: 1rem; /* Reduce spacing */
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem; /* Smaller heading */
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr); /* 2 columns on tablet */
+                gap: 1.5rem;
+            }
+        }
+
+        /* MOBILE BREAKPOINT (480px) */
+        @media (max-width: 480px) {
+            .navbar {
+                flex-direction: column; /* Stack logo and menu */
+                text-align: center;
+            }
+
+            .nav-menu {
+                flex-direction: column; /* Stack menu items */
+                gap: 0.5rem;
+                margin-top: 1rem;
+                width: 100%;
+            }
+
+            .nav-menu a {
+                display: block;
+                width: 100%;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem; /* Even smaller on mobile */
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+            }
+
+            .hero button {
+                padding: 0.75rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr; /* 1 column on mobile */
+                gap: 1rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+        }
+
+        /* LARGE DESKTOP (1400px+) */
+        @media (min-width: 1400px) {
+            .menu-grid {
+                grid-template-columns: repeat(4, 1fr); /* 4 columns on large screens */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="logo">🍕 Pizza Palace</div>
+        <ul class="nav-menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1>Welcome to Pizza Palace</h1>
+        <p>Authentic Italian Pizza Made Fresh Daily</p>
+        <button>Order Now</button>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <!-- TESTING INSTRUCTIONS -->
+        <div class="test-instructions">
+            <h2>🔍 Responsive Design Testing Checklist</h2>
+            <p><strong>How to Test:</strong></p>
+            <ol style="margin-left: 2rem; color: #856404;">
+                <li>Open DevTools (F12)</li>
+                <li>Click the device toolbar icon (phone/tablet icon) or press Ctrl+Shift+M</li>
+                <li>Test at these widths:
+                    <ul>
+                        <li><strong>1920px</strong> (Desktop) → Should show 3-4 columns</li>
+                        <li><strong>768px</strong> (Tablet) → Should show 2 columns</li>
+                        <li><strong>375px</strong> (Mobile) → Should show 1 column, stacked navigation</li>
+                    </ul>
+                </li>
+                <li>Manually resize browser window and watch layout adapt</li>
+            </ol>
+            <p><strong>What to Check in Each Browser:</strong></p>
+            <ul style="margin-left: 2rem; color: #856404;">
+                <li>Do media queries trigger at the same pixel widths?</li>
+                <li>Does navigation stack vertically on mobile?</li>
+                <li>Do menu cards rearrange properly (3 → 2 → 1 columns)?</li>
+                <li>Is text readable at all sizes?</li>
+                <li>Do images scale properly?</li>
+            </ul>
+        </div>
+
+        <h2 style="text-align: center; margin: 2rem 0;">Today's Menu</h2>
+
+        <!-- RESPONSIVE GRID -->
+        <div class="menu-grid">
+            <div class="menu-card">
+                <div style="height: 200px; background-color: #ddd;"></div>
+                <div class="menu-card-content">
+                    <h3>Margherita Pizza</h3>
+                    <p>Fresh mozzarella, tomatoes, basil</p>
+                    <p class="price">$12.99</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div style="height: 200px; background-color: #ddd;"></div>
+                <div class="menu-card-content">
+                    <h3>Pepperoni Classic</h3>
+                    <p>Loaded with pepperoni and cheese</p>
+                    <p class="price">$14.99</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div style="height: 200px; background-color: #ddd;"></div>
+                <div class="menu-card-content">
+                    <h3>Veggie Supreme</h3>
+                    <p>Fresh vegetables and herbs</p>
+                    <p class="price">$13.99</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div style="height: 200px; background-color: #ddd;"></div>
+                <div class="menu-card-content">
+                    <h3>BBQ Chicken</h3>
+                    <p>Grilled chicken with BBQ sauce</p>
+                    <p class="price">$15.99</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div style="height: 200px; background-color: #ddd;"></div>
+                <div class="menu-card-content">
+                    <h3>Hawaiian</h3>
+                    <p>Ham and pineapple</p>
+                    <p class="price">$13.99</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div style="height: 200px; background-color: #ddd;"></div>
+                <div class="menu-card-content">
+                    <h3>Meat Lovers</h3>
+                    <p>Pepperoni, sausage, bacon, ham</p>
+                    <p class="price">$16.99</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DOCUMENTATION TEMPLATE -->
+        <div class="test-instructions">
+            <h2>📝 Document Your Testing Results</h2>
+            <p><strong>For each browser (Chrome, Firefox, Safari/Edge), record:</strong></p>
+            <pre style="background-color: white; padding: 1rem; border-radius: 4px; overflow-x: auto;">
+Browser: __________
+
+Desktop (1920px):
+- Number of columns: ___
+- Navigation layout: ___
+- Hero text size: ___
+
+Tablet (768px):
+- Number of columns: ___
+- Navigation changes: ___
+- Text readability: ___
+
+Mobile (375px):
+- Number of columns: ___
+- Navigation stacked?: ___
+- Button size appropriate?: ___
+
+Issues Found:
+1. ___________________________
+2. ___________________________
+3. ___________________________
+            </pre>
+        </div>
+    </div>
+
+    <!-- INSTRUCTOR NOTES:
+
+    COMMON RESPONSIVE BUGS STUDENTS MAY FIND:
+
+    1. MEDIA QUERY BREAKPOINTS:
+       - Different browsers may interpret viewport width slightly differently
+       - Safari iOS has quirks with viewport units and media queries
+       - FIX: Use standard breakpoints (768px, 480px) consistently
+
+    2. NAVIGATION NOT STACKING:
+       - flex-direction: column may not work without vendor prefixes
+       - Students may see horizontal overflow on mobile
+       - FIX: Ensure flex-wrap on parent, flex-direction on child
+
+    3. TEXT TOO SMALL ON MOBILE:
+       - Hero h1 might be unreadable at 375px width
+       - Should scale down to 1.5rem on mobile
+       - FIX: Check media query is applied (inspect in DevTools)
+
+    4. GRID NOT COLLAPSING:
+       - grid-template-columns might not change at breakpoints
+       - Safari may have issues with grid media queries
+       - FIX: Test media query syntax, ensure specificity
+
+    5. IMAGES OVERFLOWING:
+       - Images without max-width: 100% will overflow containers
+       - Different browsers handle object-fit differently
+       - FIX: Always set img { max-width: 100%; height: auto; }
+
+    6. VIEWPORT META TAG MISSING:
+       - Without <meta name="viewport">, mobile browsers show desktop version
+       - This page HAS the meta tag, but good to check
+       - FIX: Always include viewport meta tag in <head>
+
+    EXPECTED STUDENT OBSERVATIONS:
+    - "Grid switches from 3 to 2 to 1 columns correctly"
+    - "Navigation stacks on mobile in all browsers"
+    - "Text sizes are readable at all breakpoints"
+    - "No horizontal scrolling on mobile"
+    - "Buttons remain clickable (not too small) on mobile"
+
+    CROSS-BROWSER DIFFERENCES TO WATCH:
+    - Safari iOS may have different viewport height (due to browser chrome)
+    - Firefox desktop may handle flex-wrap differently than Chrome
+    - Edge may have slight differences in grid gap calculations
+
+    This file is intentionally CORRECT to give students a positive example
+    of responsive design done right. Use this as a reference for fixes.
+    -->
+
+</body>
+</html>

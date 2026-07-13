@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Coastal Seafood Bistro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">🦞 Coastal Seafood Bistro</div>
+        <nav>
+            <ul class="nav">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Contact Us</h1>
+        <p>We'd love to hear from you!</p>
+    </section>
+
+    <main class="container">
+        <h2 class="section-title">Get in Touch</h2>
+
+        <div class="info-box">
+            <h3 style="color: #2c3e50; margin-bottom: 1rem;">📞 Contact Information</h3>
+            <div style="line-height: 2;">
+                <p><strong>Phone:</strong> (555) 123-4567</p>
+                <p><strong>Email:</strong> info@coastalseafood.com</p>
+                <p><strong>Address:</strong> 123 Ocean Drive, Seaside, CA 90210</p>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 3rem;">Send Us a Message</h2>
+
+        <form style="max-width: 600px; margin: 0 auto; background-color: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone">
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Subject *</label>
+                <input type="text" id="subject" name="subject" required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" required></textarea>
+            </div>
+
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+
+        <div class="info-box" style="margin-top: 3rem; background-color: #fff3cd; border-left-color: #ffc107;">
+            <h3 style="color: #856404; margin-bottom: 0.5rem;">📝 Note for Students</h3>
+            <p>This form doesn't actually send emails yet - we'll add that functionality when we learn backend development in Phase 4! For now, it demonstrates proper HTML form structure and responsive styling.</p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Coastal Seafood Bistro. All rights reserved.</p>
+    </footer>
+</body>
+</html>

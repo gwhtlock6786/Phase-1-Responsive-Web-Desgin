@@ -1,0 +1,14 @@
+/* =========================
+   MENU PAGE CSS (TAILWIND HANDLES MOST STYLING)
+   Only keeping optional enhancements
+========================= */
+
+/* smoother image hover */
+img {
+  transition: transform 0.3s ease;
+}
+
+/* optional fallback hover feel */
+div:hover img {
+  transform: scale(1.02);
+}

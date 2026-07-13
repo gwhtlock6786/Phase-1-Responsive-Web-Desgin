@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lazy Loading Images - Load Only What You See</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: #9c27b0;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .info-box {
+            background: #f3e5f5;
+            border: 2px solid #9c27b0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .info-box h2 {
+            color: #6a1b9a;
+            margin-bottom: 1rem;
+        }
+
+        .info-box ul {
+            margin-left: 2rem;
+            color: #6a1b9a;
+        }
+
+        .menu-section {
+            margin: 3rem 0;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .menu-section h3 {
+            color: #9c27b0;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #9c27b0;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .menu-item {
+            background: #f9f9f9;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            background: #e0e0e0; /* Shows while image loads */
+        }
+
+        .menu-item-content {
+            padding: 1rem;
+        }
+
+        .menu-item h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            color: #9c27b0;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .lazy-badge {
+            display: inline-block;
+            background: #4caf50;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .eager-badge {
+            display: inline-block;
+            background: #ff9800;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .stats-box {
+            background: #e1f5fe;
+            border: 2px solid #03a9f4;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stats-box h3 {
+            color: #01579b;
+            margin-bottom: 1rem;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            background: white;
+            border-radius: 4px;
+        }
+
+        .stat-label {
+            font-weight: bold;
+            color: #01579b;
+        }
+
+        .stat-value {
+            color: #0277bd;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🚀 Lazy Loading Images</h1>
+        <p>Only Load Images When User Scrolls to Them</p>
+    </header>
+
+    <div class="container">
+        <div class="info-box">
+            <h2>🎯 What is Lazy Loading?</h2>
+            <p><strong>Simple Explanation:</strong> Images load only when you scroll near them, not all at once.</p>
+            <ul>
+                <li><strong>Above the fold:</strong> Images you see immediately = load right away</li>
+                <li><strong>Below the fold:</strong> Images you need to scroll to = wait until needed</li>
+                <li><strong>Result:</strong> Page loads faster, uses less data, feels snappier</li>
+            </ul>
+            <p><strong>Real-World Analogy:</strong> Like a restaurant menu - you don't cook ALL dishes at once. You cook each order when the customer asks for it!</p>
+        </div>
+
+        <!-- SECTION 1: Above the fold - NO lazy loading -->
+        <div class="menu-section">
+            <h3>Featured Items (Above the Fold - Load Immediately)</h3>
+            <p>These images load right away because customers see them first:</p>
+
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <!--
+                    NO loading="lazy" attribute
+                    Why? This image is visible immediately (above the fold)
+                    Browser should load it right away for best user experience
+                    -->
+                    <img src="https://via.placeholder.com/400x300/e74c3c/ffffff?text=Featured+Pizza"
+                         alt="Featured Margherita Pizza"
+                         width="400"
+                         height="300">
+                    <div class="menu-item-content">
+                        <h4>Today's Special: Margherita Pizza</h4>
+                        <p class="price">$14.99</p>
+                        <span class="eager-badge">Loads immediately (eager)</span>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://via.placeholder.com/400x300/3498db/ffffff?text=Featured+Pasta"
+                         alt="Featured Seafood Pasta"
+                         width="400"
+                         height="300">
+                    <div class="menu-item-content">
+                        <h4>Chef's Choice: Seafood Linguine</h4>
+                        <p class="price">$22.99</p>
+                        <span class="eager-badge">Loads immediately (eager)</span>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://via.placeholder.com/400x300/2ecc71/ffffff?text=Featured+Salad"
+                         alt="Featured Caesar Salad"
+                         width="400"
+                         height="300">
+                    <div class="menu-item-content">
+                        <h4>Fresh Start: Caesar Salad</h4>
+                        <p class="price">$9.99</p>
+                        <span class="eager-badge">Loads immediately (eager)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-box">
+            <h3>⚡ Performance Impact</h3>
+            <div class="stat-row">
+                <span class="stat-label">Initial Page Load (without lazy loading):</span>
+                <span class="stat-value">18 images × 150KB = 2.7MB</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Initial Page Load (WITH lazy loading):</span>
+                <span class="stat-value">3 images × 150KB = 450KB (83% faster!)</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Additional images load as user scrolls:</span>
+                <span class="stat-value">Only what's needed, when it's needed</span>
+            </div>
+        </div>
+
+        <!-- SECTION 2: Below the fold - USE lazy loading -->
+        <div class="menu-section">
+            <h3>Appetizers (Below the Fold - Lazy Load)</h3>
+            <p>Scroll down to see these images load only when needed:</p>
+
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <!--
+                    loading="lazy" attribute
+                    Why? This image is below the fold (user must scroll to see it)
+                    Browser waits to load until user scrolls near this section
+                    Saves bandwidth and makes initial page load faster
+                    -->
+                    <img src="https://via.placeholder.com/400x300/f39c12/ffffff?text=Bruschetta"
+                         alt="Bruschetta"
+                         width="400"
+                         height="300"
+                         loading="lazy">
+                    <div class="menu-item-content">
+                        <h4>Classic Bruschetta</h4>
+                        <p class="price">$8.99</p>
+                        <span class="lazy-badge">Lazy loaded ✨</span>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://via.placeholder.com/400x300/9b59b6/ffffff?text=Calamari"
+                         alt="Fried Calamari"
+                         width="400"
+                         height="300"
+                         loading="lazy">
+                    <div class="menu-item-content">
+                        <h4>Fried Calamari</h4>
+                        <p class="price">$12.99</p>
+                        <span class="lazy-badge">Lazy loaded ✨</span>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://via.placeholder.com/400x300/1abc9c/ffffff?text=Mozzarella"
+                         alt="Caprese Salad"
+                         width="400"
+                         height="300"
+                         loading="lazy">
+                    <div class="menu-item-content">
+                        <h4>Caprese Salad</h4>
+                        <p class="price">$10.99</p>
+                        <span class="lazy-badge">Lazy loaded ✨</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: More below-fold content -->
+        <div class="menu-section">
+            <h3>Main Courses (Below the Fold - Lazy Load)</h3>
+
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="https://via.placeholder.com/400x300/e67e22/ffffff?text=Lasagna"
+                         alt="Lasagna"
+                         width="400"
+                         height="300"
+                         loading="lazy">
+                    <div class="menu-item-content">
+                        <h4>Homemade Lasagna</h4>
+                        <p class="price">$16.99</p>
+                        <span class="lazy-badge">Lazy loaded ✨</span>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://via.placeholder.com/400x300/c0392b/ffffff?text=Chicken+Parm"
+                         alt="Chicken Parmesan"
+                         width="400"
+                         height="300"
+                         loading="lazy">
+                    <div class="menu-item-content">
+                        <h4>Chicken Parmesan</h4>
+                        <p class="price">$18.99</p>
+                        <span class="lazy-badge">Lazy loaded ✨</span>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://via.placeholder.com/400x300/16a085/ffffff?text=Risotto"
+                         alt="Mushroom Risotto"
+                         width="400"
+                         height="300"
+                         loading="lazy">
+                    <div class="menu-item-content">
+                        <h4>Mushroom Risotto</h4>
+                        <p class="price">$15.99</p>
+                        <span class="lazy-badge">Lazy loaded ✨</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: Even more below-fold content -->
+        <div class="menu-section">
+            <h3>Desserts (Below the Fold - Lazy Load)</h3>
+
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="https://via.placeholder.com/400x300/8e44ad/ffffff?text=Tiramisu"
+                         alt="Tiramisu"
+                         width="400"
+                         height="300"
+                         loading="lazy">
+                    <div class="menu-item-content">
+                        <h4>Classic Tiramisu</h4>
+                        <p class="price">$7.99</p>
+                        <span class="lazy-badge">Lazy loaded ✨</span>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://via.placeholder.com/400x300/d35400/ffffff?text=Panna+Cotta"
+                         alt="Panna Cotta"
+                         width="400"
+                         height="300"
+                         loading="lazy">
+                    <div class="menu-item-content">
+                        <h4>Panna Cotta</h4>
+                        <p class="price">$6.99</p>
+                        <span class="lazy-badge">Lazy loaded ✨</span>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://via.placeholder.com/400x300/27ae60/ffffff?text=Gelato"
+                         alt="Italian Gelato"
+                         width="400"
+                         height="300"
+                         loading="lazy">
+                    <div class="menu-item-content">
+                        <h4>Italian Gelato</h4>
+                        <p class="price">$5.99</p>
+                        <span class="lazy-badge">Lazy loaded ✨</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h2>✅ Lazy Loading Best Practices:</h2>
+            <ul>
+                <li><strong>Above the fold:</strong> NO lazy loading (load immediately)</li>
+                <li><strong>Below the fold:</strong> YES lazy loading (wait until needed)</li>
+                <li><strong>Always include:</strong> width and height attributes</li>
+                <li><strong>Browser support:</strong> Works in all modern browsers (95%+)</li>
+                <li><strong>Fallback:</strong> Old browsers just load all images (still works, just not optimized)</li>
+            </ul>
+        </div>
+
+        <div class="stats-box">
+            <h3>📊 Real-World Results:</h3>
+            <div class="stat-row">
+                <span class="stat-label">Page Load Speed:</span>
+                <span class="stat-value">83% faster initial load</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Bandwidth Saved:</span>
+                <span class="stat-value">2.25MB saved on initial load</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">User Experience:</span>
+                <span class="stat-value">Content visible in 1 second vs 5+ seconds</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Mobile Data:</span>
+                <span class="stat-value">Only downloads what user sees</span>
+            </div>
+        </div>
+    </div>
+
+    <!--
+    TEACHING NOTES:
+    =============
+
+    LAZY LOADING SYNTAX:
+
+    <!-- Image user sees immediately (NO lazy loading) -->
+    <img src="hero.jpg" alt="Description" width="800" height="600">
+
+    <!-- Image below the fold (YES lazy loading) -->
+    <img src="product.jpg" alt="Description" width="400" height="300" loading="lazy">
+
+    THAT'S IT! Just add loading="lazy" to images below the fold.
+
+    HOW IT WORKS:
+    1. Browser loads page HTML and CSS
+    2. Images without loading="lazy" download immediately
+    3. Images WITH loading="lazy" are deferred
+    4. As user scrolls, browser checks "is this image about to be visible?"
+    5. If yes, browser starts downloading that image
+    6. Image appears before user actually sees the spot
+    7. User never notices the delay!
+
+    WHEN TO USE:
+    ✅ Product grids below first screen
+    ✅ Long pages with many images
+    ✅ Blog posts with multiple photos
+    ✅ Portfolio galleries
+    ✅ Any image user must scroll to see
+
+    WHEN NOT TO USE:
+    ❌ Hero images at top of page
+    ❌ Logo in header
+    ❌ First few items in a list
+    ❌ Critical images user sees immediately
+    ❌ Small icons (not worth the optimization)
+
+    REAL-WORLD ANALOGY:
+    Imagine a restaurant buffet:
+    - Without lazy loading = cook ALL dishes before opening (slow, wasteful)
+    - With lazy loading = cook dishes as customers request them (fast, efficient)
+
+    The first few dishes? Have them ready (no lazy loading).
+    The rest? Make them as needed (lazy loading).
+
+    BROWSER SUPPORT:
+    - Chrome: Yes ✅
+    - Firefox: Yes ✅
+    - Safari: Yes ✅
+    - Edge: Yes ✅
+    - IE 11: No, but images still work (just load all at once)
+
+    TESTING:
+    1. Open Chrome DevTools (F12)
+    2. Go to Network tab
+    3. Refresh page
+    4. Watch images load as you scroll
+    5. See bandwidth saved!
+
+    COMMON MISTAKES:
+    ❌ Adding loading="lazy" to EVERY image (even above fold)
+    ❌ Forgetting width/height attributes (causes layout shift)
+    ❌ Using lazy loading on hero images (makes page feel slower)
+    ✅ Only lazy load images below the fold
+    ✅ Always include width/height
+    ✅ Load critical images immediately
+
+    PERFORMANCE IMPACT:
+    This example page:
+    - 18 total images
+    - Without lazy loading: 2.7MB download on page load
+    - With lazy loading: 450KB download on page load
+    - Result: 83% faster, 2.25MB saved
+    - User scrolls: remaining images load as needed
+    -->
+</body>
+</html>

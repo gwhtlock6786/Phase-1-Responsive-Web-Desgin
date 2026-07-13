@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid Masonry Portfolio Layout</title>
+  <style>
+    /* ==========================================
+       GRID MASONRY LAYOUT
+       Visual, dynamic, great for showcasing projects
+       ========================================== */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f2f5;
+      color: #333;
+    }
+
+    /* ==========================================
+       HEADER SECTION
+       ========================================== */
+
+    header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+
+    header p {
+      font-size: 1.3rem;
+      font-weight: 300;
+    }
+
+    /* ==========================================
+       MAIN CONTAINER
+       ========================================== */
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      color: #2c3e50;
+      margin-bottom: 48px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      border-radius: 2px;
+    }
+
+    /* ==========================================
+       PROJECTS GRID: Masonry-style layout
+       ========================================== */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 200px;
+      gap: 24px;
+      margin-bottom: 80px;
+    }
+
+    /* GRID EXPLAINED:
+       - 3 equal columns
+       - Each row is 200px tall
+       - Items can span multiple rows/columns
+       - Creates varied, interesting layout */
+
+    /* ==========================================
+       PROJECT CARDS with varied sizes
+       ========================================== */
+
+    .project-card {
+      background: white;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    /* VARIED CARD SIZES using grid-column and grid-row */
+
+    .project-card.large {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .project-card.wide {
+      grid-column: span 2;
+      grid-row: span 1;
+    }
+
+    .project-card.tall {
+      grid-column: span 1;
+      grid-row: span 2;
+    }
+
+    .project-card.small {
+      grid-column: span 1;
+      grid-row: span 1;
+    }
+
+    /* CARD CONTENT */
+
+    .project-icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+
+    .project-card h3 {
+      color: #2c3e50;
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .tech-tag {
+      background: #f0f2f5;
+      color: #667eea;
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* COLOR ACCENTS for visual variety */
+    .project-card.accent-blue { border-top: 4px solid #3498db; }
+    .project-card.accent-purple { border-top: 4px solid #9b59b6; }
+    .project-card.accent-green { border-top: 4px solid #2ecc71; }
+    .project-card.accent-orange { border-top: 4px solid #e67e22; }
+    .project-card.accent-red { border-top: 4px solid #e74c3c; }
+    .project-card.accent-teal { border-top: 4px solid #1abc9c; }
+
+    /* ==========================================
+       SKILLS SECTION: Simple grid
+       ========================================== */
+
+    .skills-section {
+      background: white;
+      padding: 60px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      margin-bottom: 80px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .skill-item {
+      text-align: center;
+      padding: 24px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+    }
+
+    .skill-item:hover {
+      background: #e9ecef;
+    }
+
+    .skill-icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    .skill-name {
+      color: #2c3e50;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    /* ==========================================
+       CONTACT SECTION
+       ========================================== */
+
+    .contact-section {
+      text-align: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 80px 40px;
+      border-radius: 12px;
+    }
+
+    .contact-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 24px;
+    }
+
+    .contact-section p {
+      font-size: 1.2rem;
+      margin-bottom: 32px;
+    }
+
+    .contact-button {
+      display: inline-block;
+      background: white;
+      color: #667eea;
+      padding: 16px 48px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .contact-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ==========================================
+       FOOTER
+       ========================================== */
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #7f8c8d;
+      margin-top: 60px;
+    }
+
+    /* ==========================================
+       RESPONSIVE DESIGN
+       ========================================== */
+
+    @media (max-width: 1024px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 180px;
+      }
+
+      /* Adjust card sizes for 2-column layout */
+      .project-card.large {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
+
+      .project-card.wide {
+        grid-column: span 2;
+        grid-row: span 1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      header p {
+        font-size: 1rem;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+      }
+
+      /* SINGLE COLUMN on mobile */
+      .projects-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+      }
+
+      /* All cards same size on mobile */
+      .project-card.large,
+      .project-card.wide,
+      .project-card.tall,
+      .project-card.small {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+
+      .container {
+        padding: 40px 20px;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Jamie Rodriguez</h1>
+    <p>Hotel Manager → Full-Stack Developer</p>
+  </header>
+
+  <div class="container">
+
+    <!-- PROJECTS SECTION -->
+    <h2 class="section-title">Featured Projects</h2>
+
+    <div class="projects-grid">
+
+      <!-- LARGE CARD: Spans 2 columns × 2 rows -->
+      <article class="project-card large accent-blue">
+        <div>
+          <div class="project-icon">🏨</div>
+          <h3>Hotel Management System</h3>
+          <p>
+            Complete property management solution for boutique hotels. Features room booking,
+            guest check-in/out, housekeeping coordination, and revenue reporting. Reduced
+            front desk workload by 50%.
+          </p>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">React</span>
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">PostgreSQL</span>
+          <span class="tech-tag">Stripe API</span>
+        </div>
+      </article>
+
+      <!-- WIDE CARD: Spans 2 columns × 1 row -->
+      <article class="project-card wide accent-purple">
+        <div>
+          <div class="project-icon">🍽️</div>
+          <h3>Restaurant Reservation Platform</h3>
+          <p>
+            Online booking system with table management, waitlist automation, and guest preferences tracking.
+          </p>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">React</span>
+          <span class="tech-tag">Express</span>
+          <span class="tech-tag">MongoDB</span>
+        </div>
+      </article>
+
+      <!-- SMALL CARD -->
+      <article class="project-card small accent-green">
+        <div>
+          <div class="project-icon">📊</div>
+          <h3>Staff Dashboard</h3>
+          <p>
+            Employee portal for shift viewing and time-off requests.
+          </p>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">HTML5</span>
+          <span class="tech-tag">CSS3</span>
+          <span class="tech-tag">JavaScript</span>
+        </div>
+      </article>
+
+      <!-- TALL CARD: Spans 1 column × 2 rows -->
+      <article class="project-card tall accent-orange">
+        <div>
+          <div class="project-icon">💰</div>
+          <h3>Inventory Tracker</h3>
+          <p>
+            Real-time stock management for hotel supplies and restaurant ingredients.
+            Automatic reorder alerts and vendor management. Reduced waste by 30%.
+          </p>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">Vue.js</span>
+          <span class="tech-tag">Firebase</span>
+        </div>
+      </article>
+
+      <!-- SMALL CARD -->
+      <article class="project-card small accent-red">
+        <div>
+          <div class="project-icon">📱</div>
+          <h3>Mobile Check-in</h3>
+          <p>
+            Contactless guest check-in via mobile device.
+          </p>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">React Native</span>
+        </div>
+      </article>
+
+      <!-- SMALL CARD -->
+      <article class="project-card small accent-teal">
+        <div>
+          <div class="project-icon">⭐</div>
+          <h3>Review Manager</h3>
+          <p>
+            Aggregate and respond to reviews from multiple platforms.
+          </p>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">APIs</span>
+        </div>
+      </article>
+
+      <!-- WIDE CARD -->
+      <article class="project-card wide accent-blue">
+        <div>
+          <div class="project-icon">🎉</div>
+          <h3>Event Coordination Platform</h3>
+          <p>
+            Plan and execute hotel events with timeline tracking, vendor coordination, and budget management.
+          </p>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">React</span>
+          <span class="tech-tag">Express</span>
+          <span class="tech-tag">PostgreSQL</span>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- SKILLS SECTION -->
+    <div class="skills-section">
+      <h2 class="section-title">Skills & Tools</h2>
+
+      <div class="skills-grid">
+        <div class="skill-item">
+          <div class="skill-icon">⚛️</div>
+          <div class="skill-name">React</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">📱</div>
+          <div class="skill-name">Responsive Design</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">🟢</div>
+          <div class="skill-name">Node.js</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">🗄️</div>
+          <div class="skill-name">SQL Databases</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">🎨</div>
+          <div class="skill-name">UI/UX Design</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">🔧</div>
+          <div class="skill-name">Git & GitHub</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT SECTION -->
+    <div class="contact-section">
+      <h2>Let's Build Something Together</h2>
+      <p>I'm always interested in new projects and opportunities.</p>
+      <a href="mailto:jamie.rodriguez@email.com" class="contact-button">Get In Touch</a>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2024 Jamie Rodriguez | Built with HTML & CSS</p>
+  </footer>
+
+  <!-- ==========================================
+       TEACHING NOTES
+       ==========================================
+
+  WHY THIS LAYOUT WORKS:
+
+  1. VISUAL HIERARCHY through size:
+     - Large card: Most important project
+     - Wide cards: Significant projects
+     - Tall cards: Detailed projects
+     - Small cards: Quick highlights
+     - Creates interest through variety
+
+  2. MASONRY EFFECT:
+     - Cards have different sizes
+     - Grid adapts to content
+     - No wasted white space
+     - Professional, magazine-style layout
+
+  3. COLOR ACCENTS:
+     - Top border colors distinguish projects
+     - Creates visual organization
+     - Helps user scan quickly
+     - Adds personality without overwhelming
+
+  4. SHOWCASES CSS GRID SKILLS:
+     - Demonstrates understanding of grid-column, grid-row
+     - Shows ability to create complex layouts
+     - Modern, professional technique
+     - Impressive to potential employers
+
+  ==========================================
+  WHEN TO USE THIS LAYOUT:
+  ==========================================
+
+  ✅ Visual/design-focused portfolios
+  ✅ 6+ projects to showcase
+  ✅ Want to stand out visually
+  ✅ Projects vary in importance/complexity
+  ✅ Creative industries
+
+  ❌ Very simple portfolios (overkill)
+  ❌ 1-3 projects only (feels empty)
+  ❌ Conservative industries (may be too flashy)
+  ❌ Text-heavy content (better suited for columns)
+
+  ==========================================
+  GRID-COLUMN and GRID-ROW EXPLAINED:
+  ==========================================
+
+  SPAN keyword: "Take up this many grid cells"
+
+  grid-column: span 2;
+  - Card takes up 2 column cells
+  - Spans across two columns
+
+  grid-row: span 2;
+  - Card takes up 2 row cells
+  - Spans down two rows
+
+  COMBINATIONS:
+  .large {
+    grid-column: span 2; /* 2 columns wide */
+    grid-row: span 2;    /* 2 rows tall */
+  }
+  Result: Large 2×2 square card
+
+  .wide {
+    grid-column: span 2; /* 2 columns wide */
+    grid-row: span 1;    /* 1 row tall */
+  }
+  Result: Wide horizontal card
+
+  .tall {
+    grid-column: span 1; /* 1 column wide */
+    grid-row: span 2;    /* 2 rows tall */
+  }
+  Result: Tall vertical card
+
+  ==========================================
+  GRID-AUTO-ROWS: 200PX EXPLAINED:
+  ==========================================
+
+  Creates invisible grid:
+  - Each row is 200px tall
+  - Cards can span 1 row (200px) or 2 rows (400px)
+  - Provides consistent sizing
+  - Prevents cards from being too different
+
+  Alternatives:
+  - 150px: Shorter, more compact
+  - 250px: Taller, more spacious
+  - auto: Let content determine height (can be uneven)
+
+  We chose 200px:
+  - Good balance of size
+  - Fits most project descriptions
+  - Works at various screen sizes
+  - Professional appearance
+
+  ==========================================
+  RESPONSIVE STRATEGY:
+  ==========================================
+
+  Desktop (>1024px):
+  - 3 columns
+  - Full masonry effect
+  - Varied card sizes
+
+  Tablet (640-1024px):
+  - 2 columns
+  - Adjusted card sizes
+  - Still has variety
+
+  Mobile (<640px):
+  - 1 column
+  - All cards same size
+  - grid-auto-rows: auto (content determines height)
+  - Stacked vertically
+
+  WHY collapse variety on mobile:
+  - Single column can't show 2×2 cards effectively
+  - Simplifies layout for small screens
+  - Maintains readability
+  - Standard mobile pattern
+
+  ==========================================
+  COLOR ACCENT SYSTEM:
+  ==========================================
+
+  Top border colors serve two purposes:
+  1. Visual organization (categorize projects)
+  2. Personality (shows design sense)
+
+  6 colors used:
+  - Blue: Main projects
+  - Purple: Secondary projects
+  - Green: Utilities
+  - Orange: Management tools
+  - Red: Mobile apps
+  - Teal: Integration tools
+
+  Can be used to show:
+  - Technology type (React = blue, Vue = green)
+  - Project complexity (large projects = darker colors)
+  - Client type (hospitality = purple, retail = orange)
+  - Personal system (important = blue, experimental = orange)
+
+  ==========================================
+  ADVANTAGES OF THIS LAYOUT:
+  ==========================================
+
+  ✅ Visually striking and memorable
+  ✅ Showcases many projects efficiently
+  ✅ Demonstrates CSS Grid mastery
+  ✅ Great for visual learners
+  ✅ Projects organized by importance
+  ✅ Responsive across all devices
+  ✅ Professional, modern design
+
+  DISADVANTAGES:
+  ❌ Complex to build for beginners
+  ❌ Requires careful planning (which cards where?)
+  ❌ Can feel cluttered with too many projects
+  ❌ Needs good content for all cards
+  ❌ May overwhelm users
+  ❌ Not great for print/PDF
+
+  ==========================================
+  CHOOSING CARD SIZES:
+  ==========================================
+
+  LARGE (2×2): 1-2 per portfolio
+  - Your best, most complex project
+  - Full-stack applications
+  - Projects you're most proud of
+
+  WIDE (2×1): 2-3 per portfolio
+  - Significant but less complex projects
+  - Good balance of detail + space efficiency
+
+  TALL (1×2): 1-2 per portfolio
+  - Detailed projects needing more description
+  - Vertical content (mobile apps, dashboards)
+
+  SMALL (1×1): 3-4 per portfolio
+  - Quick projects or utilities
+  - Mini-projects or tools
+  - "Also worked on" items
+
+  TOTAL: 7-9 projects ideal for this layout
+
+  ==========================================
+  SERVICE INDUSTRY PROJECT VARIETY:
+  ==========================================
+
+  Jamie's projects show:
+  - Hotel Management (core expertise)
+  - Restaurant systems (related industry)
+  - Staff tools (internal operations)
+  - Inventory tracking (operations)
+  - Mobile apps (modern development)
+  - Review management (customer service)
+  - Event coordination (specialty)
+
+  Demonstrates:
+  - Deep industry knowledge
+  - Variety of technical skills
+  - Full-stack capability
+  - Mobile experience
+  - API integration
+  - Real business value
+
+  ==========================================
+  CUSTOMIZATION IDEAS:
+  ==========================================
+
+  Change grid columns:
+  grid-template-columns: repeat(4, 1fr); /* 4 columns */
+
+  Change row height:
+  grid-auto-rows: 180px; /* shorter cards */
+
+  Different color scheme:
+  Use your brand colors for accents
+
+  Add images:
+  Background images instead of icons
+
+  Hover effects:
+  More dramatic transforms, overlays
+
+  Add filtering:
+  JavaScript to filter by tech or category
+
+  ==========================================
+  ACCESSIBILITY NOTES:
+  ==========================================
+
+  - Semantic HTML (article for each project)
+  - Clear heading hierarchy
+  - Color contrast meets WCAG AA
+  - Hover states are enhancements, not requirements
+  - Keyboard navigation works
+  - Screen readers read cards in logical order
+
+  ========================================== -->
+
+</body>
+</html>

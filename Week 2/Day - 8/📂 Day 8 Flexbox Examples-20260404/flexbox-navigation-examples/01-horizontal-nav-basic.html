@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Horizontal Navigation with Flexbox</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        /*
+        NAVIGATION BAR STRUCTURE:
+        <nav> is the CONTAINER (gets display: flex)
+        <a> links are the ITEMS (get arranged by flexbox)
+
+        Key flexbox properties used:
+        - display: flex → activates flexbox on the nav
+        - gap: 30px → spaces links evenly
+        - align-items: center → centers links vertically
+        */
+
+        /* Basic horizontal navigation */
+        .navbar {
+            display: flex; /* CONTAINER property - activates flexbox */
+            gap: 30px; /* Space between navigation links */
+            align-items: center; /* Center links vertically */
+            background-color: #2c3e50;
+            padding: 20px 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Individual navigation links (ITEMS) */
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: 500;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Hover effect for links */
+        .navbar a:hover {
+            background-color: #34495e;
+        }
+
+        /* Active/current page link */
+        .navbar a.active {
+            background-color: #e74c3c;
+        }
+
+        /* Content area */
+        .content {
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .code-box {
+            background-color: #263238;
+            color: #aed581;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .explanation {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .visual-aid {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION BAR (Flexbox Container) -->
+    <nav class="navbar">
+        <a href="#" class="active">Home</a>
+        <a href="#">Menu</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+        <a href="#">Reservations</a>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="content">
+        <h1>Basic Horizontal Navigation with Flexbox</h1>
+
+        <div class="explanation">
+            <strong>What You're Seeing:</strong><br>
+            A simple horizontal navigation bar built with flexbox. All links are arranged left-to-right with even spacing.
+        </div>
+
+        <h2>How It Works</h2>
+        <p>The navigation uses THREE key flexbox properties:</p>
+
+        <ol>
+            <li>
+                <strong>display: flex</strong> - Applied to the nav element (container)<br>
+                This activates flexbox and arranges the links horizontally.
+            </li>
+            <li>
+                <strong>gap: 30px</strong> - Adds 30px spacing between each link<br>
+                Much easier than using margin on each link!
+            </li>
+            <li>
+                <strong>align-items: center</strong> - Centers links vertically<br>
+                Keeps everything aligned even if some links are taller.
+            </li>
+        </ol>
+
+        <h2>The HTML Structure</h2>
+        <div class="code-box">
+&lt;nav class="navbar"&gt;<br>
+&nbsp;&nbsp;&lt;a href="#" class="active"&gt;Home&lt;/a&gt;<br>
+&nbsp;&nbsp;&lt;a href="#"&gt;Menu&lt;/a&gt;<br>
+&nbsp;&nbsp;&lt;a href="#"&gt;About&lt;/a&gt;<br>
+&nbsp;&nbsp;&lt;a href="#"&gt;Contact&lt;/a&gt;<br>
+&nbsp;&nbsp;&lt;a href="#"&gt;Reservations&lt;/a&gt;<br>
+&lt;/nav&gt;
+        </div>
+
+        <div class="visual-aid">
+            <strong>HTML Breakdown:</strong><br>
+            - <code>&lt;nav&gt;</code> is the CONTAINER (holds all the links)<br>
+            - <code>&lt;a&gt;</code> links are the ITEMS (get arranged by flexbox)<br>
+            - <code>class="active"</code> highlights the current page
+        </div>
+
+        <h2>The CSS (Flexbox Magic)</h2>
+        <div class="code-box">
+.navbar {<br>
+&nbsp;&nbsp;display: flex; /* ACTIVATES FLEXBOX */<br>
+&nbsp;&nbsp;gap: 30px; /* Spacing between links */<br>
+&nbsp;&nbsp;align-items: center; /* Vertical centering */<br>
+&nbsp;&nbsp;background-color: #2c3e50;<br>
+&nbsp;&nbsp;padding: 20px 40px;<br>
+}<br><br>
+.navbar a {<br>
+&nbsp;&nbsp;color: white;<br>
+&nbsp;&nbsp;text-decoration: none;<br>
+&nbsp;&nbsp;padding: 10px 15px;<br>
+&nbsp;&nbsp;border-radius: 5px;<br>
+}<br><br>
+.navbar a:hover {<br>
+&nbsp;&nbsp;background-color: #34495e; /* Hover effect */<br>
+}<br><br>
+.navbar a.active {<br>
+&nbsp;&nbsp;background-color: #e74c3c; /* Current page */<br>
+}
+        </div>
+
+        <h2>Why Flexbox is Perfect for Navigation</h2>
+        <div class="visual-aid">
+            <strong>Before Flexbox (the old painful way):</strong><br>
+            ❌ Had to use <code>float: left</code> on each link<br>
+            ❌ Needed <code>clearfix</code> hacks to fix layout<br>
+            ❌ Vertical alignment was difficult<br>
+            ❌ Spacing required margin calculations<br><br>
+
+            <strong>With Flexbox (the modern easy way):</strong><br>
+            ✅ One property activates horizontal layout: <code>display: flex</code><br>
+            ✅ One property handles spacing: <code>gap</code><br>
+            ✅ One property handles alignment: <code>align-items</code><br>
+            ✅ Clean, maintainable code
+        </div>
+
+        <h2>Common Navigation Patterns</h2>
+        <p>This basic pattern is used by:</p>
+        <ul>
+            <li><strong>Restaurant websites:</strong> Home, Menu, About, Contact</li>
+            <li><strong>Business sites:</strong> Products, Services, About, Contact</li>
+            <li><strong>Portfolio sites:</strong> Projects, About, Skills, Contact</li>
+            <li><strong>E-commerce:</strong> Shop, Categories, Cart, Account</li>
+        </ul>
+
+        <h2>Try It Yourself</h2>
+        <div class="explanation">
+            <strong>Experiment with these changes:</strong><br><br>
+            1. <strong>Change gap value:</strong> Try <code>gap: 10px</code> (tight) or <code>gap: 50px</code> (spacious)<br>
+            2. <strong>Add more links:</strong> Add a "Blog" or "Gallery" link to the nav<br>
+            3. <strong>Change colors:</strong> Try different background colors and hover effects<br>
+            4. <strong>Add justify-content:</strong> Try <code>justify-content: center</code> to center all links
+        </div>
+
+        <h2>What's Next?</h2>
+        <p>This is the SIMPLEST navigation pattern. Next examples will show:</p>
+        <ul>
+            <li><strong>File 02:</strong> Logo on left, links on right (using space-between)</li>
+            <li><strong>File 03:</strong> Navigation with icons (nested flexbox)</li>
+        </ul>
+
+        <div class="visual-aid">
+            <strong>Key Takeaway:</strong><br>
+            Flexbox makes navigation bars incredibly simple.<br>
+            The CONTAINER (<code>&lt;nav&gt;</code>) controls how the ITEMS (links) are arranged.<br>
+            Just three properties give you a professional navigation bar: <code>display: flex</code>, <code>gap</code>, and <code>align-items</code>.
+        </div>
+    </div>
+</body>
+</html>

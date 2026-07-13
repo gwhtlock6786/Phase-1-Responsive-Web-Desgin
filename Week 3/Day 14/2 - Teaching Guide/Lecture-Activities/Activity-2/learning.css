@@ -1,0 +1,43 @@
+/* =========================
+   PAGE ANIMATION
+========================= */
+body {
+  margin: 0;
+  padding: 0;
+  animation: fadeInPage 1s ease;
+}
+
+/* =========================
+   CARD ENTRY ANIMATION
+========================= */
+.project-card {
+  animation: slideUp 0.8s ease;
+}
+
+.project-card:hover {
+  -webkit-transform: scale(1.05) rotate(6deg);
+  transform: scale(1.05) rotate(6deg);
+}
+
+/* =========================
+   KEYFRAMES
+========================= */
+@keyframes fadeInPage {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

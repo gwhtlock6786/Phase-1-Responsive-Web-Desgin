@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transition Practice</title>
+
+    <style>
+      :root {
+        --blue: #3498db;
+        --blue-dark: #2980b9;
+      }
+
+      body {
+        padding: 50px;
+        font-family: Arial, sans-serif;
+      }
+
+      .btn {
+        background: var(--blue);
+        color: white;
+        padding: 16px 32px;
+        border: none;
+        margin: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        border-radius: 6px;
+      }
+
+      /* Fast transition */
+      .btn-fast {
+        transition:
+          background-color 0.1s ease,
+          transform 0.1s ease;
+      }
+
+      .btn-fast:hover {
+        background-color: var(--blue-dark);
+        transform: scale(1.1);
+      }
+
+      /* Medium transition */
+      .btn-medium {
+        transition:
+          background-color 0.3s ease,
+          transform 0.3s ease;
+      }
+
+      .btn-medium:hover {
+        background-color: var(--blue-dark);
+        transform: scale(1.1);
+      }
+
+      /* Slow transition */
+      .btn-slow {
+        transition:
+          background-color 1s ease,
+          transform 1s ease;
+      }
+
+      .btn-slow:hover {
+        background-color: var(--blue-dark);
+        transform: scale(1.1);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Hover Over These Buttons</h1>
+
+    <button class="btn btn-fast">Fast (0.1s)</button>
+    <button class="btn btn-medium">Medium (0.3s)</button>
+    <button class="btn btn-slow">Slow (1s)</button>
+  </body>
+</html>
