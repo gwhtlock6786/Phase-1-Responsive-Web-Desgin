@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- ==========================================
+         PAGE INFORMATION
+         Metadata that is not displayed on the page
+    =========================================== -->
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Gershon Whitlock | Portfolio</title>
+
+    <!-- ==========================================
+         Tailwind CSS CDN
+         Gives us access to Tailwind utility classes.
+    =========================================== -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-gray-100 text-gray-800">
+    <!-- ==========================================
+         HEADER
+         Flexbox aligns the logo and navigation.
+    =========================================== -->
+
+    <header class="bg-slate-900 text-white">
+      <div
+        class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center p-6"
+      >
+        <h2 class="text-3xl font-bold">Gershon Whitlock</h2>
+
+        <nav class="flex flex-col md:flex-row gap-6 mt-4 md:mt-0">
+          <a href="#about" class="hover:text-sky-400 transition"> About </a>
+
+          <a href="#skills" class="hover:text-sky-400 transition"> Skills </a>
+
+          <a href="#projects" class="hover:text-sky-400 transition">
+            Projects
+          </a>
+
+          <a href="#experience" class="hover:text-sky-400 transition">
+            Experience
+          </a>
+
+          <a href="#contact" class="hover:text-sky-400 transition"> Contact </a>
+          <a href="../portfolio-v2.html" class="hover:text-sky-400 transition"
+            >Main Portfolio Page</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <!-- ==========================================
+         HERO SECTION
+         Introduces the portfolio owner.
+    =========================================== -->
+
+    <section
+      class="bg-gradient-to-r from-blue-700 to-cyan-500 text-white text-center py-20 px-6"
+    >
+      <img
+        src="./itsumi.png"
+        alt="Professional Headshot"
+        class="w-44 h-44 rounded-full border-4 border-white mx-auto mb-6"
+      />
+
+      <h1 class="text-5xl font-bold mb-4">Full Stack Developer</h1>
+
+      <p class="max-w-3xl mx-auto text-lg">
+        I build responsive websites and modern web applications using HTML, CSS,
+        JavaScript, React, Node.js, Express, SQL, and Tailwind CSS.
+      </p>
+
+      <a
+        href="#projects"
+        class="inline-block mt-8 bg-white text-blue-700 px-8 py-3 rounded-lg font-bold shadow hover:bg-gray-200 transition"
+      >
+        View My Projects
+      </a>
+    </section>
+
+    <!-- ==========================================
+         MAIN CONTENT
+    =========================================== -->
+
+    <main class="max-w-7xl mx-auto p-8">
+      <!-- ======================================
+             ABOUT SECTION
+        ======================================= -->
+
+      <section id="about" class="bg-white rounded-xl shadow p-8 mb-10">
+        <h2 class="text-3xl font-bold mb-4">About Me</h2>
+
+        <p>
+          I enjoy solving problems, creating responsive websites, and
+          continually learning new technologies.
+        </p>
+      </section>
+
+      <!-- ======================================
+             SKILLS SECTION
+        ======================================= -->
+
+      <section id="skills" class="bg-white rounded-xl shadow p-8 mb-10">
+        <h2 class="text-3xl font-bold mb-6">Technical Skills</h2>
+
+        <div class="flex flex-wrap gap-4">
+          <span class="bg-blue-600 text-white px-4 py-2 rounded-full"
+            >HTML5</span
+          >
+
+          <span class="bg-blue-600 text-white px-4 py-2 rounded-full"
+            >CSS3</span
+          >
+
+          <span class="bg-blue-600 text-white px-4 py-2 rounded-full"
+            >Tailwind CSS</span
+          >
+
+          <span class="bg-blue-600 text-white px-4 py-2 rounded-full"
+            >JavaScript</span
+          >
+
+          <span class="bg-blue-600 text-white px-4 py-2 rounded-full"
+            >React</span
+          >
+
+          <span class="bg-blue-600 text-white px-4 py-2 rounded-full"
+            >Node.js</span
+          >
+
+          <span class="bg-blue-600 text-white px-4 py-2 rounded-full"
+            >Express</span
+          >
+
+          <span class="bg-blue-600 text-white px-4 py-2 rounded-full">SQL</span>
+
+          <span class="bg-blue-600 text-white px-4 py-2 rounded-full">Git</span>
+
+          <span class="bg-blue-600 text-white px-4 py-2 rounded-full"
+            >GitHub</span
+          >
+        </div>
+      </section>
+
+      <!-- ======================================
+             PROJECTS SECTION
+        ======================================= -->
+
+      <section id="projects" class="mb-10">
+        <h2 class="text-3xl font-bold mb-8 text-center">Featured Projects</h2>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Project Card -->
+
+          <article
+            class="bg-white rounded-xl shadow hover:shadow-xl transition overflow-hidden"
+          >
+            <img
+              src="https://via.placeholder.com/400x220"
+              alt="Project Screenshot"
+            />
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-3">Restaurant Website</h3>
+
+              <p class="mb-4">
+                Responsive business website using semantic HTML5 and CSS
+                Flexbox.
+              </p>
+
+              <a href="#" class="text-blue-600 font-semibold hover:underline">
+                View Project →
+              </a>
+            </div>
+          </article>
+
+          <article
+            class="bg-white rounded-xl shadow hover:shadow-xl transition overflow-hidden"
+          >
+            <img
+              src="https://via.placeholder.com/400x220"
+              alt="Project Screenshot"
+            />
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-3">Landing Page</h3>
+
+              <p class="mb-4">
+                Modern responsive landing page using reusable UI components.
+              </p>
+
+              <a href="#" class="text-blue-600 font-semibold hover:underline">
+                View Project →
+              </a>
+            </div>
+          </article>
+
+          <article
+            class="bg-white rounded-xl shadow hover:shadow-xl transition overflow-hidden"
+          >
+            <img
+              src="https://via.placeholder.com/400x220"
+              alt="Project Screenshot"
+            />
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-3">Employee Tracker</h3>
+
+              <p class="mb-4">
+                React application for managing employee information.
+              </p>
+
+              <a href="#" class="text-blue-600 font-semibold hover:underline">
+                View Project →
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ======================================
+             EXPERIENCE SECTION
+        ======================================= -->
+
+      <section id="experience" class="bg-white rounded-xl shadow p-8 mb-10">
+        <h2 class="text-3xl font-bold mb-4">Professional Experience</h2>
+
+        <h3 class="text-xl font-semibold">Full Stack Developer</h3>
+
+        <p class="text-gray-500 mb-3">2024 – Present</p>
+
+        <p>
+          Developing modern web applications using React, Node.js, Express, SQL,
+          and Tailwind CSS.
+        </p>
+      </section>
+
+      <!-- ======================================
+             CONTACT SECTION
+        ======================================= -->
+
+      <section id="contact" class="bg-white rounded-xl shadow p-8">
+        <h2 class="text-3xl font-bold mb-4">Contact Me</h2>
+
+        <p>Email: johndoe@email.com</p>
+
+        <p>GitHub: github.com/johndoe</p>
+
+        <p>LinkedIn: linkedin.com/in/johndoe</p>
+      </section>
+    </main>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+
+    <footer class="bg-slate-900 text-white text-center py-8 mt-12">
+      <p>© 2026 John Doe | Portfolio Website</p>
+    </footer>
+  </body>
+</html>

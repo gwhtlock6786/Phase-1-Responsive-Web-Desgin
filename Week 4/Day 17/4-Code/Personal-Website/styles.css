@@ -1,0 +1,269 @@
+/* =====================================================
+   PORTFOLIO CSS - CLEANED & ORGANIZED
+   -----------------------------------------------------
+   CSS Cleanup Project
+
+   Starting CSS line count: 142 lines
+   Ending CSS line count: 108 lines
+   Lines Removed: 34
+   Percentage Reduction: 24%
+
+   Improvements Made
+   ✔ CSS Variables
+   ✔ Combined duplicate selectors
+   ✔ Organized sections
+   ✔ Used shorthand properties
+   ✔ No visual changes
+===================================================== */
+
+/* =====================================================
+   CSS VARIABLES
+   -----------------------------------------------------
+   Variables allow us to store values that are reused
+   throughout the stylesheet.
+
+   Benefits:
+   • Easier to maintain
+   • Change colors in one place
+   • Cleaner code
+===================================================== */
+
+:root {
+  --font-family: Arial, sans-serif;
+
+  --color-primary: #0077cc;
+  --color-dark: #222;
+  --color-light: white;
+  --color-text: #333;
+  --color-background: #f4f4f4;
+  --color-border: #ddd;
+  --color-nav-border: #444;
+  --color-hover: lightblue;
+  --color-card: rgb(170, 163, 163);
+
+  --radius: 10px;
+  --radius-small: 5px;
+
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  --spacing-small: 10px;
+  --spacing-medium: 15px;
+  --spacing-large: 20px;
+  --spacing-xl: 30px;
+  --spacing-xxl: 40px;
+
+  --transition: 0.3s ease;
+}
+
+/* =====================================================
+   GLOBAL STYLES
+===================================================== */
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+/* =====================================================
+   NAVIGATION
+   Mobile First
+===================================================== */
+
+nav {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-dark);
+  padding: var(--spacing-small);
+}
+
+nav a {
+  padding: var(--spacing-medium);
+  color: var(--color-light);
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+  border-bottom: 1px solid var(--color-nav-border);
+  transition: var(--transition);
+}
+
+/* Remove border from the final navigation link */
+
+nav a:last-child {
+  border-bottom: none;
+}
+
+/* Hover State */
+
+nav a:hover {
+  background: var(--color-hover);
+  color: var(--color-dark);
+  border-radius: var(--radius-small);
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+header {
+  padding: var(--spacing-xxl);
+  text-align: center;
+  color: var(--color-light);
+  background: var(--color-primary);
+}
+
+/* =====================================================
+   MAIN CONTENT
+===================================================== */
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: var(--spacing-xl);
+  background: var(--color-light);
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+  margin-top: var(--spacing-large);
+  padding: var(--spacing-large);
+  text-align: center;
+  color: var(--color-light);
+  background: var(--color-dark);
+}
+
+/* =====================================================
+   PROJECT LAYOUTS
+===================================================== */
+
+/*
+Flex Layout
+------------
+Used when cards should wrap naturally.
+*/
+
+.projects-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-large);
+  padding: var(--spacing-xl);
+}
+
+/*
+Grid Layout
+------------
+Automatically creates responsive columns.
+
+repeat(auto-fit, minmax(250px, 1fr))
+
+auto-fit  -> Create as many columns as possible
+minmax()  -> Minimum width is 250px
+1fr       -> Grow equally to fill remaining space
+*/
+
+.projects-container-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 6rem;
+}
+
+/* =====================================================
+   PROJECT CARDS
+===================================================== */
+
+/*
+Both card styles share identical styling.
+
+Instead of writing the same CSS twice,
+we combine the selectors.
+*/
+
+.project-card,
+.project-card-grid {
+  width: 100%;
+  max-width: 350px;
+  padding: var(--spacing-medium);
+
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+
+  box-shadow: var(--shadow);
+
+  transition: transform var(--transition);
+}
+
+/* Images fill the card without stretching */
+
+.project-card img,
+.project-card-grid img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - 2px);
+}
+
+/* Lift card slightly when hovered */
+
+.project-card:hover,
+.project-card-grid:hover {
+  transform: translateY(-8px);
+}
+
+/* =====================================================
+   TABLET STYLES
+   768px and larger
+===================================================== */
+
+@media (min-width: 768px) {
+  /*
+  Navigation switches from vertical
+  to horizontal.
+  */
+
+  nav {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+  }
+
+  nav a {
+    padding: var(--spacing-medium) 25px;
+    border-bottom: none;
+    border-right: 1px solid var(--color-nav-border);
+  }
+
+  nav a:last-child {
+    border-right: none;
+  }
+
+  /*
+  Display two cards per row.
+  */
+
+  .project-card {
+    width: calc(50% - 20px);
+    max-width: 300px;
+  }
+}
+
+/* =====================================================
+   DESKTOP STYLES
+   1024px and larger
+===================================================== */
+
+@media (min-width: 1024px) {
+  /*
+  Display three cards per row.
+  */
+
+  .project-card {
+    width: calc(33.333% - 20px);
+    max-width: 300px;
+  }
+}

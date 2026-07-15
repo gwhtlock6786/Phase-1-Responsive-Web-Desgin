@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Riverside Boutique Hotel</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+
+  <body class="bg-stone-100 text-gray-800">
+    <!-- ==========================================
+        Navigation
+=========================================== -->
+
+    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-50">
+      <nav
+        class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center p-5"
+      >
+        <h1 class="text-3xl font-bold">
+          Riverside <span class="text-amber-400">Boutique Hotel</span>
+        </h1>
+
+        <ul class="flex flex-col md:flex-row gap-6 font-semibold mt-4 md:mt-0">
+          <li>
+            <a href="#home" class="hover:text-amber-400"> Home </a>
+          </li>
+
+          <li>
+            <a href="#rooms" class="hover:text-amber-400"> Rooms </a>
+          </li>
+
+          <li>
+            <a href="#about" class="hover:text-amber-400"> About </a>
+          </li>
+
+          <li>
+            <a href="#reviews" class="hover:text-amber-400"> Reviews </a>
+          </li>
+
+          <li>
+            <a href="#contact" class="hover:text-amber-400"> Contact </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- ==========================================
+        Hero Section
+=========================================== -->
+
+    <section
+      id="home"
+      class="bg-gradient-to-r from-slate-900 via-slate-800 to-amber-700 text-white"
+    >
+      <div class="max-w-7xl mx-auto px-6 py-24 text-center">
+        <h2 class="text-5xl md:text-6xl font-extrabold mb-6">
+          Experience Luxury
+          <br />
+
+          By The Riverside
+        </h2>
+
+        <p class="text-2xl mb-5">
+          Elegant Rooms • Romantic Getaways • Downtown Comfort
+        </p>
+
+        <p class="max-w-3xl mx-auto text-lg mb-10">
+          Discover Riverside Boutique Hotel, a peaceful 12-room luxury retreat
+          offering personalized service, beautiful accommodations, and
+          unforgettable downtown experiences.
+        </p>
+
+        <div class="flex flex-col sm:flex-row justify-center gap-5">
+          <a
+            href="#contact"
+            class="bg-amber-400 text-black px-8 py-4 rounded-lg font-bold hover:bg-amber-500 transition shadow-lg"
+          >
+            Book Your Stay
+          </a>
+
+          <a
+            href="#rooms"
+            class="border-2 border-white px-8 py-4 rounded-lg font-bold hover:bg-white hover:text-slate-900 transition"
+          >
+            Check Availability
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+        Services / Features
+=========================================== -->
+
+    <section id="rooms" class="py-20">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center mb-5">
+          Luxury Hotel Experience
+        </h2>
+
+        <p class="text-center text-gray-600 mb-14">
+          Everything you need for a relaxing and memorable stay.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div
+            class="bg-white rounded-xl shadow-lg p-8 text-center hover:scale-105 transition"
+          >
+            <i class="fa-solid fa-bed text-5xl text-amber-600 mb-5"></i>
+
+            <h3 class="text-2xl font-bold mb-3">Luxury Rooms</h3>
+
+            <p>
+              Beautifully designed rooms with premium comfort and elegant
+              details.
+            </p>
+          </div>
+
+          <div
+            class="bg-white rounded-xl shadow-lg p-8 text-center hover:scale-105 transition"
+          >
+            <i class="fa-solid fa-heart text-5xl text-red-500 mb-5"></i>
+
+            <h3 class="text-2xl font-bold mb-3">Romantic Getaways</h3>
+
+            <p>
+              Create unforgettable memories with special packages for couples.
+            </p>
+          </div>
+
+          <div
+            class="bg-white rounded-xl shadow-lg p-8 text-center hover:scale-105 transition"
+          >
+            <i
+              class="fa-solid fa-champagne-glasses text-5xl text-purple-600 mb-5"
+            ></i>
+
+            <h3 class="text-2xl font-bold mb-3">Event Space</h3>
+
+            <p>Host weddings, celebrations, and private gatherings.</p>
+          </div>
+
+          <div
+            class="bg-white rounded-xl shadow-lg p-8 text-center hover:scale-105 transition"
+          >
+            <i
+              class="fa-solid fa-location-dot text-5xl text-green-600 mb-5"
+            ></i>
+
+            <h3 class="text-2xl font-bold mb-3">Downtown Location</h3>
+
+            <p>Stay close to restaurants, entertainment, and attractions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+        About Section
+=========================================== -->
+
+    <section id="about" class="bg-white py-20">
+      <div
+        class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center"
+      >
+        <div>
+          <h2 class="text-4xl font-bold mb-6">Our Story</h2>
+
+          <p class="mb-5">
+            Riverside Boutique Hotel was created for travelers who want a more
+            personal and relaxing experience than a traditional hotel.
+          </p>
+
+          <p class="mb-5">
+            With only 12 rooms, we provide exceptional attention to every guest
+            while creating a peaceful atmosphere in the heart of downtown.
+          </p>
+
+          <p>
+            From romantic weekends to unforgettable celebrations, our goal is to
+            make every stay special.
+          </p>
+        </div>
+
+        <div class="bg-amber-100 rounded-xl p-10 text-center">
+          <i class="fa-solid fa-hotel text-7xl text-amber-700 mb-5"></i>
+
+          <h3 class="text-3xl font-bold mb-4">12 Luxury Rooms</h3>
+
+          <p>
+            Boutique hospitality with personalized service and elegant
+            surroundings.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+        Testimonials
+=========================================== -->
+
+    <section id="reviews" class="py-20 bg-stone-200">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center mb-14">Guest Reviews</h2>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-white rounded-xl shadow-lg p-8">
+            <p class="text-yellow-500 text-xl mb-4">★★★★★</p>
+
+            <p class="italic mb-5">
+              "The perfect romantic getaway. The room was beautiful and the
+              service was incredible."
+            </p>
+
+            <h4 class="font-bold">— Emily R.</h4>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-lg p-8">
+            <p class="text-yellow-500 text-xl mb-4">★★★★★</p>
+
+            <p class="italic mb-5">
+              "The location was perfect. We walked everywhere and loved our
+              stay."
+            </p>
+
+            <h4 class="font-bold">— Michael T.</h4>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-lg p-8">
+            <p class="text-yellow-500 text-xl mb-4">★★★★★</p>
+
+            <p class="italic mb-5">
+              "Our wedding event was amazing. The staff made every detail
+              special."
+            </p>
+
+            <h4 class="font-bold">— Sarah & James</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+        Final CTA
+=========================================== -->
+
+    <section class="bg-slate-900 text-white py-20">
+      <div class="max-w-5xl mx-auto text-center px-6">
+        <h2 class="text-5xl font-bold mb-6">Ready For Your Perfect Escape?</h2>
+
+        <p class="text-xl mb-10">
+          Reserve your room today and experience luxury, comfort, and
+          unforgettable moments.
+        </p>
+
+        <a
+          href="#contact"
+          class="bg-amber-400 text-black px-10 py-5 rounded-lg font-bold hover:bg-amber-500 transition"
+        >
+          Book Your Stay
+        </a>
+      </div>
+    </section>
+
+    <!-- ==========================================
+        Footer
+=========================================== -->
+
+    <footer id="contact" class="bg-gray-900 text-white py-10">
+      <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-10">
+        <div>
+          <h3 class="text-2xl font-bold mb-4">Riverside Boutique Hotel</h3>
+
+          <p>
+            125 Riverside Avenue
+            <br />
+
+            Downtown
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-bold mb-4">Contact</h3>
+
+          <p>(555) 123-4567</p>
+
+          <p>reservations@riversidehotel.com</p>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-bold mb-4">Hours</h3>
+
+          <p>Front Desk Open 24/7</p>
+
+          <p>Check-in: 3 PM</p>
+
+          <p>Check-out: 11 AM</p>
+        </div>
+      </div>
+
+      <div class="text-center mt-10 border-t border-gray-700 pt-6">
+        <p>© 2026 Riverside Boutique Hotel. All Rights Reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
