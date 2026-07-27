@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Character encoding -->
+    <meta charset="UTF-8" />
+
+    <!-- Responsive viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Page title -->
+    <title>About | Gershon Whitlock</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-gray-100 text-gray-800">
+    <!-- ===========================
+         Navigation
+    ============================ -->
+
+    <header class="bg-white shadow">
+      <div
+        class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center p-6"
+      >
+        <h1 class="text-2xl font-bold text-blue-600">Gershon Whitlock</h1>
+
+        <nav aria-label="Primary Navigation" class="flex gap-6 mt-4 md:mt-0">
+          <a
+            href="./portfolio-v2.html"
+            class="hover:text-blue-600 transition focus:ring-2 focus:ring-blue-500 rounded px-2"
+          >
+            Home
+          </a>
+
+          <a
+            href="./about.html"
+            class="hover:text-blue-600 transition focus:ring-2 focus:ring-blue-500 rounded px-2"
+          >
+            About
+          </a>
+
+          <a
+            href="./projects.html"
+            aria-current="page"
+            class="text-blue-600 font-semibold focus:ring-2 focus:ring-blue-500 rounded px-2"
+          >
+            Projects
+          </a>
+
+          <a
+            href="#contact"
+            class="hover:text-blue-600 transition focus:ring-2 focus:ring-blue-500 rounded px-2"
+          >
+            Contact
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===========================
+         Main Content
+    ============================ -->
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      class="max-w-6xl mx-auto p-8"
+    >
+      <h2 id="projects-heading" class="text-4xl font-bold text-center mb-8">
+        My Projects
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article
+          class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl"
+        >
+          <img
+            src="./images/joes-pizza.png"
+            alt="Screenshot of Joe's Pizza responsive restaurant website homepage"
+            class="w-full h-48 object-cover"
+          />
+          <div class="p-6">
+            <h3 class="text-2xl font-bold mb-2">Joe's Pizza Website</h3>
+            <a
+              href="./Joes-Pizza/joes-pizza.html"
+              class="text-blue-600 hover:text-blue-800 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded"
+              >View Project →</a
+            >
+          </div>
+        </article>
+
+        <article
+          class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl"
+        >
+          <img
+            src="./images/Personal-Site.png"
+            alt="Screenshot of multi-page personal website"
+            class="w-full h-48 object-cover"
+          />
+          <div class="p-6">
+            <h3 class="text-2xl font-bold mb-2">Personal Website</h3>
+            <a
+              href="./Personal-Website/index.html"
+              class="text-blue-600 hover:text-blue-800 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded"
+              >View Project →</a
+            >
+          </div>
+        </article>
+
+        <article
+          class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl"
+        >
+          <img
+            src="./images/landing-page.png"
+            alt="Screenshot of responsive landing page built with Flexbox"
+            class="w-full h-48 object-cover"
+          />
+          <div class="p-6">
+            <h3 class="text-2xl font-bold mb-2">Responsive Landing Page</h3>
+            <a
+              href="./responsive-landing-page/landing-page.html"
+              class="text-blue-600 hover:text-blue-800 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded"
+              >View Project →</a
+            >
+          </div>
+        </article>
+
+        <article
+          class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl"
+        >
+          <img
+            src="./images/portfoliot-tailwind.png"
+            alt="Screenshot of Tailwind CSS portfolio homepage"
+            class="w-full h-48 object-cover"
+          />
+          <div class="p-6">
+            <h3 class="text-2xl font-bold mb-2">Portfolio Website</h3>
+            <a
+              href="./Portfolio-Tailwind/portfolio-tailwind.html"
+              class="text-blue-600 hover:text-blue-800 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded"
+              >View Project →</a
+            >
+          </div>
+        </article>
+
+        <article
+          class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl"
+        >
+          <img
+            src="https://via.placeholder.com/400x200/F59E0B/FFFFFF?text=Future+Project"
+            alt=""
+            class="w-full h-48 object-cover"
+          />
+          <div class="p-6">
+            <h3 class="text-2xl font-bold mb-2">Future JavaScript Project</h3>
+            <a
+              href="#"
+              class="text-blue-600 hover:text-blue-800 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded"
+              >View Project →</a
+            >
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Footer -->
+
+    <footer class="bg-gray-900 text-white py-8">
+      <div
+        class="max-w-6xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-6"
+      >
+        <!-- Contact -->
+        <section id="contact" aria-labelledby="contact-heading">
+          <h2 id="contact-heading" class="text-2xl font-bold mb-2">Contact</h2>
+
+          <p>
+            Email:
+            <a
+              href="mailto:gershon@example.com"
+              class="text-blue-400 hover:text-blue-300 focus:ring-2 focus:ring-blue-500 rounded"
+            >
+              gershon@example.com
+            </a>
+          </p>
+        </section>
+
+        <!-- Copyright -->
+        <div>
+          <p>© 2026 Gershon Whitlock | Full Stack Developer</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
